@@ -67,7 +67,6 @@ DYNAMIC_FASTINTVARIABLE(LuaExceptionThrottlingPercentage, 0)
 
 DYNAMIC_FASTFLAGVARIABLE(BadTypeOnSpawnErrorEnabled, false)
 DYNAMIC_FASTFLAGVARIABLE(BadTypeOnDelayErrorEnabled, false)
-DYNAMIC_FASTFLAGVARIABLE(ScriptContextGuardAgainstCStackOverflow, false)
 
 DYNAMIC_FASTFLAGVARIABLE(LogPrivateModuleRequires, true)
 
@@ -534,6 +533,7 @@ void ARL::registerScriptDescriptors()
 	ARL::Reflection::Type::singleton<ARL::RbxRay>();
 	ARL::Reflection::Type::singleton<G3D::CoordinateFrame>();
 	ARL::Reflection::Type::singleton<G3D::Color3>();
+	ARL::Reflection::Type::singleton<G3D::Color3uint8>();
 	ARL::Reflection::Type::singleton<BrickColor>();
 }
 
@@ -2774,6 +2774,8 @@ void ScriptContext::addScript(weak_ptr<BaseScript> script, ScriptStartOptions st
 	if (shared_ptr<BaseScript> locked = script.lock())
 	{
 		bool ok = scripts.insert(locked.get()).second;
+		if (!ok)
+			return;
 		ARLASSERT(ok);
 
 		FASTLOGS(FLog::ScriptContextAdd, "ScriptContext::addScript -- %s", locked->getName().c_str());
@@ -3373,7 +3375,7 @@ void RuntimeScriptService::onRunState(RunState state)
 void RuntimeScriptService::runScript(BaseScript* script) 
 {
 	ARLASSERT(runningScripts.find(weak_from(script)) == runningScripts.end());
-
+	
 	ScriptContext* scriptContext = ServiceProvider::create<ScriptContext>(this);
 
 	ARLASSERT(!scriptContext->hasScript(script));
@@ -3453,21 +3455,12 @@ void ScriptContext::validateThreadAccess(lua_State* L)
 
 int ScriptContext::resumeImpl(lua_State* L, int nargs)
 {
-	if (DFFlag::ScriptContextGuardAgainstCStackOverflow)
-	{
-		if (!kCLuaResumeStackSize.get())
-			kCLuaResumeStackSize.reset(new int(0));
-		if ((*kCLuaResumeStackSize) > 200)
-			throw runtime_error("C stack overflow");
+	if (!kCLuaResumeStackSize.get())
+		kCLuaResumeStackSize.reset(new int(0));
+	if ((*kCLuaResumeStackSize) > 200)
+		throw runtime_error("C stack overflow");
 
-		{
-			ScopedAssign<int> stackSizeCounter(*kCLuaResumeStackSize, *kCLuaResumeStackSize + 1);
-			return lua_resume(L, nargs);
-		}
-	}
-	else
-	{
-		return lua_resume(L, nargs);
-	}
+	ScopedAssign<int> stackSizeCounter(*kCLuaResumeStackSize, *kCLuaResumeStackSize + 1);
+	return lua_resume(L, nargs);
 }
 

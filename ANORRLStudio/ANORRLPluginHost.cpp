@@ -15,6 +15,7 @@
 #include <QThread>
 #include <QToolBar>
 #include <QIODevice>
+#include <QtCore/qglobal.h>
 
 // ANORRL Headers
 #include "GfxBase/ViewBase.h"
@@ -77,6 +78,12 @@ static const char* kPluginSettingsFileName = "settings.json";
 
 static const char* kIsChecked = "isChecked";
 static const char* kIsVisible = "isVisible";
+
+#if defined _WIN32 && QT_VERSION < QT_VERSION_CHECK(5,0,0)
+#define arlintptr int
+#else
+#define arlintptr qintptr
+#endif
 
 ANORRLPluginHost::ANORRLPluginHost(QObject* pParent)
     : QObject(pParent),
@@ -158,13 +165,13 @@ void* ANORRLPluginHost::createButton(
 void ANORRLPluginHost::setButtonActive(void *bId, bool active)
 {
 	QMetaObject::invokeMethod(this, "onSetButtonActive", Qt::QueuedConnection,
-		Q_ARG(qintptr, reinterpret_cast<qintptr>(bId)), Q_ARG(bool, active));
+		Q_ARG(arlintptr, reinterpret_cast<arlintptr>(bId)), Q_ARG(bool, active));
 }
 
 void ANORRLPluginHost::setButtonIcon_deprecated(void* buttonId, const std::string& iconFilePath)
 {
 	QMetaObject::invokeMethod(this, "setButtonIconInternal_deprecated", Qt::QueuedConnection,
-		Q_ARG(qintptr, reinterpret_cast<qintptr>(buttonId)), Q_ARG(QString, QString(iconFilePath.c_str())));
+		Q_ARG(arlintptr, reinterpret_cast<arlintptr>(buttonId)), Q_ARG(QString, QString(iconFilePath.c_str())));
 }
 
 void ANORRLPluginHost::setButtonIcon(void* buttonId, const std::string& imageContent)
@@ -180,7 +187,7 @@ void ANORRLPluginHost::setButtonIcon(void* buttonId, const std::string& imageCon
 	else
 	{
 		QMetaObject::invokeMethod(this, "setButtonIconInternal", Qt::QueuedConnection,
-			Q_ARG(qintptr, reinterpret_cast<qintptr>(buttonId)), Q_ARG(QImage, image));
+			Q_ARG(arlintptr, reinterpret_cast<arlintptr>(buttonId)), Q_ARG(QImage, image));
 	}
 }
 
@@ -189,7 +196,7 @@ void ANORRLPluginHost::buttonIconFailedToLoad(void* buttonId)
 	QImage image;
 	image.load(QString(AppSettings::instance().contentFolder() + kFailedToLoadPluginIconIcon));
 	QMetaObject::invokeMethod(this, "setButtonIconInternal", Qt::QueuedConnection,
-		Q_ARG(qintptr, reinterpret_cast<qintptr>(buttonId)), Q_ARG(QImage, image));
+		Q_ARG(arlintptr, reinterpret_cast<arlintptr>(buttonId)), Q_ARG(QImage, image));
 }
 
 void ANORRLPluginHost::setButtonIconInternal_deprecated(int actionId, QString iconFilePath)
@@ -271,9 +278,9 @@ void ANORRLPluginHost::hideToolbars(const std::vector<void*>& toolbars, bool hid
 	if (toolbars.empty())
 		return;
 
-	QList<qintptr> toolbarIds;
+	QList<arlintptr> toolbarIds;
 	for ( size_t i = 0 ; i < toolbars.size( ); ++i )
-		toolbarIds.push_back(reinterpret_cast<qintptr>(toolbars[i]));
+		toolbarIds.push_back(reinterpret_cast<arlintptr>(toolbars[i]));
 
 	QVariant toolbarsVariant;
 	toolbarsVariant.setValue(toolbarIds);
@@ -294,12 +301,12 @@ void ANORRLPluginHost::disableToolbars(const std::vector<void*>& toolbars, bool 
     
     for ( size_t i = 0 ; i < toolbars.size( ); ++i )
     {
-        qintptr toolbarID = reinterpret_cast<qintptr>(toolbars[i]);
+		arlintptr toolbarID = reinterpret_cast<arlintptr>(toolbars[i]);
         QMetaObject::invokeMethod(
                                   this,
                                   "onEnableToolbar",
                                   Qt::QueuedConnection,
-                                  Q_ARG(qintptr,toolbarID),
+                                  Q_ARG(arlintptr,toolbarID),
                                   Q_ARG(bool,!disable) );
     }
 }
@@ -397,7 +404,7 @@ void ANORRLPluginHost::deleteToolbars(const std::vector<void*>& toolbars)
 
     for ( size_t i = 0 ; i < toolbars.size() ; ++i ) 
     {
-        qintptr toolbarID = reinterpret_cast<qintptr>(toolbars[i]);
+		arlintptr toolbarID = reinterpret_cast<arlintptr>(toolbars[i]);
         if ( mainWindow.isRibbonStyle() && toolbarID == m_TerrainToolbarID )
 		{
 			handleTerrainRibbonGroupDeletion();

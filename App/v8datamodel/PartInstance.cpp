@@ -246,7 +246,7 @@ const PropDescriptor<PartInstance, PhysicalProperties> PartInstance::prop_Custom
 
 // color, transparency, reflectance, anchored, canCollide, locked
 const PropDescriptor<PartInstance, Color3> PartInstance::prop_Color("Color", category_Appearance, &PartInstance::getColor3, &PartInstance::setColor3, PropertyDescriptor::Functionality(PropertyDescriptor::UI));
-const PropDescriptor<PartInstance, Color3uint8> PartInstance::prop_Color3uint8("Color3uint8", category_Appearance, &PartInstance::getColor3uint8, &PartInstance::setColor3uint8);
+const PropDescriptor<PartInstance, Color3uint8> PartInstance::prop_Color3uint8("Color3uint8", category_Appearance, &PartInstance::getColor3uint8, &PartInstance::setColor3uint8, PropertyDescriptor::Functionality(PropertyDescriptor::CLUSTER));
 const PropDescriptor<PartInstance, BrickColor> PartInstance::prop_BrickColor("BrickColor", category_Appearance, &PartInstance::getColor, &PartInstance::setColor);
 const PropDescriptor<PartInstance, BrickColor> prop_BrickColorDep("brickColor", category_Appearance, &PartInstance::getColor, &PartInstance::setColor, PropertyDescriptor::Attributes::deprecated(PartInstance::prop_BrickColor));
 const EnumPropDescriptor<PartInstance, PartMaterial> PartInstance::prop_renderMaterial("Material", category_Appearance, &PartInstance::getRenderMaterial, &PartInstance::setRenderMaterial);
@@ -267,6 +267,8 @@ const PropDescriptor<PartInstance, Faces> prop_ResizeableFaces("ResizeableFaces"
 const PropDescriptor<PartInstance, int>  prop_ResizeIncrement("ResizeIncrement", category_Behavior, &PartInstance::getResizeIncrement, NULL, PropertyDescriptor::UI);
 const BoundFuncDesc<PartInstance, bool(NormalId, int)> desc_resize(&PartInstance::resize, "Resize", "normalId", "deltaAmount", Security::None);
 const BoundFuncDesc<PartInstance, bool(NormalId, int)> desc_dep_resize(&PartInstance::resize, "resize", "normalId", "deltaAmount", Security::None, Descriptor::Attributes::deprecated(desc_resize));
+
+const BoundFuncDesc<PartInstance, void(SurfaceType)> desc_applyToAllSurfaces(&PartInstance::applyToAllSurfaces, "ApplyToAllSurfaces", "surfaceType", Security::None);
 
 const BoundFuncDesc<PartInstance, shared_ptr<const Instances>()> func_getTouchingParts(&PartInstance::getTouchingParts, "GetTouchingParts", Security::None);
 
@@ -3024,6 +3026,17 @@ void PartInstance::setSurfaceType(NormalId surfId, SurfaceType type)
 		onSurfaceChanged(surfId);
 		raiseSurfacePropertyChanged(Surface::getSurfaceTypeStatic(surfId));
 	}
+}
+
+// yeah
+void PartInstance::applyToAllSurfaces(SurfaceType type)
+{
+	this->setSurfaceType(NormalId::NORM_X, type);
+	this->setSurfaceType(NormalId::NORM_X_NEG, type);
+	this->setSurfaceType(NormalId::NORM_Y, type);
+	this->setSurfaceType(NormalId::NORM_Y_NEG, type);
+	this->setSurfaceType(NormalId::NORM_Z, type);
+	this->setSurfaceType(NormalId::NORM_Z_NEG, type);
 }
 
 LegacyController::InputType PartInstance::getInput(NormalId surfId) const

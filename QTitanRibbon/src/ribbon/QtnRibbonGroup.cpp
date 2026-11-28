@@ -35,7 +35,9 @@
 #include <QSpinBox>
 #include <QListView>
 #include <QScreen>
-
+#if (QT_VERSION <= QT_VERSION_CHECK(5, 0, 0))
+#include <qdesktopwidget.h>
+#endif
 #include "QtnRibbonGroup.h"
 #include "QtnRibbonGallery.h"
 #include "QtnRibbonPrivate.h"
@@ -143,7 +145,11 @@ int GroupDefaultLayout::getMinimumWidth() const
     {
         QFontMetrics fm = rg->fontMetrics();
         QSize textSize = fm.size(Qt::TextShowMnemonic, txt);
-        textSize.setWidth(textSize.width() + fm.horizontalAdvance(QLatin1Char(' ')) * 2);
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+		textSize.setWidth(textSize.width() + fm.horizontalAdvance(QLatin1Char(' ')) * 2);
+#else
+        textSize.setWidth(textSize.width() + fm.width(QLatin1Char(' ')) * 2);
+#endif
         width = textSize.width() + (rg->isOptionButtonVisible() ? 0 : ADDITIVE_WIDTH-4);
     }
 
@@ -440,7 +446,11 @@ void GroupDefaultLayout::updateAlignWidget(QList<ExWidgetWrapper*>& alignWrapper
             ExWidgetWrapper* wrapper = alignWrappers.at(i);
             QFontMetrics fm = wrapper->fontMetrics();
             QSize sz = fm.size(Qt::TextHideMnemonic, wrapper->text());
-            maxWidth = qMax(maxWidth, sz.width() + fm.horizontalAdvance(QLatin1Char('x')));
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+			maxWidth = qMax(maxWidth, sz.width() + fm.horizontalAdvance(QLatin1Char('x')));
+#else
+            maxWidth = qMax(maxWidth, sz.width() + fm.width(QLatin1Char('x')));
+#endif
         }
         for (int i = 0; i < count; i++)
             alignWrappers.at(i)->setLengthLabel(maxWidth);
@@ -1053,7 +1063,11 @@ void RibbonGroupPrivate::showGroupScroll()
     QTN_P(RibbonGroup);
     if (p.isReduced() && p.isVisible())
     {
-        QRect screen = QApplication::primaryScreen()->availableGeometry();
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+		QRect screen = QApplication::primaryScreen()->availableGeometry();
+#else
+        QRect screen = QApplication::desktop()->availableGeometry();
+#endif
         int totalWidth = p.layout()->minimumSize().width();
         int groupLength = screen.width();
         int scrollPos = m_groupScrollPos;
@@ -1148,7 +1162,11 @@ void RibbonGroupPrivate::recalcWidths(int height)
     Q_UNUSED(height);
     QTN_P(RibbonGroup)
 
-    QRect rectScreen = QApplication::primaryScreen()->availableGeometry();
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+	QRect rectScreen = QApplication::primaryScreen()->availableGeometry();
+#else
+    QRect rectScreen = QApplication::desktop()->availableGeometry();
+#endif
 
     m_widths.clear();
     m_currWidthIndex = 0;
@@ -1721,7 +1739,11 @@ QSize RibbonGroup::sizeHint() const
 
     QFontMetrics fm = fontMetrics();
     QSize textSize = fm.size(Qt::TextShowMnemonic, title());
-    textSize.setWidth(textSize.width() + fm.horizontalAdvance(QLatin1Char(' ')) * 2);
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+	textSize.setWidth(textSize.width() + fm.horizontalAdvance(QLatin1Char(' ')) * 2);
+#else
+    textSize.setWidth(textSize.width() + fm.width(QLatin1Char(' ')) * 2);
+#endif
 
     int width = qMax(textSize.width() + ADDITIVE_WIDTH, sz.width());
     if (d.m_butOption->isVisible())
@@ -1729,7 +1751,11 @@ QSize RibbonGroup::sizeHint() const
 
     if (isReduced() && isVisible())
     {
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
         QRect screen = QApplication::primaryScreen()->availableGeometry();
+#else
+        QRect screen = QApplication::desktop()->availableGeometry();
+#endif
         width = qMin(screen.width(), width);
     }
 

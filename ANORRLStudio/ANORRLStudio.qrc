@@ -34,66 +34,16 @@
 	<file>images/t_drag_old.png</file>
 	<file>images/t_surfaceSmooth_old.png</file>
 	<file>images/t_surfaceWeld_old.png</file>
-	<file>images/ANORRLStudioSplash-1.png</file>
-	<file>images/ANORRLStudioSplash-2.png</file>
-	<file>images/ANORRLStudioSplash-3.png</file>
-	<file>images/ANORRLStudioSplash-4.png</file>
-	<file>images/ANORRLStudioSplash-5.png</file>
-	<file>images/ANORRLStudioSplash-6.png</file>
-	<file>images/ANORRLStudioSplash-7.png</file>
-	<file>images/ANORRLStudioSplash-8.png</file>
-	<file>images/ANORRLStudioSplash-9.png</file>
-	<file>images/ANORRLStudioSplash-10.png</file>
-	<file>images/ANORRLStudioSplash-11.png</file>
-	<file>images/ANORRLStudioSplash-12.png</file>
-	<file>images/ANORRLStudioSplash-13.png</file>
-	<file>images/ANORRLStudioSplash-14.png</file>
-	<file>images/ANORRLStudioSplash-15.png</file>
-	<file>images/ANORRLStudioSplash-16.png</file>
-	<file>images/ANORRLStudioSplash-17.png</file>
-	<file>images/ANORRLStudioSplash-18.png</file>
-	<file>images/ANORRLStudioSplash-19.png</file>
-	<file>images/ANORRLStudioSplash-20.png</file>
-	<file>images/ANORRLStudioSplash-21.png</file>
-	<file>images/ANORRLStudioSplash-22.png</file>
-	<file>images/ANORRLStudioSplash-23.png</file>
-	<file>images/ANORRLStudioSplash-24.png</file>
-	<file>images/ANORRLStudioSplash-25.png</file>
-	<file>images/ANORRLStudioSplash-26.png</file>
-	<file>images/ANORRLStudioSplash-27.png</file>
-	<file>images/ANORRLStudioSplash-28.png</file>
-	<file>images/ANORRLStudioSplash-29.png</file>
-	<file>images/ANORRLStudioSplash-30.png</file>
-	<file>images/ANORRLStudioSplash-31.png</file>
-	<file>images/ANORRLStudioSplash-32.png</file>
-	<file>images/ANORRLStudioSplash-33.png</file>
-	<file>images/ANORRLStudioSplash-34.png</file>
-	<file>images/ANORRLStudioSplash-35.png</file>
-	<file>images/ANORRLStudioSplash-36.png</file>
-	<file>images/ANORRLStudioSplash-37.png</file>
-	<file>images/ANORRLStudioSplash-38.png</file>
-	<file>images/ANORRLStudioSplash-39.png</file>
-	<file>images/ANORRLStudioSplash-40.png</file>
-	<file>images/ANORRLStudioSplash-41.png</file>
-	<file>images/ANORRLStudioSplash-42.png</file>
-	<file>images/ANORRLStudioSplash-43.png</file>
-	<file>images/ANORRLStudioSplash-44.png</file>
-	<file>images/ANORRLStudioSplash-45.png</file>
-	<file>images/ANORRLStudioSplash-46.png</file>
-	<file>images/ANORRLStudioSplash-47.png</file>
-	<file>images/ANORRLStudioSplash-48.png</file>
-	<file>images/ANORRLStudioSplash-49.png</file>
-	<file>images/ANORRLStudioSplash-50.png</file>
-	<file>images/ANORRLStudioSplash-51.png</file>
-	<file>images/ANORRLStudioSplash-52.png</file>
-	<file>images/ANORRLStudioSplash-53.png</file>
-	<file>images/ANORRLStudioSplash-54.png</file>
-	<file>images/ANORRLStudioSplash-55.png</file>
-	<file>images/ANORRLStudioSplash-56.png</file>
-	<file>images/ANORRLStudioSplash-57.png</file>
-	<file>images/ANORRLStudioSplash-58.png</file>
-	<file>images/ANORRLStudioSplash-59.png</file>
-	<file>images/ANORRLStudioSplash-60.png</file>
+	<file>images/splashes/ANORRLStudioSplash-1.png</file>
+	<file>images/splashes/ANORRLStudioSplash-2.png</file>
+	<file>images/splashes/ANORRLStudioSplash-3.png</file>
+	<file>images/splashes/ANORRLStudioSplash-4.png</file>
+	<file>images/splashes/ANORRLStudioSplash-5.png</file>
+	<file>images/splashes/ANORRLStudioSplash-6.png</file>
+	<file>images/splashes/ANORRLStudioSplash-7.png</file>
+	<file>images/splashes/ANORRLStudioSplash-8.png</file>
+	<file>images/splashes/ANORRLStudioSplash-9.png</file>
+	<file>images/splashes/ANORRLStudioSplash-10.png</file>
 	<file>images/home_button.png</file>
 	<file>images/onlinePlaceIcon.png</file>
 	<file>images/ToolboxIcon.png</file>

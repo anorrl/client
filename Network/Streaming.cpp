@@ -227,6 +227,7 @@ RakNet::BitStream& operator>>(RakNet::BitStream& stream, unsigned long long& val
     return stream;
 }
 
+#ifndef _WIN32
 RakNet::BitStream& operator<<(RakNet::BitStream& stream, uint64_t value)
 {
     stream.Write(value);
@@ -239,6 +240,7 @@ RakNet::BitStream& operator>>(RakNet::BitStream& stream, uint64_t& value)
     Network::readFastT(stream, value);
     return stream;
 }
+#endif
 
 RakNet::BitStream& operator<<(RakNet::BitStream& stream, char value)
 {
@@ -1084,93 +1086,6 @@ RakNet::BitStream& operator>>(RakNet::BitStream& stream, PhysicalProperties& p)
 
     return stream;
 }
-
-
-RakNet::BitStream& operator<<(RakNet::BitStream& stream, const TweenInfo& twnInfo)
-{
-    const Reflection::EnumDesc<TweenInfo::TweenEasingStyle>& eStyleDesc = Reflection::EnumDesc<TweenInfo::TweenEasingStyle>::singleton();
-    const Reflection::EnumDesc<TweenInfo::TweenEasingDirection>& eDirectionDesc = Reflection::EnumDesc<TweenInfo::TweenEasingDirection>::singleton();
-    stream << twnInfo.getTime() << eStyleDesc.convertToString(twnInfo.getStyle()) << eDirectionDesc.convertToString(twnInfo.getDirection())
-           << twnInfo.getRepeatCount() << twnInfo.getReverses() << twnInfo.getDelayTime();
-
-    return stream;
-}
-
-#if defined(__linux) || defined(__APPLE__)
-template<>
-RakNet::BitStream& operator>>(RakNet::BitStream& stream, TweenInfo& twnInfo)
-{
-    float time;
-    TweenInfo::TweenEasingStyle style = TweenInfo::EASING_STYLE_QUAD;
-    TweenInfo::TweenEasingDirection direction = TweenInfo::EASING_DIRECTION_IN;
-    std::string styleStr, directionStr;
-    int repeatCount;
-    bool reverses;
-    float delayTime;
-
-    const Reflection::EnumDesc<TweenInfo::TweenEasingStyle>& eStyleDesc = Reflection::EnumDesc<TweenInfo::TweenEasingStyle>::singleton();
-    const Reflection::EnumDesc<TweenInfo::TweenEasingDirection>& eDirectionDesc = Reflection::EnumDesc<TweenInfo::TweenEasingDirection>::singleton();
-
-    // Read into string variables
-    stream >> styleStr;
-    stream >> directionStr;
-
-    // Convert string to ARL::Name, then to enum
-    const ARL::Name& styleName = ARL::Name::lookup(styleStr.c_str());
-    const ARL::Name& directionName = ARL::Name::lookup(directionStr.c_str());
-
-    // Now, when using convertToValue, you pass the references directly:
-    if (!eStyleDesc.convertToValue(styleName, style) || !eDirectionDesc.convertToValue(directionName, direction))
-    {
-        throw std::runtime_error("Failed to convert string to TweenInfo enum value");
-    }
-
-    stream >> repeatCount;
-    stream >> reverses;
-    stream >> time;
-    stream >> delayTime;
-    twnInfo = TweenInfo(style, direction, repeatCount, reverses, time, delayTime);
-
-    return stream;
-}
-#else
-template<>
-RakNet::BitStream& operator>>(RakNet::BitStream& stream, TweenInfo& twnInfo)
-{
-    float time;
-    std::string styleStr, directionStr;
-    TweenInfo::TweenEasingStyle style;
-    TweenInfo::TweenEasingDirection direction;
-    int repeatCount;
-    bool reverses;
-    float delayTime;
-
-    const Reflection::EnumDesc<TweenInfo::TweenEasingStyle>& eStyleDesc = Reflection::EnumDesc<TweenInfo::TweenEasingStyle>::singleton();
-    const Reflection::EnumDesc<TweenInfo::TweenEasingDirection>& eDirectionDesc = Reflection::EnumDesc<TweenInfo::TweenEasingDirection>::singleton();
-
-    // Read into string variables
-    stream >> styleStr;
-    stream >> directionStr;
-
-    // Convert string to ARL::Name, then to enum
-    const ARL::Name& styleName = ARL::Name::lookup(styleStr.c_str());
-    const ARL::Name& directionName = ARL::Name::lookup(directionStr.c_str());
-
-    // Now, when using convertToValue, you pass the references directly:
-    if (!eStyleDesc.convertToValue(styleName, style) || !eDirectionDesc.convertToValue(directionName, direction))
-    {
-        throw std::runtime_error("Failed to convert string to TweenInfo enum value");
-    }
-
-    stream >> repeatCount;
-    stream >> reverses;
-    stream >> time;
-    stream >> delayTime;
-    twnInfo = TweenInfo(style, direction, repeatCount, reverses, time, delayTime);
-
-    return stream;
-}
-#endif
 
 RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::Color3uint8& value)
 {

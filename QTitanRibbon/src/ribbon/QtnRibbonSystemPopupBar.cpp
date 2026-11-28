@@ -1051,8 +1051,12 @@ void RibbonPageSystemRecentFileList::mouseReleaseEvent(QMouseEvent* event)
 /*! \reimp */
 void RibbonPageSystemRecentFileList::enterEvent(QEvent* event)
 {
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
     QEnterEvent* enterEvent = static_cast<QEnterEvent*>(event);
     RibbonPageSystemPopupListCaption::enterEvent(enterEvent);
+#else
+    RibbonPageSystemPopupListCaption::enterEvent(event);
+#endif
 
     QEvent leaveEvent(QEvent::Leave);
     QApplication::sendEvent(parentWidget(), &leaveEvent);

@@ -25,6 +25,7 @@
 **
 ****************************************************************************/
 #include <qapplication.h>
+#include <qdesktopwidget.h>
 #include <qhash.h>
 #include <qstyle.h>
 #include <QIcon>
@@ -217,7 +218,11 @@ void RibbonToolTip::showToolTip(const QPoint &pos, const QString& title, const Q
 #else
         // On windows, we can't use the widget as parent otherwise the window will be
         // raised when the tooltip will be shown
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
         new RibbonToolTip(title, text, icon, QApplication::primaryScreen()->screen(RibbonToolTip::getTipScreen(pos, w)));
+#else
+        new RibbonToolTip(title, text, icon, QApplication::desktop()->screen(RibbonToolTip::getTipScreen(pos, w)));
+#endif
 #endif
         RibbonToolTipPrivate::m_instance->setTipRect(w, rect);
         RibbonToolTipPrivate::m_instance->placeTip(pos, w);
@@ -636,7 +641,11 @@ int RibbonToolTip::getTipScreen(const QPoint& pos, QWidget* w)
 
 void RibbonToolTip::placeTip(const QPoint& pos, QWidget* w)
 {
-    QRect screenGeometry = QApplication::primaryScreen()->geometry();
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+	QRect screenGeometry = QApplication::primaryScreen()->geometry();
+#else
+    QRect screenGeometry = QApplication::desktop()->screenGeometry(getTipScreen(pos, w));
+#endif
 
     QPoint p = pos;
 

@@ -12,7 +12,7 @@ namespace ARL {
 
 Crypt::Crypt()
 {
-	static const char* keyB64 = "BgIAAACkAABSU0ExAAQAAAEAAQCBPABEhp0z0LK9c3BYdM2Tl02R3liAFVInOcO8L46wAAOpbGlbN1v+GO7DWvOaLpAxT1bw3XTzv8PHWCUZZlXQZB4HEK2jDOuDjgOE55uKfFjlQNBHPdf8uKN4j2SR65u+UEO/YeknNScY6aZ50plPr5stWzVWUaHsehO5gFEGyQ==";
+	static const char* keyB64 = "BgIAAACkAABSU0ExAAQAAAEAAQDpZxVXfzRLZYd4pk5DwNUiKVKYwUyz0P5tiJX8506KaQlyznJufhTFf5tqnpMem08AoMbK3uKkPB46qTkRf+kyn/CLCW2wjfEbeTJnENKqmz4oHQu3CSJI2Wy4AT/6NtW8TF4F9Q67/dYsyiQgrhnYnTRdMHy1+5+e+O1l7nPUuA==";
 	char pbKeyBlob[256];
 	int dwBlobLen = 256;
 

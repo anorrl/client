@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
       <Configuration>Debug</Configuration>
@@ -130,9 +130,9 @@
       <MultiProcessorCompilation>false</MultiProcessorCompilation>
     </ClCompile>
     <Link>
-      <AdditionalDependencies>..\SDL2\Win\2.0.4\SDL2.lib;sensapi.lib;DxErr9.lib;Urlmon.lib;zlib.lib;libcurl_a.lib;fmod_vc.lib;discord-rpc.lib;wldap32.lib;normaliz.lib;secur32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>sensapi.lib;DxErr9.lib;Urlmon.lib;zlib.lib;libcurl_a.lib;fmod_vc.lib;discord-rpc.lib;wldap32.lib;normaliz.lib;secur32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(OutDir)ANORRLPlayerBetaRaw.exe</OutputFile>
-      <AdditionalLibraryDirectories>$(CONTRIB_PATH)\windows\x86\discord\discord-rpc-win32-static\lib;$(CONTRIB_PATH)\boost_1_56_0\lib;..\fmod\win32\lib;$(CONTRIB_PATH)\windows\x86\SDK\Lib;$(CONTRIB_PATH)\windows\x86\VMProtect\VMProtectWin_2.13;$(CONTRIB_PATH)\windows\x86\zlib\zlib-1.2.8;$(CONTRIB_PATH)\windows\x86\curl\curl-8.16.0\builds\libcurl-vc11-x86-release-static-sspi-schannel\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(CONTRIB_PATH)\windows\x86\discord\discord-rpc-win32-static\lib;$(CONTRIB_PATH)\boost_1_56_0\lib;..\fmod\lib\win32\x86;$(CONTRIB_PATH)\windows\x86\SDK\Lib;$(CONTRIB_PATH)\windows\x86\VMProtect\VMProtectWin_2.13;$(CONTRIB_PATH)\windows\x86\zlib\zlib-1.2.8;$(CONTRIB_PATH)\windows\x86\curl\curl-8.16.0\builds\libcurl-vc11-x86-release-static-sspi-schannel\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
       <OptimizeReferences>false</OptimizeReferences>
@@ -422,12 +422,12 @@ echo placeholder &gt;$(BUILD_PATH)\Player\$(Platform)\$(Configuration)\boost.pdb
     <ResourceCompile Include="WindowsClient.rc" />
   </ItemGroup>
   <ItemGroup>
-    <PublishDLLDependency Include="..\fmod\win32\fmod.dll" />
+    <PublishDLLDependency Include="..\fmod\lib\win32\x86\fmod.dll" />
     <PublishDLLDependency Include="..\Rendering\ShaderCompiler\d3dcompiler_47.dll" />
     <PublishDLLDependency Include="..\Rendering\OpenVR\bin\win32\openvr_api.dll" />
-    <PublishDLLDependency Include="..\SDL2\Win\2.0.4\SDL2.dll" />
-    <PublishDLLDependency Include="..\SDL2\Win\2.0.4\SDL2.pdb" />
-    <PublishDLLDependency Include="..\VMProtect\VMProtectSDK32.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\SDL2.0.4\VisualC\SDL\Win32\Release\SDL2.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\SDL2.0.4\VisualC\SDL\Win32\Release\SDL2.pdb" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\VMProtect\VMProtectWin_2.13\VMProtectSDK32.dll" />
     <PublishDLLDependency Include="..\RbxDebug\bin\Debug\RbxDebug.dll">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='NoOpt|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
@@ -501,7 +501,7 @@ echo placeholder &gt;$(BUILD_PATH)\Player\$(Platform)\$(Configuration)\boost.pdb
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <Library Include="..\SDL2\Win\2.0.4\SDL2.lib" />
+    <Library Include="$(CONTRIB_PATH)\SDL2.0.4\VisualC\SDL\Win32\Release\SDL2.lib" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

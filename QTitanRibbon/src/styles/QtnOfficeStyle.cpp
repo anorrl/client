@@ -975,7 +975,11 @@ QSize OfficeStyle::sizeFromContents(ContentsType ct, const QStyleOption* opt, co
                         QFont fontBold = menuitem->font;
                         fontBold.setBold(true);
                         QFontMetrics fmBold(fontBold);
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
                         w += fmBold.horizontalAdvance(menuitem->text) + 6 + 6;
+#else
+                        w += fmBold.width(menuitem->text) + 6 + 6;
+#endif
                         int h =  menuitem->fontMetrics.height() + 6;
                         s.setHeight(qMax(h, 22));
                         s.setWidth(qMax(w, s.width()));

@@ -4,8 +4,8 @@
 #include <boost/unordered_map.hpp>
 #include <boost/weak_ptr.hpp>
 
-#include "SDL.h"
-#include "SDL_gamecontroller.h"
+#include "SDL2/SDL.h"
+#include "SDL2/SDL_gamecontroller.h"
 
 #include "util/KeyCode.h"
 #include "v8datamodel/InputObject.h"

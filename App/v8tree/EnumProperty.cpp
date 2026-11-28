@@ -6,7 +6,7 @@
 #include "util/NormalId.h"
 #include "util/SystemAddress.h"
 #include "util/Region3.h"
-#include "util/Region3int16.h"
+#include "util/Region3Int16.h"
 #include "util/UDim.h"
 #include "util/Faces.h"
 #include "util/Axes.h"
@@ -234,62 +234,6 @@ template<>
 bool TypedPropertyDescriptor<int>::setStringValue(DescribedBase* instance, const std::string& text) const {
 	int value;
 	if (StringConverter<int>::convertToValue(text, value))
-	{
-		setValue(instance, value);
-		return true;
-	}
-	else
-		return false;
-}
-
-template<>
-int TypedPropertyDescriptor<long>::getDataSize(const DescribedBase* instance) const
-{
-	return sizeof(long);
-}
-template<>
-bool TypedPropertyDescriptor<long>::hasStringValue() const
-{
-	return true;
-}
-template<>
-std::string TypedPropertyDescriptor<long>::getStringValue(const DescribedBase* instance) const
-{
-	return StringConverter<long>::convertToString(getValue(instance));
-}
-template<>
-bool TypedPropertyDescriptor<long>::setStringValue(DescribedBase* instance, const std::string& text) const
-{
-	long value;
-	if (StringConverter<long>::convertToValue(text, value))
-	{
-		setValue(instance, value);
-		return true;
-	}
-	else
-		return false;
-}
-
-template<>
-int TypedPropertyDescriptor<long long>::getDataSize(const DescribedBase* instance) const
-{
-	return sizeof(long long);
-}
-template<>
-bool TypedPropertyDescriptor<long long>::hasStringValue() const
-{
-	return true;
-}
-template<>
-std::string TypedPropertyDescriptor<long long>::getStringValue(const DescribedBase* instance) const
-{
-	return StringConverter<long long>::convertToString(getValue(instance));
-}
-template<>
-bool TypedPropertyDescriptor<long long>::setStringValue(DescribedBase* instance, const std::string& text) const
-{
-	long long value;
-	if (StringConverter<long long>::convertToValue(text, value))
 	{
 		setValue(instance, value);
 		return true;
@@ -539,40 +483,6 @@ void ARL::Reflection::TypedPropertyDescriptor<int>::writeValue(const DescribedBa
 }
 
 template<>
-void ARL::Reflection::TypedPropertyDescriptor<long>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-{
-	if (!element->isXsiNil())
-	{
-		long value;
-		if (element->getValue(value))
-			setValue(instance, value);
-	}
-}
-
-template<>
-void ARL::Reflection::TypedPropertyDescriptor<long>::writeValue(const DescribedBase* instance, XmlElement* element) const
-{
-	element->setValue(getValue(instance));
-}
-
-template<>
-void ARL::Reflection::TypedPropertyDescriptor<long long>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-{
-	if (!element->isXsiNil())
-	{
-		long value;
-		if (element->getValue(value))
-			setValue(instance, value);
-	}
-}
-
-template<>
-void ARL::Reflection::TypedPropertyDescriptor<long long>::writeValue(const DescribedBase* instance, XmlElement* element) const
-{
-	element->setValue(getValue(instance));
-}
-
-template<>
 void ARL::Reflection::TypedPropertyDescriptor<class G3D::Vector2>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 {
 	if (!element->isXsiNil())
@@ -677,16 +587,16 @@ const Type& Type::getSingleton<int>()
 }
 
 template<>
-const Type& Type::getSingleton<long>()
+const Type& Type::getSingleton<long long>()
 {
-	static TType<long> type("long");
+	static TType<long long> type("long long");
 	return type;
 }
 
 template<>
-const Type& Type::getSingleton<long long>()
+const Type& Type::getSingleton<long>()
 {
-	static TType<long long> type("int64");
+	static TType<long> type("long");
 	return type;
 }
 
@@ -715,74 +625,7 @@ int& ARL::Reflection::Variant::convert<int>(void)
 		_type = &Type::singleton<int>();
 	}
 
-	else if (_type->isType<long long>())
-	{
-		value = (int)cast<long long>();
-		_type = &Type::singleton<int>();
-	}
-
 	return genericConvert<int>();
-}
-
-template<>
-long& ARL::Reflection::Variant::convert<long>(void)
-{
-	// Convert double to int
-	if (_type->isType<double>())
-	{
-		value = G3D::iRound(cast<double>());
-		_type = &Type::singleton<long>();
-	}
-
-	// Convert float to int
-	if (_type->isType<float>())
-	{
-		value = G3D::iRound(cast<float>());
-		_type = &Type::singleton<long>();
-	}
-
-	// Convert bool to int
-	if (_type->isType<bool>())
-	{
-		value = (cast<bool>() ? 1 : 0);
-		_type = &Type::singleton<long>();
-	}
-
-	return genericConvert<long>();
-}
-
-template<>
-long long& ARL::Reflection::Variant::convert<long long>(void)
-{
-	// Convert double to int64
-	if (_type->isType<double>())
-	{
-		value = G3D::llRound(cast<double>());
-		_type = &Type::singleton<long long>();
-	}
-
-	// Convert float to int64
-	if (_type->isType<float>())
-	{
-		value = G3D::llRound(cast<float>());
-		_type = &Type::singleton<long long>();
-	}
-
-	// int to int64
-	if (_type->isType<int>())
-	{
-		value = (long long)(cast<int>() != 0);
-		_type = &Type::singleton<long long>();
-	}
-
-	// Convert bool to int64
-	if (_type->isType<bool>())
-	{
-		value = (cast<bool>() ? 1 : 0);
-		_type = &Type::singleton<long long>();
-	}
-
-	return genericConvert<long long>();
 }
 
 template<>
@@ -813,13 +656,6 @@ bool& ARL::Reflection::Variant::convert<bool>(void)
 	else if (_type->isType<double>())
 	{
 		value = (bool) (cast<double>()!=0.0);
-		_type = &Type::singleton<bool>();
-	}
-
-	// Convert int64 to bool
-	else if (_type->isType<long long>())
-	{
-		value = (bool)(cast<long long>()!=0);
 		_type = &Type::singleton<bool>();
 	}
 
@@ -857,12 +693,6 @@ float& ARL::Reflection::Variant::convert<float>(void)
 		_type = &Type::singleton<float>();
 	}
 
-	else if (_type->isType<long long>())
-	{
-		value = (float)cast<long long>();
-		_type = &Type::singleton<float>();
-	}
-
 	return genericConvert<float>();
 }
 
@@ -897,12 +727,6 @@ double& ARL::Reflection::Variant::convert<double>(void)
 	else if (_type->isType<float>())
 	{
 		value = (double) cast<float>();
-		_type = &Type::singleton<double>();
-	}
-
-	else if (_type->isType<long long>())
-	{
-		value = (double)cast<long long>();
 		_type = &Type::singleton<double>();
 	}
 
@@ -1012,11 +836,6 @@ std::string& ARL::Reflection::Variant::convert<std::string>(void)
 	else if (isType<long>())
 	{
 		value = StringConverter<long>::convertToString(cast<long>());
-		_type = &Type::singleton<std::string>();
-	}
-	else if (isType<long long>())
-	{
-		value = StringConverter<long long>::convertToString(cast<long long>());
 		_type = &Type::singleton<std::string>();
 	}
 	else if (isType<float>())
@@ -1938,22 +1757,16 @@ void ARL::Reflection::TypedPropertyDescriptor<G3D::Color3>::writeValue(const Des
 {
 	// Write the data out in accordance with ROBLOX Schema
 
-	XmlElement* xElement = element->addChild(tag_R);
-	XmlElement* yElement = element->addChild(tag_G);
-	XmlElement* zElement = element->addChild(tag_B);
-
-	G3D::Color3 v = getValue(instance);
-	xElement->setValue(v.r);
-	yElement->setValue(v.g);
-	zElement->setValue(v.b);
+	G3D::Color3uint8 v = G3D::Color3uint8(getValue(instance));
+	element->setValue(v.asUInt32());
 }
 
 /////////////////////////////////////////////////////////////////////////////////////
-		/////////////////////////////////////////////////////////////////////////////////////
-		/////////////////////////////////////////////////////////////////////////////////////
-		//
-		// Color3uint8
-		// convert, getSingleton, hasStringValue, getStringValue, setStringValue, readValue, writeValue
+/////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////
+//
+// Color3uint8
+// convert, getSingleton, hasStringValue, getStringValue, setStringValue, readValue, writeValue
 
 template<>
 G3D::Color3uint8& ARL::Reflection::Variant::convert<G3D::Color3uint8>(void)
@@ -2333,4 +2146,3 @@ bool TypedPropertyDescriptor<BinaryString>::setStringValue(DescribedBase* instan
 }
 
 }} // namespaces
-

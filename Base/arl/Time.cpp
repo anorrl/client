@@ -254,9 +254,12 @@ void startMMTimer()
     MMRESULT result = timeSetEvent(
         timerRes, // delay
         timerRes, // resolution (global variable)
-        ticksPerCorrection >= 2
+
+/*        ticksPerCorrection >= 2
                 ? reinterpret_cast<void (*)(UINT, UINT, DWORD_PTR, DWORD_PTR, DWORD_PTR)>(interpolatedCallback)
                 : reinterpret_cast<void (*)(UINT, UINT, DWORD_PTR, DWORD_PTR, DWORD_PTR)>(directCallback),
+*/
+        ticksPerCorrection >= 2 ? interpolatedCallback : directCallback,               // callback function
         NULL, // user data
         TIME_PERIODIC );  // single timer event
 

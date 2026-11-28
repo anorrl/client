@@ -63,7 +63,7 @@
 #include "CountersClient.h"
 
 #include "SimpleJSON.h"
-#include "RbxFormat.h"
+#include "ARLFormat.h"
 
 #ifdef _WIN32
 #include <tlhelp32.h>
@@ -79,6 +79,7 @@
 #include <boost/algorithm/string.hpp>
 
 #include <strsafe.h>
+#include <atomic>
 
 std::atomic<long> diagCount = 0;
 std::atomic<long> batchJobCount = 0;
@@ -905,10 +906,8 @@ public:
             }
 
 			{
-				bool useCurl = rand() % 100 < accSettings.GetValueHttpUseCurlPercentageACC();
-				FASTLOG1(FLog::ACCDataModelInit, "Using CURL = %d", useCurl);
-				ARL::Http::SetUseCurl(useCurl);
-
+				FASTLOG(FLog::ACCDataModelInit, "Using CURL!");
+				ARL::Http::SetUseCurl(true);
                 ARL::Http::SetUseStatistics(true);
 			}
 
@@ -1189,7 +1188,6 @@ void stop_CWebService()
 
 void start_CWebService(const std::string& contentpath, bool crashUploaderOnly)
 {
-	ARL::ContentProvider::setAssetFolder("content");
 	CWebService::singleton.reset(new CWebService(crashUploaderOnly));
 }
 
@@ -1338,28 +1336,24 @@ CWebService::~CWebService()
 
 std::string CWebService::GetSettingsKey()
 {
-#ifdef ARL_TEST_BUILD
-	if (ACCServiceSettingsKeyOverwrite.length() > 0)
-		return ACCServiceSettingsKeyOverwrite;
-#endif
-
+	ARL::StandardOut::singleton()->printf(ARL::MESSAGE_SENSITIVE, "settings key: \"%s\"", settingsKey.c_str());
 	if (settingsKey.length() == 0)
 	{
-		CRegKey key;
-		if (SUCCEEDED(key.Open(HKEY_LOCAL_MACHINE, "Software\\kuro.remover\\ANORRL\\", KEY_READ))) 
+		const char* envKey = std::getenv("ACC_ACCESS_KEY");
+		if (envKey && *envKey)
 		{
-			CHAR keyData[MAX_PATH];
-			ULONG bufLen = MAX_PATH-1;
-			if (SUCCEEDED(key.QueryStringValue("SettingsKey", keyData, &bufLen))) 
-			{
-				keyData[bufLen] = 0;
-				settingsKey = std::string(keyData);
-				FASTLOGS(FLog::ACCServiceInit, "Read settings key: %s", settingsKey);
-			}
+			settingsKey = std::string(envKey);
+			ARL::StandardOut::singleton()->printf(
+				ARL::MESSAGE_SENSITIVE, "Got settings key: %s", settingsKey.c_str());
+		}
+		else
+		{
+			ARL::StandardOut::singleton()->printf(
+				ARL::MESSAGE_WARNING, "No settings key has been set!");
 		}
 		
 		if (settingsKey.length() != 0)
-			settingsKey = "ACCService" + settingsKey;
+			settingsKey = "ACCSettings" + settingsKey;
 	}
 
 	return settingsKey;
@@ -1417,6 +1411,22 @@ void CWebService::LoadAppSettings()
 		baseURLNode->getValue(baseURL);
 		FASTLOGS(FLog::ACCServiceInit, "Got Base url: %s", baseURL);
 		SetBaseURL(baseURL);
+	}
+	else {
+		SetBaseURL("https://www.anorrl.com");
+	}
+
+	const XmlElement* contentFolderNode = root->findFirstChildByTag(ARL::Name::declare("ContentFolder"));
+	if(contentFolderNode)
+	{
+		std::string contentFolder;
+		contentFolderNode->getValue(contentFolder);
+		FASTLOGS(FLog::ACCServiceInit, "Got content folder: %s", contentFolder);
+		ARL::ContentProvider::setAssetFolder(contentFolder.c_str());
+	}
+	else {
+		ARL::StandardOut::singleton()->print(ARL::MESSAGE_WARNING, "content folder fallback");
+		ARL::ContentProvider::setAssetFolder("content");
 	}
 
 

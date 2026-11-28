@@ -6,10 +6,12 @@
 #include <vector>
 
 #include <ctime>
+#ifndef _WIN32
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <fcntl.h>
+#endif
 
 std::string vformat(const char *fmt, va_list argPtr);
 std::wstring vformat(const wchar_t *fmt, va_list argPtr);
@@ -62,7 +64,7 @@ private:
 		sprintf_s(timeBuf, 128, "%02d-%02d-%d %02d:%02d:%02d.%d ", sysTime.wMonth, sysTime.wDay, sysTime.wYear, sysTime.wHour, sysTime.wMinute, sysTime.wSecond, sysTime.wMilliseconds);
 		log << timeBuf << entry << "\n";
 		log.flush();
-#endif
+#else
 		// brought to you by kuro and w3schools i guess
 		time_t now;
 		struct tm* date;
@@ -77,6 +79,7 @@ private:
 		);
 		log << timeBuf << entry << "\n";
 		log.flush();
+#endif
 	}
 
 	STRING logFileName;

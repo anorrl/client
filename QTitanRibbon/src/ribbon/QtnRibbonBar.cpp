@@ -26,6 +26,7 @@
 ****************************************************************************/
 #include <QApplication>
 #include <QMainWindow>
+#include <QDesktopWidget>
 #include <QStyleOption>
 #include <QPainter>
 #include <QScreen>
@@ -912,7 +913,11 @@ void RibbonBarPrivate::currentChanged(int index)
                 rect.setTop(m_rcTabBar.top());
                 rect.setBottom(m_rcTabBar.bottom());
 
-                QRect screen = QApplication::primaryScreen()->availableGeometry();
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+				QRect screen = QApplication::primaryScreen()->availableGeometry();
+#else
+                QRect screen = QApplication::desktop()->availableGeometry();
+#endif
                 int h = height;
                 if (p.mapToGlobal(QPoint(0, rect.bottom())).y() + h <= screen.height()) 
                     pnt = p.mapToGlobal(rect.bottomLeft());
@@ -2839,7 +2844,8 @@ void RibbonBar::wheelEvent(QWheelEvent* event)
     if (!isMaximized())
         return;
 
-    QPointF pos = event->position();
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+	QPointF pos = event->position();
 
     if (!geometry().contains(pos.toPoint()))
         return;
@@ -2848,6 +2854,14 @@ void RibbonBar::wheelEvent(QWheelEvent* event)
 
     bool isScrollDown = angleDelta.y() < 0;
     d.m_tabBar->currentNextTab(isScrollDown);
+#else
+    QPoint pos = event->pos();
+
+    if (!geometry().contains(pos))
+        return;
+
+    d.m_tabBar->currentNextTab(event->delta() < 0);
+#endif
 }
 
 #ifdef CUSTOMIZE_V4_WORK

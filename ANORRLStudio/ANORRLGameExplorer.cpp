@@ -3342,11 +3342,9 @@ void ANORRLGameExplorer::badgesContextMenuHandler(const QPoint& point, EntityPro
 
 	QAction* secretAction = menu.addAction(tr("Toggle Secret"));
 	QAction* renameAction = menu.addAction(tr("Rename"));
-	QAction* removeAction = menu.addAction(tr("Remove From Game"));
 	
 	secretAction->setIcon(QIcon(":/16x16/images/Studio 2.0 icons/16x16/recycle.PNG"));
 	renameAction->setIcon(QIcon(":/16x16/images/Studio 2.0 icons/16x16/rename.png"));
-	removeAction->setIcon(QIcon(":/16x16/images/Studio 2.0 icons/16x16/delete_x_16_h.png"));
 	
 
 
@@ -3367,11 +3365,6 @@ void ANORRLGameExplorer::badgesContextMenuHandler(const QPoint& point, EntityPro
 		UpdateUIManager::Instance().waitForLongProcess(
 			QString("Toggling badge \"%1\" in game").arg(QString::fromStdString(properties->get<std::string>("Name").get())),
 			boost::bind(&blockingToggleBadge, currentGameId, badgeId, &reload));
-	}
-	else if (result == removeAction) {
-		UpdateUIManager::Instance().waitForLongProcess(
-			QString("Removing badge \"%1\" from game").arg(QString::fromStdString(properties->get<std::string>("Name").get())),
-			boost::bind(&blockingRemoveBadge, currentGameId, badgeId, &reload));
 	}
 	else if (FFlag::GameExplorerCopyId && copyIdAction && result == copyIdAction)
 	{
@@ -3474,9 +3467,6 @@ void ANORRLGameExplorer::namedAssetsContextMenuHandler(const QPoint& point, Enti
 	QAction* rename = menu.addAction("Rename");
 	rename->setIcon(QIcon(":/16x16/images/Studio 2.0 icons/16x16/rename.png"));
 
-	QAction* remove = menu.addAction("Remove From Game");
-	remove->setIcon(QIcon(":/16x16/images/Studio 2.0 icons/16x16/delete_x_16_h.png"));
-
 	if (FFlag::GameExplorerCopyPath && (isAudio || isImage))
 	{
 		copyPath = menu.addAction("Copy Path to Clipboard");
@@ -3485,28 +3475,7 @@ void ANORRLGameExplorer::namedAssetsContextMenuHandler(const QPoint& point, Enti
 
 	bool needReload = false;
 	QAction* result = menu.exec(point);
-	if (result == remove)
-	{
-		QMessageBox mb;
-		mb.setText("Assets are referenced by name, so any references to this name will fail to "
-					"load. Are you sure you want to remove this asset?");
-		mb.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
-		if (mb.exec() != QMessageBox::Yes)
-		{
-			return;
-		}
-
-		std::string name = properties->get<std::string>("Name").get();
-		UpdateUIManager::Instance().waitForLongProcess(QString("Removing name"),
-			boost::bind(&blockingRemoveNamedAsset, currentGameId, name, &needReload));
-
-		if (properties->get<int>("AssetTypeId") == (int)ASSET_TYPE_ID_Script)
-		{
-			ANORRLDocManager::Instance().closeDoc(
-				LuaSourceBuffer::fromContentId(ContentId::fromGameAssetName(name)));
-		}
-	}
-	else if (result == rename)
+	if (result == rename)
 	{
 		handleRename(point);
 	}

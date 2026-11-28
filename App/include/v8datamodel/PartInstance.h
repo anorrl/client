@@ -360,6 +360,8 @@ public:
 	SurfaceType getSurfaceType(NormalId surfId) const;
 	void setSurfaceType(NormalId surfId, SurfaceType type);
 
+	void applyToAllSurfaces(SurfaceType type);
+
 	LegacyController::InputType getInput(NormalId surfId) const;
 	void setSurfaceInput(NormalId surfId, LegacyController::InputType inputType);
 

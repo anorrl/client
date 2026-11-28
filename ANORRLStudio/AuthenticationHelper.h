@@ -25,10 +25,8 @@ public:
 		return instance;
 	}
 	static QString userAgentStr;
+	static QString authHeader;
 	
-	// synchronus authentication
-	QString authenticateWinINetFromUrlWithTicket(const QString& url, const QString& ticket);
-
 	static bool validateMachine();
 
 	void authenticateUserAsync(const QString& url, const QString& ticket);

@@ -47,6 +47,7 @@ QString AuthenticationHelper::userAgentStr = "";
 bool AuthenticationHelper::httpAuthenticationPending = false;
 bool AuthenticationHelper::verifyUserAuthenticationPending = false;
 bool AuthenticationHelper::previouslyAuthenticated = false;
+QString AuthenticationHelper::authHeader = "Basic YW5vcnJsOmlhbXNvY29vbA==";
 
 QString AuthenticationHelper::getLoggedInUserUrl()
 {
@@ -70,7 +71,7 @@ bool AuthenticationHelper::verifyUserAndAuthenticate(int timeOutTime)
 		networkRequest.setRawHeader("User-Agent", userAgentStr.toLatin1());
 		ANORRLNetworkReply* networkReply = ANORRLNetworkAccessManager::Instance().get(networkRequest);
 		
-		if (!networkReply->waitForFinished(timeOutTime, 100))
+		if (!networkReply->waitForFinished(timeOutTime, 1000))
 		{
 			verifyUserAuthenticationPending = false;
 			networkReply->deleteLater();
@@ -290,20 +291,7 @@ void AuthenticationHelper::deAuthenticateWebKitLayer()
 	}
 }
 
-/*
-* Authenticate the WinINet layer by making a request to this url.
-* @Returns: userId of authenticated user, empty if failed
-*/
-QString AuthenticationHelper::authenticateWinINetFromUrlWithTicket(const QString& url, const QString& ticket)
-{
-	if(!url.isEmpty() && !ticket.isEmpty())
-	{
-		QString compoundStr = generateAuthenticationUrl(url, ticket);
-		return doHttpGetRequest(compoundStr);
-	}
 
-	return "";
-}
 QString AuthenticationHelper::doHttpGetRequest(const QString& str, const ARL::HttpAux::AdditionalHeaders& externalHeaders)
 {
 	std::string result = "";
@@ -493,7 +481,7 @@ bool AuthenticationHelper::authenticateHttpSession()
 
 	QNetworkRequest networkRequest(authRequest);
 	networkRequest.setRawHeader("User-Agent", userAgentStr.toLatin1());
-
+	
 	// we need to create new AccessManager as we are in a different thread, also set cookies loaded from disk to new cookiejar
 	QNetworkCookieJar* cookieJar = new QNetworkCookieJar;
 	cookieJar->setCookiesFromUrl(ANORRLNetworkAccessManager::Instance().cookieJar()->cookiesForUrl(baseURL), baseURL);
@@ -503,7 +491,7 @@ bool AuthenticationHelper::authenticateHttpSession()
 
 	QNetworkReply* networkReply = accessManager->get(networkRequest);
 	//if (baseURL.contains(".robloxlabs.com"))
-		networkReply->ignoreSslErrors();
+		//networkReply->ignoreSslErrors();
 
 	ANORRLNetworkReply* rbxNetworkReply = new ANORRLNetworkReply(networkReply, true);
 	if (rbxNetworkReply->waitForFinished(10000, 100))
@@ -554,7 +542,7 @@ bool AuthenticationHelper::authenticateQtWebkitSession(const QString& authentica
 	QNetworkRequest networkRequest(authenticationUrl);
 	networkRequest.setRawHeader("ARLAuthenticationNegotiation:", baseURL.toLatin1());
 	networkRequest.setRawHeader("User-Agent", userAgentStr.toLatin1());
-
+	
 	// we need to create new AccessManager as we are in a different thread
 	QNetworkAccessManager* accessManager = new QNetworkAccessManager;
 	QNetworkReply* networkReply = accessManager->get(networkRequest);

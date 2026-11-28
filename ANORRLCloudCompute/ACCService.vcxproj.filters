@@ -271,9 +271,6 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <PublishDLLDependency Include="..\VMProtect\VMProtectSDK32.dll">
-      <Filter>Libraries</Filter>
-    </PublishDLLDependency>
     <PublishDLLDependency Include="Mesa-7.8.1\lib\Debug\GLU32.dll">
       <Filter>Libraries\Mesa\Debug</Filter>
     </PublishDLLDependency>
@@ -335,6 +332,7 @@
       <Filter>Libraries\Mesa\Release</Filter>
     </PublishDLLDependency>
     <PublishDLLDependency Include="gameserver.txt" />
-    <PublishDLLDependency Include="..\fmod\win32\fmod.dll" />
+    <PublishDLLDependency Include="..\fmod\lib\win32\x86\fmod.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\VMProtect\VMProtectWin_2.13\VMProtectSDK32.dll" />
   </ItemGroup>
 </Project>

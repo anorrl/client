@@ -616,15 +616,11 @@ bool Application::Initialize(HWND hWnd, HINSTANCE hInstance)
 	FLog::ResetSynchronizedVariablesState();
 
 	{
-		bool useCurl = rand() % 100 < ARL::ClientAppSettings::singleton().GetValueHttpUseCurlPercentageWinClient();
-		FASTLOG1(FLog::Network, "Using CURL = %d", useCurl);
+		FASTLOG(FLog::Network, "Using CURL!!!");
 		
 		//Earlier renewLoginAsync request happened with curl, now if curl is disabled we need to renew the WinInet session
-		if (!useCurl)
-		{
-			ARL::Http::SetUseCurl(false);
-			authenticationResult = renewLoginAsync(authenticationUrl, authenticationTicket);
-		}
+		ARL::Http::SetUseCurl(true);
+		authenticationResult = renewLoginAsync(authenticationUrl, authenticationTicket);
 
         Http::SetUseStatistics(true);
 	}

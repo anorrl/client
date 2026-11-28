@@ -25,6 +25,14 @@ DYNAMIC_FASTFLAGVARIABLE(SetCoreSendNotifications, false)
 DYNAMIC_FASTFLAGVARIABLE(SetCoreMoveChat, false)
 DYNAMIC_FASTFLAGVARIABLE(SetCoreDisableChatBar, false)
 
+#if _MSC_VER <= 1929
+namespace std {
+	bool isfinite(double num) {
+		return boost::math::isfinite(num);
+	}
+}
+#endif
+
 namespace ARL {
 
 const char* const sBasePlayerGui = "BasePlayerGui";

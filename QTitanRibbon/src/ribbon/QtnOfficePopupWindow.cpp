@@ -26,6 +26,7 @@
 ****************************************************************************/
 #include <QStyle>
 #include <QStyleOption>
+#include <QDesktopWidget>
 #include <QPainter>
 #include <QMouseEvent>
 #include <QApplication>
@@ -533,7 +534,11 @@ void OfficePopupWindowPrivate::handleMouseMoveEvent(QMouseEvent* event)
         const QPoint delta = event->pos() - m_dragPressPosition;
 
         QRect rc = p.rect();
-        QRect rcScreenGeometry = QApplication::primaryScreen()->geometry();
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+		QRect rcScreenGeometry = QApplication::primaryScreen()->geometry();
+#else
+        QRect rcScreenGeometry = QApplication::desktop()->screenGeometry();
+#endif
 
         rc.translate(p.pos() + delta);
 
@@ -1009,7 +1014,11 @@ QPoint OfficePopupWindow::getPosition() const
     }
 #endif // Q_OS_WIN
 
-    QRect screen = QApplication::primaryScreen()->geometry();
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+	QRect screen = QApplication::primaryScreen()->geometry();
+#else
+    QRect screen = QApplication::desktop()->geometry();
+#endif
 
     if (d.m_popupLocation == PopupLocationCenter)
         return QPoint(screen.center().x() + sz.width() / 2, screen.center().y() + sz.height() / 2);

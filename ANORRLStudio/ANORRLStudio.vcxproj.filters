@@ -630,6 +630,15 @@
     <ClCompile Include="generated\qrc_ANORRLStudio.cpp">
       <Filter>Generated Files</Filter>
     </ClCompile>
+    <ClCompile Include="ANORRLAuthModal.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="generated\moc_ANORRLAuthModal.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ANORRLProjectsWidget.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AuthoringSettings.h">
@@ -752,53 +761,46 @@
     <ClInclude Include="generated\ui_TeamCreate.h">
       <Filter>Generated Files</Filter>
     </ClInclude>
+    <ClInclude Include="generated\ui_Projects.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ANORRLProjectsWidget.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <PublishDLLDependency Include="..\VMProtect\VMProtectSDK32.dll">
-      <Filter>Libraries</Filter>
-    </PublishDLLDependency>
     <PublishDLLDependency Include="..\RbxDebug\bin\Debug\RbxDebug.dll">
       <Filter>Libraries\Debug</Filter>
     </PublishDLLDependency>
     <PublishDLLDependency Include="..\RbxDebug\bin\Debug\RbxDebug.pdb">
       <Filter>Libraries\Debug</Filter>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="..\openssl\libeay32.dll">
-      <Filter>Libraries\openssl</Filter>
-    </PublishDLLDependency>
-    <PublishDLLDependency Include="..\openssl\libssl32.dll">
-      <Filter>Libraries\openssl</Filter>
-    </PublishDLLDependency>
-    <PublishDLLDependency Include="..\openssl\ssleay32.dll">
-      <Filter>Libraries\openssl</Filter>
-    </PublishDLLDependency>
-    <PublishDLLDependency Include="..\fmod\win32\fmod.dll">
-      <Filter>Libraries</Filter>
-    </PublishDLLDependency>
     <PublishDLLDependency Include="..\Rendering\OpenVR\bin\win32\openvr_api.dll" />
-    <PublishDLLDependency Include="..\SDL2\Win\2.0.4\SDL2.dll" />
-    <PublishDLLDependency Include="..\SDL2\Win\2.0.4\SDL2.pdb" />
     <PublishDLLDependency Include="..\Rendering\ShaderCompiler\d3dcompiler_47.dll">
       <Filter>Content Files</Filter>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Multimediad.dll" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Multimediad.pdb" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Cored.dll" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Cored.pdb" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Guid.dll" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Guid.pdb" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Networkd.dll" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Networkd.pdb" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5WebKitd.dll" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5WebKitd.pdb" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Xmld.dll" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Xmld.pdb" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Multimedia.dll" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Core.dll" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Gui.dll" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Network.dll" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5WebKit.dll" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\Qt5Xml.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\phonond4.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\phonond4.pdb" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtCored4.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtCored4.pdb" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtGuid4.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtGuid4.pdb" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtNetworkd4.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtNetworkd4.pdb" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtWebKitd4.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtWebKitd4.pdb" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtXmld4.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtXmld4.pdb" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\phonon4.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtCore4.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtGui4.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtNetwork4.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtWebKit4.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtXml4.dll" />
+    <PublishDLLDependency Include="..\fmod\lib\win32\x86\fmod.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\SDL2.0.4\VisualC\Win32\Release\SDL2.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\SDL2.0.4\VisualC\Win32\Release\SDL2.pdb" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\VMProtect\VMProtectWin_2.13\VMProtectSDK32.dll" />
   </ItemGroup>
   <ItemGroup>
     <Moc Include="AuthenticationHelper.h">
@@ -1020,6 +1022,9 @@
     <Moc Include="ANORRLPluginHost.h">
       <Filter>Header Files</Filter>
     </Moc>
+    <Moc Include="ANORRLAuthModal.h">
+      <Filter>Header Files</Filter>
+    </Moc>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="ExternalHandlers.h">
@@ -1039,7 +1044,7 @@
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <Library Include="..\SDL2\Win\2.0.4\SDL2.lib" />
+    <Library Include="$(CONTRIB_PATH)\SDL2.0.4\VisualC\Win32\Release\SDL2.lib" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ANORRLStudio.vcxproj" />
@@ -1086,6 +1091,7 @@
     <Uic Include="resources\qt\TeamCreate.ui">
       <Filter>Resource Files\QT</Filter>
     </Uic>
+    <Uic Include="resources\qt\Projects.ui" />
   </ItemGroup>
   <ItemGroup>
     <Xml Include="content\ANORRLStudioRibbon.xml">

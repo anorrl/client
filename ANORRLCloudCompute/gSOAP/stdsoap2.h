@@ -572,8 +572,8 @@ A commercial use license is available from Genivia, Inc., contact@genivia.com
 #  include <wspiapi.h>
 #  define SOAP_GAI_STRERROR gai_strerrorA
 # else
-#  include <winsock.h> /* Visual Studio 2005 users: you must install the Platform SDK (R2) */
-/* # include <winsock2.h> */ /* Alternative: use winsock2 (not available with eVC) */
+//#  include <winsock.h>  /* Visual Studio 2005 users: you must install the Platform SDK (R2) */
+#  include <winsock2.h> /* Alternative: use winsock2 (not available with eVC) */
 # endif
 #else
 # ifdef VXWORKS

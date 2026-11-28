@@ -27,19 +27,22 @@
 #include <QApplication>
 #include <QWidget>
 #include <QPainter>
+#include <QLayout>
 #include <QPixmap>
 #include <QPaintEngine>
 #include <QStyleOption>
 #include <QStatusBar>
 #include <QToolButton>
-#include <qpa/qplatformnativeinterface.h>
-#include <QPaintEngine>
 #include <QLibrary>
+#include <QDesktopWidget>
 #include <qevent.h>
 
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
-#include <QtGui>
-#include <QtWidgets>
+#include <private/qpaintengine_raster_p.h>
+#include <private/qwidget_p.h>
+#include <QtGui/qwindow.h>
+#include <qpa/qplatformwindow.h>
+#include <private/qapplication_p.h>
 #endif
 
 #include "QtnRibbonSystemPopupBar.h"

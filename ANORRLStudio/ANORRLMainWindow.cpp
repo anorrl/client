@@ -222,7 +222,7 @@ ANORRLMainWindow::ANORRLMainWindow(const QMap<QString, QString> argMap)
 
 			srand(time(NULL)); // call just once or explode or something
 
-			int numberOfSplashes = 60;
+			int numberOfSplashes =	10;
 
 			int randSplashNumber = rand() % numberOfSplashes + 1;
 			if (randSplashNumber <= 0) {
@@ -232,7 +232,7 @@ ANORRLMainWindow::ANORRLMainWindow(const QMap<QString, QString> argMap)
 				randSplashNumber = numberOfSplashes;
 			}
 
-			std::string path = ARL::format(":/images/ANORRLStudioSplash-%s.png", std::to_string(randSplashNumber).c_str());
+			std::string path = ARL::format(":/images/splashes/ANORRLStudioSplash-%s.png", std::to_string(randSplashNumber).c_str());
 
             m_splashScreen = new QSplashScreen(this,QPixmap(path.c_str()));
 
@@ -331,42 +331,7 @@ ANORRLMainWindow::ANORRLMainWindow(const QMap<QString, QString> argMap)
 			StudioUtilities::setAvatarMode(false);
 		}
         
-		{
-#ifdef __APPLE__
-			int useCurlPercentage = ARL::ClientAppSettings::singleton().GetValueHttpUseCurlPercentageMacStudio();
-#else
-			int useCurlPercentage = ARL::ClientAppSettings::singleton().GetValueHttpUseCurlPercentageWinStudio();
-#endif
-			bool useCurl = rand() % 100 < useCurlPercentage;
-#ifdef _WIN32
-			{
-				INTERNET_PER_CONN_OPTION_LIST    List;
-				INTERNET_PER_CONN_OPTION         Option[1];
-				unsigned long                    nSize = sizeof(INTERNET_PER_CONN_OPTION_LIST);
-
-				Option[0].dwOption = INTERNET_PER_CONN_FLAGS;
-
-				List.dwSize = sizeof(INTERNET_PER_CONN_OPTION_LIST);
-				List.pszConnection = NULL;
-				List.dwOptionCount = 1;
-				List.dwOptionError = 0;
-				List.pOptions = Option;
-
-				if (InternetQueryOption(NULL, INTERNET_OPTION_PER_CONNECTION_OPTION, &List, &nSize))
-				{
-					if (Option[0].Value.dwValue & PROXY_TYPE_PROXY)
-					{
-						// As of when this was added, curl could not handle ssl over proxies
-						// so fall back to win inet when proxy is detected
-						useCurl = false;
-					}
-				}
-			}
-#endif
-			FASTLOG1(FLog::Network, "Use CURL = %d", useCurl);
-			ARL::Http::SetUseCurl(useCurl);
-		}
-
+		ARL::Http::SetUseCurl(true);
         ARL::Http::useDefaultTimeouts = false;
 		
 		if(StudioUtilities::isFirstTimeOpeningStudio())
@@ -380,9 +345,6 @@ ANORRLMainWindow::ANORRLMainWindow(const QMap<QString, QString> argMap)
 		{
 			retentionData.setValue(kRetentionLastRunDateKey, dateString);
 		}
-
-		// think smart
-		//QtConcurrent::run(this, &ANORRLMainWindow::checkInternetConnectionSendCounter, anorrlRequest);
 
 		if (AuthoringSettings::singleton().getUIStyle() == AuthoringSettings::Ribbon)
         {
@@ -409,28 +371,6 @@ ANORRLMainWindow::ANORRLMainWindow(const QMap<QString, QString> argMap)
             }
         }
 #endif
-		if (false) {
-			QPalette dark_palette;
-			dark_palette.setColor(QPalette::Window, QColor(53, 53, 53));
-			dark_palette.setColor(QPalette::WindowText, Qt::white);
-			dark_palette.setColor(QPalette::Base, QColor(35, 35, 35));
-			dark_palette.setColor(QPalette::AlternateBase, QColor(53, 53, 53));
-			dark_palette.setColor(QPalette::ToolTipBase, QColor(25, 25, 25));
-			dark_palette.setColor(QPalette::ToolTipText, Qt::white);
-			dark_palette.setColor(QPalette::Text, Qt::white);
-			dark_palette.setColor(QPalette::Button, QColor(53, 53, 53));
-			dark_palette.setColor(QPalette::ButtonText, Qt::white);
-			dark_palette.setColor(QPalette::BrightText, Qt::red);
-			dark_palette.setColor(QPalette::Link, QColor(42, 130, 218));
-			dark_palette.setColor(QPalette::Highlight, QColor(42, 130, 218));
-			dark_palette.setColor(QPalette::HighlightedText, QColor(35, 35, 35));
-			dark_palette.setColor(QPalette::Active, QPalette::Button, QColor(53, 53, 53));
-			dark_palette.setColor(QPalette::Disabled, QPalette::ButtonText, Qt::darkGray);
-			dark_palette.setColor(QPalette::Disabled, QPalette::WindowText, Qt::darkGray);
-			dark_palette.setColor(QPalette::Disabled, QPalette::Text, Qt::darkGray);
-			dark_palette.setColor(QPalette::Disabled, QPalette::Light, QColor(53, 53, 53));
-			QApplication::setPalette(dark_palette);
-		}
 
 		if (FFlag::StudioCheckForUpgradeEnabled)
 		{
@@ -2556,16 +2496,19 @@ void ANORRLMainWindow::updateDiscordRPC()
 
 		switch (pDoc->docType()) {
 		case IANORRLDoc::ARLDocType::BROWSER:
-			docTypeString = "Browsing";
+			docTypeString = "Surfing the web";
 			break;
 		case IANORRLDoc::ARLDocType::IDE:
-			docTypeString = "Developing";
+			docTypeString = "Enjoying the IDE";
 			break;
 		case IANORRLDoc::ARLDocType::SCRIPT:
-			docTypeString = "Scripting";
+			docTypeString = "Scripting something...";
 			break;
 		case IANORRLDoc::ARLDocType::OBJECTBROWSER:
-			docTypeString = "Browsing";
+			docTypeString = "Browsing the Object Browser";
+			break;
+		case IANORRLDoc::ARLDocType::PROJECTS:
+			docTypeString = "Browsing the Projects";
 			break;
 		}
 
@@ -2933,4 +2876,10 @@ void ANORRLMainWindow::onIDEDocViewInitialized()
         onDeleteSplashScreen();
 }
 
+bool ANORRLMainWindow::doLoginModal() {
+	bool created = false;
+	AuthLoginModal dialog;
+	dialog.runModal(this, &created);
+	return created;
+}
 

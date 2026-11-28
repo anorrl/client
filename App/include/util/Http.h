@@ -192,30 +192,12 @@ namespace ARL
 
 	private:
         void httpGetPost(bool isPost, std::istream& dataStream, const std::string& contentType, bool compressData, const HttpAux::AdditionalHeaders& additionalHeaders, bool allowExternal, std::string& response, bool forceNativeHttp = false);
-#if defined(_WIN32)
-        void httpGetPostWinInet(bool isPost, std::istream& dataStream, const std::string& contentType, bool compressData, const HttpAux::AdditionalHeaders& additionalHeaders, bool allowExternal, std::string& response);
-        void httpGetPostWinHttp(bool isPost, std::istream& dataStream, const std::string& contentType, bool compressData, const HttpAux::AdditionalHeaders& additionalHeaders, bool allowExternal, std::string& response);
-#elif defined(__APPLE__)
+#if defined(__APPLE__)
         void httpGetPostImpl(bool isPost, std::istream& dataStream, const std::string& contentType, bool compressData, const HttpAux::AdditionalHeaders& additionalHeaders, bool allowExternal, std::string& response);
 #endif
-		bool doHttpGetPostWithNativeFallbackForReporting(bool isPost, std::istream& dataStream, const std::string& contentType, bool compressData, const HttpAux::AdditionalHeaders& additionalHeaders, bool allowExternal, std::string& response);
-
 		void ThrowIfFailure(bool success, const char* message);
-
-#ifdef _WIN32
-		static void setCookiesForDomainWinInet(const std::string& domain, const std::string& cookies);
-#endif
 	public:
-#ifdef _WIN32
-		void onWinHttpRedirect(unsigned long dwInternetStatus, std::string redirectUrl);
-#endif
-
 		static void ThrowIfFailure(bool success, const char* url, const char* message);	
-
-#if defined(_WIN32)
-		static void ThrowLastError(int error, const char* url, const char* message);
-#endif
-
 		static void setProxy(const std::string& host, long port = 0);
 
 		// These methods are not safe to be called from static initializers, because they rely on

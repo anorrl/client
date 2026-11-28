@@ -24,18 +24,32 @@
 **  ADDITIONAL RESTRICTIONS.
 **
 ****************************************************************************/
-#include <QtWidgets/QToolTip>
 #include <QPaintEngine>
+#include <QApplication>
+
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+#include <QtWidgets/QToolTip>
 #include <QtWidgets/QApplication>
-#include <QCoreApplication>
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QLineEdit>
 #include <QtWidgets/QRadioButton>
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QTabBar>
-#include <QBitmap>
 #include <QtWidgets/QMdiArea>
 #include <QtWidgets/QStackedWidget>
+#else
+#include <QToolTip>
+#include <QCoreApplication>
+#include <QComboBox>
+#include <QLineEdit>
+#include <QRadioButton>
+#include <QLabel>
+#include <QTabBar>
+#include <QMdiArea>
+#include <QStackedWidget>
+#endif
+
+#include <QBitmap>
 #include <qevent.h>
 #include <QLibrary>
 
@@ -308,7 +322,7 @@ void RibbonStylePrivate::updateColors()
     m_paintManeger->modifyColors();
 }
 
-void RibbonStylePrivate::tabLayout(const QStyleOptionTab* opt, const QWidget* widget, QRect* textRect, QRect* iconRect) const
+void RibbonStylePrivate::tabLayout(const ARLQStyleOptionTab3* opt, const QWidget* widget, QRect* textRect, QRect* iconRect) const
 {
     QTN_P(const RibbonStyle);
     const QStyle* proxyStyle = p.proxy();
@@ -858,7 +872,7 @@ int RibbonStyle::pixelMetric(PixelMetric pm, const QStyleOption* option, const Q
                     strFirstRow = strSecondRow;
                     
                 QFontMetrics fm(but->fontMetrics);
-                int wid = fm.horizontalAdvance(strFirstRow) + 12 + 4; // + 4 - Glyph 
+                int wid = fm.width(strFirstRow) + 12 + 4; // + 4 - Glyph 
                     
                 QPixmap soCenter = cached("RibbonGroupButton.png");
                 QRect rcSrc = sourceRectImage(soCenter.rect(), 0, 3);
@@ -1121,7 +1135,7 @@ QSize RibbonStyle::sizeFromContents(ContentsType ct, const QStyleOption* opt, co
                             QFont fontBold = mi->font;
                             fontBold.setBold(true);
                             QFontMetrics fmBold(fontBold);
-                            w += fmBold.horizontalAdvance(mi->text) - fm.horizontalAdvance(mi->text);
+                            w += fmBold.width(mi->text) - fm.width(mi->text);
                         }
 
                         int checkcol = qMax(maxpmw, windowsCheckMarkWidth); // Windows always shows a check column
@@ -1216,12 +1230,12 @@ QRect RibbonStyle::subControlRect(ComplexControl cc, const QStyleOptionComplex* 
                                 if (!strFirstRow.isEmpty())
                                 {
                                     textSize = opt->fontMetrics.size(Qt::TextShowMnemonic, strFirstRow);
-                                    textSize.setWidth(textSize.width() + opt->fontMetrics.horizontalAdvance(QLatin1Char(' '))*2);
+                                    textSize.setWidth(textSize.width() + opt->fontMetrics.width(QLatin1Char(' '))*2);
                                 }
                                 if (!strSecondRow.isEmpty())
                                 {
                                     QSize textSize1 = opt->fontMetrics.size(Qt::TextShowMnemonic, strSecondRow);
-                                    textSize1.setWidth(textSize1.width() + opt->fontMetrics.horizontalAdvance(QLatin1Char(' '))*2);
+                                    textSize1.setWidth(textSize1.width() + opt->fontMetrics.width(QLatin1Char(' '))*2);
                                     textSize.setWidth(qMax(textSize.width(), textSize1.width()));
                                 }
                                 ret.adjust(0, tb->iconSize.height()+8, 0, 0);
@@ -1256,7 +1270,7 @@ QRect RibbonStyle::subElementRect(SubElement sr, const QStyleOption* opt, const 
                 if (qobject_cast<QMdiArea*>(widget->parentWidget()))
                 {
                     QTN_D(const RibbonStyle);
-                    QStyleOptionTab tabV3(*tab);
+                    ARLQStyleOptionTab3 tabV3(*tab);
                     QRect dummyIconRect;
                     d.tabLayout(&tabV3, widget, &r, &dummyIconRect);
 
@@ -1932,7 +1946,7 @@ bool RibbonStyle::drawTabBarTabLabel(const QStyleOption* opt, QPainter* p, const
 
     if (const QStyleOptionTab *tab = qstyleoption_cast<const QStyleOptionTab*>(opt))
     {
-        QStyleOptionTab tabV2(*tab);
+        ARLQStyleOptionTab3 tabV2(*tab);
         QRect tr = tabV2.rect;
         bool verticalTabs = tabV2.shape == QTabBar::RoundedEast
             || tabV2.shape == QTabBar::RoundedWest

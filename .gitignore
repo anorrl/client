@@ -72,3 +72,6 @@ App/tmp.h
 QTitanRibbon\src\shared\ribbon\release
 vcpkg/
 build/
+*.pdb
+*.lib
+*.unsuccessfulbuild

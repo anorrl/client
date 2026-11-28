@@ -501,12 +501,6 @@ void Http::SetUseCurl(bool value)
 void Http::setCookiesForDomain(const std::string& domain, const std::string& cookies)
 {
     HttpPlatformImpl::setCookiesForDomain(domain, cookies);
-#if defined(_WIN32)
-	if (!useCurlHttpImpl && Http::defaultApi == WinInet)
-	{
-		setCookiesForDomainWinInet(domain, cookies);
-	}
-#endif
 }
 
 void Http::getCookiesForDomain(const std::string& domain, std::string& cookies){
@@ -522,29 +516,9 @@ void Http::ThrowIfFailure(bool success, const char* url, const char* message)
 {
     if (!success)
     {
-#if defined(_WIN32)
-        ThrowLastError(GetLastError(), url, message);
-#else
         throw ARL::runtime_error("%s: %s", url, message);
-#endif
     }
 }
-
-#if defined(_WIN32)
-void Http::ThrowLastError(int err, const char* url, const char* message)
-{
-    TCHAR buffer[256];
-    if (::FormatMessage(
-            FORMAT_MESSAGE_FROM_SYSTEM,
-            NULL, err,
-            MAKELANGID(LANG_NEUTRAL, SUBLANG_SYS_DEFAULT),
-            buffer, 256, NULL) == 0
-        )
-        throw ARL::runtime_error("%s: %s, err=0x%X", url, message, err);
-    else
-        throw ARL::runtime_error("%s: %s, %s", url, message, buffer);
-}
-#endif // ifdef _WIN32
 
 void Http::httpGetPost(bool isPost, std::istream& dataStream,
 					   const std::string& contentType, bool compressData,
@@ -627,14 +601,13 @@ void Http::httpGetPost(bool isPost, std::istream& dataStream,
     }
     catch (const ARL::http_status_error& e)
     {
-		bool didMakeNativeRequest = doHttpGetPostWithNativeFallbackForReporting(isPost, dataStream, contentType, compressData, additionalHeaders,
-				externalRequest, response);
+        bool didMakeNativeRequest = false;
 		
         if (recordStatistics)
         {
             HTTPStatistics::failure(httpTimer.delta().msec(), url.c_str(), response.size(), e.what(), e.statusCode);
         }
-		if(!didMakeNativeRequest) throw;
+		throw;
     }
     catch (const std::exception& e)
     {
@@ -674,32 +647,6 @@ void Http::get(
 {
     threadPool->schedule(boost::bind(&doGet, *this, externalRequest, handler));
 }
-
-#if defined(_WIN32)
-void Http::onWinHttpRedirect(unsigned long dwInternetStatus, std::string redirectUrl)
-{
-    // This function determines if we are redirecting to a CDN.
-    // If so, then record an alternate URL in case the CDN fails.
-    // The alternate URL is the corresponding Amazon S3 URL.
-    // bitgravity:
-    int pos = redirectUrl.find("bg.anorrl");
-    if (pos != std::string::npos)
-    {
-        alternateUrl = redirectUrl.substr(0, pos);
-        alternateUrl += redirectUrl.substr(pos + 2);
-        return;
-    }
-
-    // cloudfront:
-    pos = redirectUrl.find("-cf.anorrl");
-    if (pos != std::string::npos)
-    {
-        alternateUrl = redirectUrl.substr(0, pos);
-        alternateUrl += redirectUrl.substr(pos + 3);
-        return;
-    }
-}
-#endif // ifdef _WIN32
 
 static void doPostStream(std::string url, boost::shared_ptr<std::istream> input,
 						 const std::string& contentType, bool compress, bool externalRequest, bool recordStatistics,
@@ -922,30 +869,6 @@ bool Http::trustCheck(const char* url, bool externalRequest)
     }
 
     return false;
-}
-
-bool Http::doHttpGetPostWithNativeFallbackForReporting(bool isPost, std::istream& dataStream, const std::string& contentType, bool compressData, const HttpAux::AdditionalHeaders& additionalHeaders, bool allowExternal, std::string& response)
-{
-#ifdef __ANDROID__
-	return false;
-#endif
-
-	std::string counterMultiUrl = GetCountersMultiIncrementUrl(::GetBaseURL(), ARL::Stats::countersApiKey);
-	std::string counterSingleUrl = GetCountersUrl(::GetBaseURL(), ARL::Stats::countersApiKey);
-	std::string statsURL = ARL::format("%sgame/report-stats", ::GetBaseURL().c_str());
-	std::string inFluxBaseURL = DFString::HttpInfluxURL;
-	
-
-	if((url.compare(0, counterMultiUrl.length(), counterMultiUrl) == 0 ||
-		url.compare(0, counterSingleUrl.length(), counterSingleUrl) == 0 ||
-		url.compare(0, statsURL.length(), statsURL) == 0 ||
-		url.compare(0, inFluxBaseURL.length(), inFluxBaseURL) == 0 ))
-	{
-		response.clear();
-		httpGetPost(isPost, dataStream, contentType, compressData, additionalHeaders, allowExternal, response, true);
-		return true;
-	}
-	return false;
 }
 
 void Http::applyAdditionalHeaders(ARL::HttpAux::AdditionalHeaders& outHeaders)

@@ -47,7 +47,9 @@ namespace ARL
     RakNet::BitStream& operator << (RakNet::BitStream& stream, unsigned int value);
 
     RakNet::BitStream& operator << (RakNet::BitStream& stream, unsigned long long);
+#ifndef _WIN32
     RakNet::BitStream& operator << (RakNet::BitStream& stream, uint64_t);
+#endif
 
     RakNet::BitStream& operator << (RakNet::BitStream& stream, bool value);
 

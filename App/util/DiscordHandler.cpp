@@ -2,6 +2,8 @@
 
 #include "util/DiscordHandler.h"
 
+DYNAMIC_FASTFLAGVARIABLE(EnableDiscordRPC, false)
+
 namespace ARL {
 
 	bool DiscordHandler::initialized = false;
@@ -9,7 +11,7 @@ namespace ARL {
 	std::string DiscordHandler::details = std::string("[[ details here ]]");
 
 	void DiscordHandler::SetDetails(std::string value) {
-		if (!initialized)
+		if (!initialized || !DFFlag::EnableDiscordRPC)
 			return;
 
 		details = value;
@@ -18,7 +20,7 @@ namespace ARL {
 	}
 
 	void DiscordHandler::SetState(std::string value) {
-		if (!initialized)
+		if (!initialized || !DFFlag::EnableDiscordRPC)
 			return;
 
 		state = value;
@@ -28,7 +30,7 @@ namespace ARL {
 
 	void DiscordHandler::Initialise(const char* applicationID)
 	{
-		if (initialized)
+		if (initialized || !DFFlag::EnableDiscordRPC)
 			return;
 
 #if !defined(ARL_ACC_SECURITY) && !defined(__linux__)
@@ -44,7 +46,7 @@ namespace ARL {
 
 	void DiscordHandler::UpdateActivity()
 	{
-		if (!initialized)
+		if (!initialized || !DFFlag::EnableDiscordRPC)
 			return;
 
 #if !defined(ARL_ACC_SECURITY) && !defined(__linux__)
@@ -56,16 +58,11 @@ namespace ARL {
 		discordPresence.instance = 1;
 		Discord_UpdatePresence(&discordPresence);
 #endif
-
-		/*discordPresence.endTimestamp = time(0) + 5 * 60;
-		discordPresence.largeImageKey = "canary-large";
-		discordPresence.smallImageKey = "ptb-small";*/
-		
 	}
 
 	void DiscordHandler::Shutdown()
 	{
-		if (!initialized)
+		if (!initialized || !DFFlag::EnableDiscordRPC)
 			return;
 #if !defined(ARL_ACC_SECURITY) && !defined(__linux__)
 		Discord_ClearPresence();

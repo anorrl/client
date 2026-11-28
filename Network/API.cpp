@@ -302,10 +302,12 @@ void isDebuggedDirectThreadFunc(weak_ptr<ARL::DataModel> weakDataModel)
         boost::this_thread::sleep(boost::posix_time::milliseconds(kSleepBetweenChecksMillis));
     }
 }
-} // namespace
+
 #endif
+} // namespace
 
 void ARL::spawnDebugCheckThreads(weak_ptr<ARL::DataModel> dataModel) {
 	boost::thread t(boost::bind(&isDebuggedDirectThreadFunc, dataModel));
 }
+
 #endif

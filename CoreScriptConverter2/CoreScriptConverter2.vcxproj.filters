@@ -6,12 +6,8 @@
     <ClCompile Include="..\ClientShared\DataModelEmptySerialize.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <PublishDLLDependency Include="..\VMProtect\VMProtectSDK32.dll">
-      <Filter>Libraries</Filter>
-    </PublishDLLDependency>
-    <PublishDLLDependency Include="..\fmod\win32\fmod.dll">
-      <Filter>Libraries</Filter>
-    </PublishDLLDependency>
+    <PublishDLLDependency Include="..\fmod\lib\win32\x86\fmod.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\VMProtect\VMProtectWin_2.13\VMProtectSDK32.dll" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Libraries">

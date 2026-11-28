@@ -25,6 +25,7 @@
 **
 ****************************************************************************/
 #include <QApplication>
+#include <QDesktopWidget>
 #include <QMainWindow>
 #include <QPainter>
 #include <QStyle>
@@ -35,7 +36,6 @@
 #include <QToolButton>
 #include <QListWidget>
 #include <QMdiArea>
-#include <QScreen>
 
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
 #include <qdrawutil.h>
@@ -47,6 +47,13 @@
 
 #include "../src/ribbon/QtnOfficePopupMenu.h"
 
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+#define ARLQStyleOptionFrame3 QStyleOptionFrame
+#define ARLQStyleOptionViewItem4 QStyleOptionViewItem
+#else
+#define ARLQStyleOptionFrame3 QStyleOptionFrameV3
+#define ARLQStyleOptionViewItem4 QStyleOptionViewItemV4
+#endif
 
 using namespace Qtitan;
 
@@ -729,7 +736,7 @@ bool OfficePaintManager::drawShapedFrame(const QStyleOption* opt, QPainter* p, c
     bool ret = false;
     if (const QMdiArea* mdiArea = qobject_cast<const QMdiArea*>(w))
     {
-        if (const QStyleOptionFrame* f = qstyleoption_cast<const QStyleOptionFrame*>(opt)) 
+        if (const ARLQStyleOptionFrame3* f = qstyleoption_cast<const ARLQStyleOptionFrame3*>(opt)) 
         {
             int frameShape  = f->frameShape;
             int frameShadow = QFrame::Plain;
@@ -1144,7 +1151,7 @@ bool OfficePaintManager::drawSizeGrip(const QStyleOption* opt, QPainter* p, cons
 /*! \internal */
 bool OfficePaintManager::drawPanelItemViewItem(const QStyleOption* opt, QPainter* p, const QWidget* widget) const
 {
-    if (const QStyleOptionViewItem* vopt = qstyleoption_cast<const QStyleOptionViewItem*>(opt))
+    if (const ARLQStyleOptionViewItem4* vopt = qstyleoption_cast<const ARLQStyleOptionViewItem4*>(opt))
     {
         const QAbstractItemView* view = qobject_cast<const QAbstractItemView*>(widget);
         if (!view)
@@ -1197,10 +1204,10 @@ bool OfficePaintManager::drawPanelItemViewItem(const QStyleOption* opt, QPainter
                 //                QRect srcRect = QRect(0, 0, sectionSize.width(), sectionSize.height());
                 //                QRect pixmapRect = vopt->rect;
                 bool reverse = vopt->direction == Qt::RightToLeft;
-                bool leftSection = vopt->viewItemPosition == QStyleOptionViewItem::Beginning;
-                bool rightSection = vopt->viewItemPosition == QStyleOptionViewItem::End;
+                bool leftSection = vopt->viewItemPosition == ARLQStyleOptionViewItem4::Beginning;
+                bool rightSection = vopt->viewItemPosition == ARLQStyleOptionViewItem4::End;
 
-                if (vopt->viewItemPosition == QStyleOptionViewItem::OnlyOne || vopt->viewItemPosition == QStyleOptionViewItem::Invalid)
+                if (vopt->viewItemPosition == ARLQStyleOptionViewItem4::OnlyOne || vopt->viewItemPosition == ARLQStyleOptionViewItem4::Invalid)
                 {
                     QRect rect(QPoint(vopt->rect.left(), vopt->rect.top()), sectionSize);
                     drawImage(soImage, *p, rect, sourceRectImage(soImage.rect(), state, 4), QRect(QPoint(4, 4), QPoint(4, 4)));
@@ -1219,7 +1226,7 @@ bool OfficePaintManager::drawPanelItemViewItem(const QStyleOption* opt, QPainter
                     QRect rect(QPoint(vopt->rect.left(), vopt->rect.top()), sectionSize);
                     drawImage(copyPix, *p, rect, sourceRectImage(copyPix.rect(), state, 4), QRect(QPoint(4, 4), QPoint(4, 4)));
                 }
-                else if (vopt->viewItemPosition == QStyleOptionViewItem::Middle)
+                else if (vopt->viewItemPosition == ARLQStyleOptionViewItem4::Middle)
                 {
                     QRect rectImage = soImage.rect();
                     QPixmap copyPix = soImage.copy(4, 0, rectImage.width()-8, rectImage.height());
@@ -1737,7 +1744,12 @@ bool OfficePaintManager2013::drawIndicatorDockWidgetResizeHandle(const QStyleOpt
         if (const QMainWindow* mainWindow = qobject_cast<const QMainWindow*>(w))
         {
             QRect rcFrame = mainWindow->rect();
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
             QRect screen = QApplication::primaryScreen()->availableGeometry();
+#else
+            QRect screen = QApplication::desktop()->availableGeometry(mainWindow);
+#endif
+
 
             rect.setTop(-rcFrame.top());
             rect.setBottom(rect.top() + screen.height() + 10);
@@ -2241,7 +2253,7 @@ bool OfficePaintManager2013::drawShapedFrame(const QStyleOption* opt, QPainter* 
     bool ret = false;
     if (const QMdiArea* mdiArea = qobject_cast<const QMdiArea*>(w))
     {
-        if (const QStyleOptionFrame* f = qstyleoption_cast<const QStyleOptionFrame*>(opt)) 
+        if (const ARLQStyleOptionFrame3* f = qstyleoption_cast<const ARLQStyleOptionFrame3*>(opt)) 
         {
             int frameShape  = f->frameShape;
             int frameShadow = QFrame::Plain;

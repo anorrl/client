@@ -145,8 +145,12 @@ bool StatusButton::event(QEvent* event)
 {
     if (event->type() == QEvent::Enter)
     {
-        QEnterEvent* enterEvent = static_cast<QEnterEvent*>(event);
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+		QEnterEvent* enterEvent = static_cast<QEnterEvent*>(event);
         this->enterEvent(enterEvent);
+#else
+        enterEvent(event);
+#endif
         return true;
     }
     else

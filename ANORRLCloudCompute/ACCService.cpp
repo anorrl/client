@@ -107,11 +107,7 @@ public:
 	}
 };
 
-
 ExceptionAwareSoap<ACCServiceSoapService> service; 
-
-
-
 
 void start_CWebService(const std::string& contentpath, bool crashUploaderOnly);
 
@@ -189,20 +185,6 @@ static int parsePort(int argc, char* argv[])
 	return port;
 }
 
-static std::string parseContent(int argc, char* argv[])
-{
-	const std::string tag = "-Content:";
-	std::string result = parse(tag, argc, argv);
-	return result.empty() ? "content/" : result;
-}
-
-static std::string parseBaseUrl(int argc, char* argv[])
-{
-	const std::string tag = "-BaseUrl:";
-	std::string result = parse(tag, argc, argv);
-	return result.empty() ? "" : result;
-}
-
 static std::string parse(const std::string& tag, int argc, char* argv[])
 {
 	for (int i = 1; i < argc; ++i)
@@ -224,11 +206,32 @@ static std::string parse(const std::string& tag, int argc, char* argv[])
 	return "";
 }
 
+static std::string parseContent(int argc, char* argv[])
+{
+	const std::string tag = "-Content:";
+	std::string result = parse(tag, argc, argv);
+	return result.empty() ? "content/" : result;
+}
+
+static std::string parseBaseUrl(int argc, char* argv[])
+{
+	const std::string tag = "-BaseUrl:";
+	std::string result = parse(tag, argc, argv);
+	return result.empty() ? "" : result;
+}
+
 static int parsePlaceId(int argc, char* argv[])
 {
 	std::string result = parse("-PlaceId:", argc, argv);
 	if (result.empty())
 		return -1;
+	return std::atoi(result.c_str());
+}
+
+static int parsePlacePort(int argc, char* argv[]) {
+	std::string result = parse("-PlacePort:", argc, argv);
+	if (result.empty())
+		return 53640;
 	return std::atoi(result.c_str());
 }
 
@@ -275,13 +278,6 @@ void ReadAccessKey()
 		ARL::StandardOut::singleton()->printf(
 			ARL::MESSAGE_SENSITIVE, "Current access key: %s", ARL::Http::accessKey.c_str());
 	}
-}
-
-static std::string parseBaseUrl(int argc, char* argv[])
-{
-	const std::string tag = "-BaseUrl:";
-	std::string result = parse(tag, argc, argv);
-	return result.empty() ? "" : result;
 }
 
 class PrintfLogger
@@ -350,7 +346,9 @@ int main(int argc, char* argv[])
 				gameServerFile.close();
 			}
 
-			buffer << "start(" << placeId << ", " << 53640 << ", '" << GetBaseURL() << "')";
+			int placePort = parsePlacePort(argc, argv);
+
+			buffer << "start(" << placeId << ", " << placePort << ", '" << GetBaseURL() << "')";
 			std::string script = buffer.str();
 
 			ACCServiceSoapService* copy = service.copy(); // make a safe copy

@@ -41,6 +41,7 @@
 #include "ScriptComboBox.h"
 #include "ANORRLRibbonMainWindow.h"
 #include "util/DiscordHandler.h"
+#include "ANORRLAuthModal.h"
 
 static const char* FileLocationArgument = "-fileLocation";
 static const char* ScriptArgument       = "-script";
@@ -178,6 +179,7 @@ public:
 
 	void trackToolboxInserts(ARL::ContentId contentId, const ARL::Instances& instances);
 	void shutDownCloudEditServer();
+	bool doLoginModal();
 
 public Q_SLOTS:
 

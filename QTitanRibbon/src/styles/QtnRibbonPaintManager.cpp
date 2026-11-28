@@ -58,6 +58,12 @@
 #include <qt_windows.h>
 #endif
 
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+#define ARLQStyleOptionFrame3 QStyleOptionFrame
+#else
+#define ARLQStyleOptionFrame3 QStyleOptionFrameV3
+#endif
+
 
 using namespace Qtitan;
 
@@ -768,7 +774,11 @@ void RibbonPaintManager::drawReducedGroup(const QStyleOption* opt, QPainter* p, 
         state = !(optGroup->state & QStyle::State_Enabled) ? 3 : opt->state & QStyle::State_MouseOver ? 1 : 0;
         rcSrc = sourceRectImage(soImage.rect(), state, 4);
 
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
         int width = opt->fontMetrics.horizontalAdvance(strSecondRow) + 7;
+#else
+		int width = opt->fontMetrics.width(strSecondRow) + 7;
+#endif
         QPoint pt = QPoint(strSecondRow.isEmpty() ? rcText.center().x() - 1 : 
             rectSecondRow.left() + width - 4, strSecondRow.isEmpty() ? rectSecondRow.center().y() + 3 : rectSecondRow.center().y());
 
@@ -1291,7 +1301,7 @@ bool RibbonPaintManager::drawShapedFrame(const QStyleOption* opt, QPainter* p, c
     bool ret = false;
     if (const QMdiArea* mdiArea = qobject_cast<const QMdiArea*>(w))
     {
-        if (const QStyleOptionFrame* f = qstyleoption_cast<const QStyleOptionFrame*>(opt)) 
+        if (const ARLQStyleOptionFrame3* f = qstyleoption_cast<const ARLQStyleOptionFrame3*>(opt)) 
         {
             int frameShape  = f->frameShape;
             int frameShadow = QFrame::Plain;
@@ -1763,7 +1773,7 @@ bool RibbonPaintManager::drawRibbonBackstageSeparator(const QStyleOption* opt, Q
 {
     Q_UNUSED(widget);
     bool ret = false;
-    if (const QStyleOptionFrame* f = qstyleoption_cast<const QStyleOptionFrame*>(opt)) 
+    if (const ARLQStyleOptionFrame3* f = qstyleoption_cast<const ARLQStyleOptionFrame3*>(opt)) 
     {
         p->fillRect(opt->rect, QColor(255, 255, 255));
 
@@ -2143,7 +2153,11 @@ void RibbonPaintManager2013::drawReducedGroup(const QStyleOption* opt, QPainter*
         OfficePaintManager2013::ImageIcons index = OfficePaintManager2013::Icon_ArowDown;
         OfficePaintManager2013::ImageState state = OfficePaintManager2013::Black2;
 
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
         int width = opt->fontMetrics.horizontalAdvance(strSecondRow);
+#else
+        int width = opt->fontMetrics.width(strSecondRow);
+#endif
         QPoint pt = QPoint(strSecondRow.isEmpty() ? rcText.width()/2 : 
             rectSecondRow.left() + width + 1, strSecondRow.isEmpty() ? rectSecondRow.center().y() : (rectSecondRow.top() + (rectSecondRow.height() - 9)/2) + 1);
 
@@ -2889,7 +2903,7 @@ bool RibbonPaintManager2013::drawRibbonBackstageSeparator(const QStyleOption* op
 {
     Q_UNUSED(widget);
     bool ret = false;
-    if (const QStyleOptionFrame* f = qstyleoption_cast<const QStyleOptionFrame*>(opt)) 
+    if (const ARLQStyleOptionFrame3* f = qstyleoption_cast<const ARLQStyleOptionFrame3*>(opt)) 
     {
         p->fillRect(opt->rect, QColor(255, 255, 255));
 

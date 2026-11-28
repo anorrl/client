@@ -3032,7 +3032,7 @@
           <Properties>
             <string name="Name">Color3uint8</string>
             <bool name="Deprecated">false</bool>
-            <string name="summary">Deprecated. Use BrickColor instead</string>
+			<string name="summary"></string>
           </Properties>
         </Item>
         <Item class="ReflectionMetadataMember">
@@ -3149,6 +3149,12 @@
             <string name="summary">Resizes a Part in the direction of the face defined by 'NormalId', by the amount specified by 'deltaAmount'. If the operation will expand the part to intersect another Instance, the part will not resize at all.  Return true if the call is successful, false otherwise.</string>
           </Properties>
         </Item>
+		<Item class="ReflectionMetadataMember">
+			<Properties>
+				<string name="Name">ApplyToAllSurfaces</string>
+				<string name="summary">Apply 'surfaceType' to all surfaces of the BasePart at once.</string>
+			</Properties>
+		</Item>
         <Item class="ReflectionMetadataMember">
           <Properties>
             <string name="Name">getMass</string>

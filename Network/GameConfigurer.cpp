@@ -444,9 +444,10 @@ void PlayerConfigurer::onDisconnection(const std::string& peer, bool lostConnect
 
 	try 
 	{
-		std::string url = ARL::format("%s&disconnect=true", getParamString("PingUrl").c_str());
-        HttpAsync::get(url);
-//		dataModel->httpGet(url, true);
+		// only fucking do this when the pingUrl has actually been set MORON
+		std::string pingUrl = getParamString("PingUrl");
+		if(!pingUrl.empty() && pingUrl.rfind("http", 0) == 0)
+			HttpAsync::get(ARL::format("%s&disconnect=true", pingUrl.c_str()));
 	}
 	catch (ARL::base_exception&)
 	{

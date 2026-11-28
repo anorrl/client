@@ -7,9 +7,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
 
-#include <gl/wglew.h>
-
-GLenum GLEWAPIENTRY wglewContextInit();
+#include <glad/gl.h>
+#include <glad/wgl.h>
 
 FASTFLAG(DebugGraphicsGL)
 
@@ -52,32 +51,32 @@ public:
         if (!wglMakeCurrent(hdc, hglrc))
 			throw ARL::runtime_error("Error changing context: %x", GetLastError());
 
-		if (FFlag::DebugGraphicsGL)
-        {
-            // We need to initialize the context with wgl function, but you can only get the wgl function after you initialize the context.
-            // Let's just reinitialize it.
-            wglewContextInit();
 
-			if (WGLEW_ARB_create_context)
-			{
-                wglMakeCurrent(NULL, NULL);
-                wglDeleteContext(hglrc);
+        // We need to initialize the context with wgl function, but you can only get the wgl function after you initialize the context.
+        // Let's just reinitialize it.
+            
+		if (GLAD_WGL_ARB_create_context)
+		{
+            wglMakeCurrent(NULL, NULL);
+            wglDeleteContext(hglrc);
 
-                const int attribs[4] = { WGL_CONTEXT_FLAGS_ARB, WGL_CONTEXT_DEBUG_BIT_ARB, 0, 0 };
+            //const int attribs[4] = { WGL_CONTEXT_FLAGS_ARB, WGL_CONTEXT_DEBUG_BIT_ARB, 0, 0 };
+            const int attribs[] = { WGL_CONTEXT_MAJOR_VERSION_ARB, 3, WGL_CONTEXT_MINOR_VERSION_ARB, 2, 0, 0 };
 
-                hglrc = wglCreateContextAttribsARB(hdc, NULL, attribs);
+            hglrc = wglCreateContextAttribsARB(hdc, NULL, attribs);
 
-                if (!hglrc)
-                    throw ARL::runtime_error("Error creating context: %x", GetLastError());
+            if (!hglrc)
+                throw ARL::runtime_error("Error creating context: %x", GetLastError());
 
-                if (!wglMakeCurrent(hdc, hglrc))
-                    throw ARL::runtime_error("Error changing context: %x", GetLastError());
-			}
-        }
+            if (!wglMakeCurrent(hdc, hglrc))
+                throw ARL::runtime_error("Error changing context: %x", GetLastError());
+            
+            // Reinitialize GLAD with the new context
+            if (!gladLoaderLoadGL())
+                throw ARL::runtime_error("Failed to reinitialize GLAD");
+		}
 
-        glewInitARL();
-
-		if (wglSwapIntervalEXT)
+		if (GLAD_WGL_EXT_swap_control)
 			wglSwapIntervalEXT(0);
     }
 

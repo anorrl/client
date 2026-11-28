@@ -140,7 +140,7 @@ local InfoProvider = {}
 
 
 function InfoProvider:GetGameName()
-	if GameAssetInfo ~= nil then
+	if GameAssetInfo ~= nil and GameAssetInfo["Name"] ~= nil then
 		return GameAssetInfo.Name
 	else
 		return ''
@@ -148,7 +148,7 @@ function InfoProvider:GetGameName()
 end
 
 function InfoProvider:GetCreatorName()
-	if GameAssetInfo ~= nil then
+	if GameAssetInfo ~= nil and GameAssetInfo["Creator"] ~= nil and GameAssetInfo["Creator"]["Name"] ~= nil then
 		return GameAssetInfo.Creator.Name
 	else
 		return ''
@@ -167,22 +167,28 @@ function InfoProvider:LoadAssets()
 		IMAGES.GAME_THUMBNAIL = IMAGES.GAME_THUMBNAIL .. tostring(PLACEID)
 		
 		-- load game asset info
-		coroutine.resume(coroutine.create(function() 
-			local success, result = pcall(function()
-				GameAssetInfo = MPS:GetProductInfo(PLACEID)
-			end)
-			if not success then
-				print("LoadingScript->InfoProvider:LoadAssets:", result)
+		local success, result = pcall(function()
+			GameAssetInfo = MPS:GetProductInfo(PLACEID)
+		end)
+		if not success then
+			GameAssetInfo = nil
+			print("LoadingScript->InfoProvider:LoadAssets:", result)
+		else
+			if not GameAssetInfo["Name"] then
+				discord:SetDetails("Playing: unknown")
+				discord:SetState("By: unknown")
 			else
 				discord:SetDetails("Playing: " .. GameAssetInfo.Name)
 				discord:SetState("By: " .. GameAssetInfo.Creator.Name)
 			end
-		end))
+		end
 
 		while not currScreenGui do
 			wait()
 		end
-		currScreenGui.ThumbnailContainer.Thumbnail.Image = IMAGES.GAME_THUMBNAIL
+		if GameAssetInfo then
+			currScreenGui.ThumbnailContainer.Thumbnail.Image = IMAGES.GAME_THUMBNAIL
+		end
 
 		-- load images
 		for imageName, imageContent in next, IMAGES do
@@ -602,6 +608,7 @@ function MainGui:RecalculateTextSize(screenGui)
 	local textSizePrevEnum = Enum.FontSize['Size'..closestValidTextSizePrev]
 
 	if not screenGui:FindFirstChild("MainBackgroundContainer") then return end
+	if not screenGui.MainBackgroundContainer:FindFirstChild("BottomBar") then return end
 
 	local TextContainer = screenGui.MainBackgroundContainer.BottomBar.BottomBarActual.TextContainer
 	local currentYBumpDistance = 0
@@ -630,10 +637,12 @@ function MainGui:RecalculateSizes(screenGui)
 	local thumbnailSizeScale = math.min(math.max(screenSize.y/630, 50/230), 1)
 	local thumbnailSize = UDim2.new(0, thumbnailSizeScale*420, 0, thumbnailSizeScale*230)
 	local thumbnailPosition = UDim2.new(0.5, -thumbnailSizeScale*420/2, 0.5, -20 - thumbnailSizeScale*230/2 )
-	screenGui.ThumbnailContainer.Size = thumbnailSize
-	screenGui.ThumbnailContainer.Position = thumbnailPosition
-
-	screenGui.ThumbnailContainer.LoadingInfoContainer.Visible = (screenSize.Y > 500)
+	
+	if screenGui:FindFirstChild("ThumbnailContainer") then
+		screenGui.ThumbnailContainer.Size = thumbnailSize
+		screenGui.ThumbnailContainer.Position = thumbnailPosition
+		screenGui.ThumbnailContainer.LoadingInfoContainer.Visible = (screenSize.Y > 500)
+	end
 
 	-- update names
 	
@@ -645,7 +654,7 @@ function MainGui:RecalculateSizes(screenGui)
 				wait()
 			end
 
-			if screenGui and screenGui:FindFirstChild("MainBackgroundContainer") then
+			if screenGui and screenGui:FindFirstChild("MainBackgroundContainer") and screenGui.MainBackgroundContainer:FindFirstChild("BottomBar") then
 				screenGui.MainBackgroundContainer.BottomBar.BottomBarActual.TextContainer.CreatorName.Text = InfoProvider:GetCreatorName()
 				screenGui.MainBackgroundContainer.BottomBar.BottomBarActual.TextContainer.GameName.Text = InfoProvider:GetGameName()
 			end

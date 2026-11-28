@@ -54,7 +54,7 @@
     <ClCompile Include="ARLAssert.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="RbxFormat.cpp">
+    <ClCompile Include="ARLFormat.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="arl\Time.cpp">

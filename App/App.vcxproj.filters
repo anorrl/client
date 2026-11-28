@@ -1076,12 +1076,6 @@
     <ClCompile Include="util\WinHeap.cpp">
       <Filter>Source Files\Util</Filter>
     </ClCompile>
-    <ClCompile Include="util\WinHttp.cpp">
-      <Filter>Source Files\Util</Filter>
-    </ClCompile>
-    <ClCompile Include="util\WinInet.cpp">
-      <Filter>Source Files\Util</Filter>
-    </ClCompile>
     <ClCompile Include="script\CoreScript.cpp">
       <Filter>Source Files\Script</Filter>
     </ClCompile>
@@ -1502,9 +1496,6 @@
     <ClCompile Include="v8datamodel\DataStoreService.cpp">
       <Filter>Source Files\v8datamodel</Filter>
     </ClCompile>
-    <ClCompile Include="v8datamodel\AnimationController.cpp">
-      <Filter>Source Files\v8datamodel\Animation</Filter>
-    </ClCompile>
     <ClCompile Include="v8datamodel\TerrainRegion.cpp">
       <Filter>Source Files\v8datamodel</Filter>
     </ClCompile>
@@ -1513,9 +1504,6 @@
     </ClCompile>
     <ClCompile Include="v8datamodel\SurfaceGui.cpp">
       <Filter>Source Files\v8datamodel</Filter>
-    </ClCompile>
-    <ClCompile Include="v8datamodel\AnimationController.cpp">
-      <Filter>Source Files\v8datamodel Source\Animation</Filter>
     </ClCompile>
     <ClCompile Include="util\KeyCode.cpp">
       <Filter>Source Files\Util</Filter>
@@ -1751,9 +1739,6 @@
     <ClCompile Include="v8datamodel\Attachment.cpp">
       <Filter>Source Files\v8datamodel</Filter>
     </ClCompile>
-    <ClCompile Include="DiscordHandler.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="v8datamodel\PostEffect.cpp">
       <Filter>Source Files\v8datamodel</Filter>
     </ClCompile>
@@ -1774,6 +1759,15 @@
     </ClCompile>
     <ClCompile Include="v8datamodel\TweenBase.cpp">
       <Filter>Source Files\v8datamodel\GUI</Filter>
+    </ClCompile>
+    <ClCompile Include="v8datamodel\AnimationController.cpp">
+      <Filter>Source Files\v8datamodel</Filter>
+    </ClCompile>
+    <ClCompile Include="v8datamodel\AnimationController.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="util\DiscordHandler.cpp">
+      <Filter>Source Files\Util</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -3640,9 +3634,6 @@
     <ClInclude Include="include\v8datamodel\Attachment.h">
       <Filter>Header Files\v8datamodel</Filter>
     </ClInclude>
-    <ClInclude Include="include\DiscordHandler.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="include\v8datamodel\PostEffect.h">
       <Filter>Header Files\v8datamodel</Filter>
     </ClInclude>
@@ -3663,6 +3654,9 @@
     </ClInclude>
     <ClInclude Include="include\v8datamodel\TweenBase.h">
       <Filter>Header Files\v8datamodel\GUI</Filter>
+    </ClInclude>
+    <ClInclude Include="include\util\DiscordHandler.h">
+      <Filter>Header Files\Util</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

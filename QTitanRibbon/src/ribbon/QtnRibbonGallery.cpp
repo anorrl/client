@@ -25,6 +25,7 @@
 **
 ****************************************************************************/
 #include <QApplication>
+#include <QDesktopWidget>
 #include <QPainter>
 #include <QToolButton>
 #include <QAction>
@@ -611,7 +612,11 @@ bool RibbonGalleryPrivate::eventFilter(QObject* object, QEvent* event)
         {
             QTN_P(RibbonGallery);
             QPoint pos;
-            QRect screen = QGuiApplication::primaryScreen()->availableGeometry();
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
+			QRect screen = QApplication::primaryScreen()->availableGeometry();
+#else
+            QRect screen = QApplication::desktop()->availableGeometry();
+#endif
             QSize sh = popup->sizeHint();
             QRect rect = p.rect();
             if (p.mapToGlobal(QPoint(0, rect.bottom())).y() + sh.height() <= screen.height())

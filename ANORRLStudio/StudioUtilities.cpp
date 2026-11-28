@@ -50,6 +50,7 @@
 #include "ANORRLIDEDoc.h"
 #include "ANORRLGameExplorer.h"
 #include "ANORRLSettings.h"
+#include "ANORRLAuthModal.h"
 
 DYNAMIC_FASTFLAG(MaterialPropertiesEnabled)
 DYNAMIC_FASTFLAG(CloudEditGARespectsThrottling)
@@ -621,12 +622,14 @@ namespace StudioUtilities
 		if (ANORRLUser::singleton().getUserId() <= 0)
 		{
 			UpdateUIManager::Instance().showErrorMessage(QObject::tr("Log in required"), QObject::tr("You must log in to perform this action!"));
-			if (openStartPage)
+			/*if (openStartPage)
             {
 				UpdateUIManager::Instance().getMainWindow().openStartPage(true, "showlogin=True");
 				UpdateUIManager::Instance().getMainWindow().setFocus();
-            }
-			return false;
+            }*/
+
+
+			return openStartPage ? UpdateUIManager::Instance().getMainWindow().doLoginModal() : false;
 		}
 
 		return true;

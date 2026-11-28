@@ -12,7 +12,9 @@
 #include <QDir>
 #include <QApplication>
 #include <QDesktopServices>
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
 #include <QStandardPaths>
+#endif
 
 // ANORRL Headers
 #include "v8datamodel/ContentProvider.h"
