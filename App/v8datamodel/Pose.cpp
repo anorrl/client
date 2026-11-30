@@ -14,7 +14,6 @@ static Reflection::BoundFuncDesc<Pose, shared_ptr<const Instances>()> func_getPo
 static Reflection::BoundFuncDesc<Pose, void(shared_ptr<Instance>)> func_addPose(&Pose::addSubPose, "AddSubPose", "pose", Security::None);
 static Reflection::BoundFuncDesc<Pose, void(shared_ptr<Instance>)> func_removePose(&Pose::removeSubPose, "RemoveSubPose", "pose", Security::None);
 
-
 const Reflection::PropDescriptor<Pose, CoordinateFrame> prop_CFrame("CFrame", category_Data, &Pose::getCoordinateFrame, &Pose::setCoordinateFrame);
 const Reflection::PropDescriptor<Pose, float> prop_Weight("Weight", category_Data, &Pose::getWeight, &Pose::setWeight);
 const Reflection::PropDescriptor<Pose, float> prop_MaskWeight("MaskWeight", category_Data, &Pose::getMaskWeight, &Pose::setMaskWeight);

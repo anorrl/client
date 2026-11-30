@@ -18,7 +18,6 @@
 #include "ProcessInformation.h"
 #include "shellapi.h"
 #include <iphlpapi.h>
-#include "GoogleAnalyticsHelper.h"
 #include "VersionInfo.h"
 #include "StringConv.h"
 #include "ClientProgressDialog.h"
@@ -26,8 +25,8 @@
 
 static const TCHAR* BootstrapperFileName    = _T("ANORRLPlayerLauncher.exe");
 static const TCHAR* ANORRLAppFileName		= _T(PLAYEREXENAME);
-static const TCHAR* BootstrapperMutexName   = _T("anorrl.lambda.cam/bootstrapper");
-static const TCHAR* StartANORRLAppMutex     = _T("anorrl.lambda.cam/startANORRLApp");
+static const TCHAR* BootstrapperMutexName   = _T("www.anorrl.com/bootstrapper");
+static const TCHAR* StartANORRLAppMutex     = _T("www.anorrl.com/startANORRLApp");
 static const TCHAR* LauncherFileName        = _T("ANORRLProxy.dll");
 static const TCHAR* LauncherFileName64      = _T("ANORRLProxy64.dll");
 static const TCHAR* FriendlyName            = _T("ANORRL");
@@ -151,11 +150,6 @@ void BootstrapperClient::LoadSettings()
 	catch (std::exception e)
 	{
 	}
-}
-
-void BootstrapperClient::SetupGoogleAnalytics()
-{
-	GoogleAnalyticsHelper::init(settings.GetValueGoogleAnalyticsAccountPropertyID());
 }
 
 bool BootstrapperClient::ValidateInstalledExeVersion()
@@ -702,7 +696,7 @@ void BootstrapperClient::StartANORRLApp(bool fromInstall)
 	message("Starting ANORRL...");
 
 	LOG_ENTRY("Creating event");
-	CEvent anorrlStartedEvent(NULL, TRUE, FALSE, _T("anorrl.lambda.cam/anorrlStartedEvent"));
+	CEvent anorrlStartedEvent(NULL, TRUE, FALSE, _T("www.anorrl.com/anorrlStartedEvent"));
 	LOG_ENTRY("Resetting event");
 	anorrlStartedEvent.Reset();
 
@@ -930,7 +924,7 @@ void BootstrapperClient::deployExtraStudioBootstrapper(std::string exeName, TCHA
 		}
 
 		// create protocol handler registry 
-		RegisterProtocolHandler(getQTStudioProtocolScheme(BaseHost()), exePath, registryPath);
+		RegisterProtocolHandler(getStudioProtocolScheme(BaseHost()), exePath, registryPath);
 	}
 	catch (std::exception &e)
 	{
@@ -952,10 +946,10 @@ void BootstrapperClient::deployStudioBetaBootstrapper(bool forceDesktopIconCreat
 {
 	deployExtraStudioBootstrapper(
         std::string(STUDIOBOOTSTAPPERNAMEBETA),
-        _T(STUDIOQTLINKNAME_CUR), 
-        getQTStudioCode(), 
+        _T(STUDIOLINKNAME_CUR), 
+        getStudioCode(), 
         forceDesktopIconCreation, 
-        getQTStudioRegistryPath().c_str() );
+        getStudioRegistryPath().c_str() );
 }
 
 void BootstrapperClient::deployANORRLProxy(bool commitData)
@@ -993,8 +987,8 @@ void BootstrapperClient::deployANORRLProxy(bool commitData)
 
 		// For IE8:
 		CRegKey allowedDomainsKey = CreateKey(key, _T("AllowedDomains"));
-		CreateKey(allowedDomainsKey, _T("lambda.cam"));
-		CreateKey(allowedDomainsKey, _T("anorrllabs.com"));
+		CreateKey(allowedDomainsKey, _T("anorrl.com"));
+		//CreateKey(allowedDomainsKey, _T("anorrllabs.com"));
 	}
 
 	CVersionInfo vi;
@@ -1233,8 +1227,7 @@ void BootstrapperClient::DoUninstallApp(CRegKey &hk)
 
 void BootstrapperClient::checkStudioForUninstall(CRegKey &hk)
 {
-// 	cleanKey( getStudioRegistrySubPath(), hk);
-// 	cleanKey( getQTStudioRegistrySubPath(), hk );
+// 	cleanKey( getStudioRegistrySubPath(), hk );
 }
 
 void BootstrapperClient::RegisterEvent(const TCHAR *eventName)

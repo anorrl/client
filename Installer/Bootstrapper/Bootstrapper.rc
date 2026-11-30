@@ -182,8 +182,8 @@ IDB_CLIENT_TEXT         BITMAP                  "assets\\txt_success-player@1x.b
 
 STRINGTABLE 
 BEGIN
-    IDS_INSTALLHOST         "setup.lambda.cam"
-    IDS_BASEHOST            "anorrl.lambda.cam"
+    IDS_INSTALLHOST         "setup.anorrl.com"
+    IDS_BASEHOST            "www.anorrl.com"
     IDS_SUCCESS1            "ANORRL IS SUCCESSFULLY INSTALLED!"
     IDS_SUCCESS2            "Just click the ""Play"" button on any game to join the action!"
     IDS_STUDIO_SUCCESS1     "ANORRL STUDIO IS SUCCESSFULLY INSTALLED!"

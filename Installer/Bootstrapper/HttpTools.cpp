@@ -53,9 +53,9 @@ namespace HttpTools
 		{
 			if (site->ReplaceCdnTxt()) {
 				std::string host = site->InstallHost();
-				std::string prod ("setup.lambda.cam");
+				std::string prod ("setup.anorrl.com");
 				if (host.compare(prod) == 0) {
-					cdnHost = "setup.rbxcdn.com";
+					cdnHost = "setup.anorrl.com";
 					validCdnHost = true;
 					LLOG_ENTRY1(site->Logger(), "primaryCdn: %s", cdnHost.c_str());
 				} else {

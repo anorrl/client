@@ -12,7 +12,6 @@ namespace ARL
 {
 	class Lighting;
     class DataModel;
-    class PlatformService;
 }
 
 namespace ARL
@@ -99,8 +98,7 @@ private:
     void drawVRWindow(DeviceContext* context);
 
     void presetLighting(ARL::Lighting* l, const ARL::Color3& extraAmbient = ARL::Color3(0, 0, 0), float skylightFactor = 1);
-    void presetPostProcess(ARL::PlatformService* platformService);
-
+    
     void renderPrepareImpl(IMetric* metric, bool updateViewport);
 	void renderPerformImpl(double timeRenderJob, Framebuffer* mainFramebuffer);
 

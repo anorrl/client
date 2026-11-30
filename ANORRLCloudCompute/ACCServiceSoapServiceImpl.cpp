@@ -376,7 +376,7 @@ std::string ACCServiceSettingsKeyOverwrite;
 
 class CWebService
 {
-	boost::shared_ptr<CProcessPerfCounter> s_perfCounter;
+	//boost::shared_ptr<CProcessPerfCounter> s_perfCounter;
 	boost::shared_ptr<ARL::ProfanityFilter> s_profanityFilter;
 	boost::scoped_ptr<boost::thread> perfData;
 	boost::scoped_ptr<boost::thread> fetchSecurityDataThread;
@@ -700,7 +700,7 @@ public:
 		tuple->push_back(dataModelCount);
 
 		{
-			shared_ptr<ARL::Reflection::ValueArray> perfCounterData(new ARL::Reflection::ValueArray());
+			/*shared_ptr<ARL::Reflection::ValueArray> perfCounterData(new ARL::Reflection::ValueArray());
 			perfCounterData->push_back(s_perfCounter->GetProcessCores());
 			perfCounterData->push_back(s_perfCounter->GetTotalProcessorTime());
 			perfCounterData->push_back(s_perfCounter->GetProcessorTime());
@@ -713,7 +713,7 @@ public:
 			perfCounterData->push_back(s_perfCounter->GetPageFileBytes());
 			perfCounterData->push_back(s_perfCounter->GetPageFaultsPerSecond());
 
-			tuple->push_back(shared_ptr<const ARL::Reflection::ValueArray>(perfCounterData));
+			tuple->push_back(shared_ptr<const ARL::Reflection::ValueArray>(perfCounterData));*/
 		}
 		{
 			shared_ptr<ARL::Reflection::ValueArray> taskSchedulerData(new ARL::Reflection::ValueArray());
@@ -1189,14 +1189,18 @@ void stop_CWebService()
 void start_CWebService(const std::string& contentpath, bool crashUploaderOnly)
 {
 	CWebService::singleton.reset(new CWebService(crashUploaderOnly));
+	if(!contentpath.empty())
+		ARL::ContentProvider::setAssetFolder(contentpath.c_str());
+	else
+		ARL::ContentProvider::setAssetFolder("content");
 }
 
 ARL_REGISTER_CLASS(ThumbnailGenerator);
 
 void CWebService::collectPerfData()
 {
-	while (::WaitForSingleObject(doneEvent.m_h, 1000)==WAIT_TIMEOUT) // used as an interruptible sleep.
-		s_perfCounter->CollectData();
+	//while (::WaitForSingleObject(doneEvent.m_h, 1000)==WAIT_TIMEOUT) // used as an interruptible sleep.
+	//	s_perfCounter->CollectData();
 }
 
 CWebService::CWebService(bool crashUploadOnly) :
@@ -1213,25 +1217,26 @@ CWebService::CWebService(bool crashUploadOnly) :
 		ARL::Analytics::setReporter("ACCService");
 		ARL::Analytics::setAppVersion(vi.GetFileVersionAsString());
 	}
-
-	s_perfCounter = CProcessPerfCounter::getInstance();
+	
+	// TODO: look into why this is so slow
+	//s_perfCounter = CProcessPerfCounter::getInstance();
+	//ARL::StandardOut::singleton()->print(ARL::MESSAGE_INFO, "Loaded perfcounter");
 	s_profanityFilter = ARL::ProfanityFilter::getInstance();
 	perfData.reset(new boost::thread(ARL::thread_wrapper(boost::bind(&CWebService::collectPerfData, this), "CWebService::collectPerfData")));
-
+	
 	ARL::Http::init(ARL::Http::WinHttp, ARL::Http::CookieSharingSingleProcessMultipleThreads);
 	ARL::Http::requester = "Server";
 
 	ARL::Profiling::init(false);
 	static ARL::FactoryRegistrator registerFactoryObjects; // this needs to be here so srand is called before rand
-
 	ARL::Analytics::InfluxDb::init();	// calls rand()
-
+	
 	ANORRLCrashReporter::silent = true;
 	mainLogManager->WriteCrashDump();
-
+	
     isThumbnailer = ::isServiceInstalled("ANORRL.Thumbnails.Relay");
 	LoadAppSettings();
-
+	
 	LoadClientSettings(accSettings);
     if (accSettings.GetError())
     {
@@ -1395,41 +1400,7 @@ void CWebService::LoadClientSettings(std::string& clientDest, std::string& thumb
 
 void CWebService::LoadAppSettings()
 {
-	boost::filesystem::path exePath = ARL::FileSystem::getUserDirectory(false, ARL::DirExe, NULL);
-
-	FASTLOGS(FLog::ACCServiceInit, "Loading AppSettings.xml, current path: %s", exePath.string());
-
-	std::ifstream stream((exePath / "AppSettings.xml").native().c_str());
-
-	TextXmlParser machine(stream.rdbuf());
-	std::auto_ptr<XmlElement> root = machine.parse();
-
-	const XmlElement* baseURLNode = root->findFirstChildByTag(ARL::Name::declare("BaseUrl"));
-	if(baseURLNode)
-	{
-		std::string baseURL;
-		baseURLNode->getValue(baseURL);
-		FASTLOGS(FLog::ACCServiceInit, "Got Base url: %s", baseURL);
-		SetBaseURL(baseURL);
-	}
-	else {
-		SetBaseURL("https://www.anorrl.com");
-	}
-
-	const XmlElement* contentFolderNode = root->findFirstChildByTag(ARL::Name::declare("ContentFolder"));
-	if(contentFolderNode)
-	{
-		std::string contentFolder;
-		contentFolderNode->getValue(contentFolder);
-		FASTLOGS(FLog::ACCServiceInit, "Got content folder: %s", contentFolder);
-		ARL::ContentProvider::setAssetFolder(contentFolder.c_str());
-	}
-	else {
-		ARL::StandardOut::singleton()->print(ARL::MESSAGE_WARNING, "content folder fallback");
-		ARL::ContentProvider::setAssetFolder("content");
-	}
-
-
+	SetBaseURL("https://www.anorrl.com");
 }
 
 std::vector<std::string> CWebService::fetchAllowedSecurityVersions()

@@ -124,8 +124,10 @@ void Button::markDeleted()
 void Button::processIconLoaded(ContentId contentId, AsyncHttpQueue::RequestResult result,
 	std::istream* stream, shared_ptr<const std::string> unused)
 {
+	
 	if (isDeleted)
 	{
+		ARL::StandardOut::singleton()->print(MESSAGE_WARNING, "deleted...");
 		return;
 	}
 
@@ -172,7 +174,7 @@ shared_ptr<Instance> Toolbar::createButton(std::string text, std::string tooltip
 	if (fetchIconFromAssetUrl)
 	{
 		// set loading button
-		path = ContentProvider::getAssetFile("textures/chatBubble_bot_notifyGray_dotDotDot.png");
+		path = ContentProvider::getAssetFile("textures/loading_plugin_icon.png");
 	}
 
 	void *buttonId = host->createButton(id, text, tooltip, path);
@@ -189,8 +191,7 @@ shared_ptr<Instance> Toolbar::createButton(std::string text, std::string tooltip
 		{
 			ContentId contentId(iconName);
 			contentProvider->getContent(contentId, ContentProvider::PRIORITY_GUI,
-				boost::bind(&Button::processIconLoaded, b,
-					contentId, _1, _2, _3), AsyncHttpQueue::AsyncWrite);
+				boost::bind(&Button::processIconLoaded, b, contentId, _1, _2, _3), AsyncHttpQueue::AsyncWrite);
 		}
 		catch (const std::runtime_error&)
 		{

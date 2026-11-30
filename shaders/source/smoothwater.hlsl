@@ -50,7 +50,7 @@ struct VertexOutput
 #endif
 };
 
-WORLD_MATRIX_ARRAY(WorldMatrixArray, 72);
+WORLD_MATRIX_ARRAY(WorldMatrixArray, 75);
 
 uniform float4 WaveParams; // .x = frequency  .y = phase  .z = height  .w = lerp
 uniform float4 WaterColor; // deep water color
@@ -168,9 +168,7 @@ float3 sampleNormalSimple(float2 uv0, float2 uv1, float2 uv2, float3 w)
 
 float unpackDepth(float2 uv)
 {
-	float4 geomTex = tex2D(GBufferDepth, uv);
-	float d = geomTex.z * (1.0f/256.0f) + geomTex.w;
-	return d * GBUFFER_MAX_DEPTH;
+	return tex2D(GBufferDepth, uv).r * GBUFFER_MAX_DEPTH;
 }
 
 float3 getRefractedColor(float4 cpos, float3 N, float3 waterColor)

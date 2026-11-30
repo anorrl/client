@@ -421,7 +421,7 @@
 				<addaction name="collapseAllFoldsAction" tooltip="Collapse all collapsable sections of scripts" style="textbesideicon"/>
 			</Group>
 		</TabPage>
-		<TabPage name="UI" text="UI" contextcolor="4" contexttitle="UI" visible="false">
+		<TabPage name="uiMenu" text="UI" contextcolor="4" contexttitle="UI" visible="false">
 			<Group name="">
 				<addaction name="createScreenGuiAction" text="ScreenGUI" style="textundericon" iscommonslot="true" tooltip="The core GUI object on which tools are built. Add Frames/Labels/Buttons to this object to have them rendered as a 2D overlay" type="plugin"  icon=":/RibbonBar/images/RibbonIcons/UI/icon_screenGUI.png" width="32" height="32"/>
 			</Group>

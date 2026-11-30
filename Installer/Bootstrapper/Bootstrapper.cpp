@@ -38,7 +38,6 @@
 #include "CookiesEngine.h"
 #include "SharedHelpers.h"
 #include "HttpTools.h"
-#include "GoogleAnalyticsHelper.h"
 
 #include <rapidjson/document.h>
 #include <rapidjson/writer.h>
@@ -502,20 +501,6 @@ void Bootstrapper::reportFinishingHelper(const char* category, const char* resul
 	influxDb.addPoint("Result", result);
 	influxDb.addPoint("Duration", GetElapsedTime() / 1000.0f); // report duration in seconds
 	ReportToInfluxDb(InfluxDbReportHundredthsPercentage(), influxDb.getJsonStringForPosting("BootstrapperDuration"), true);
-
-	// log client failure by cdn
-	if (result != "Success" && Type() == "Client")
-	{
-		std::string installUrl;
-		if (UseNewCdn())
-			installUrl = HttpTools::getCdnHost(this);
-		if (installUrl.empty())
-			installUrl = HttpTools::getPrimaryCdnHost(this);
-
-		std::string action(category);
-		action += result;
-		GoogleAnalyticsHelper::trackEvent(logger, GA_CATEGORY_NAME, action.c_str(), installUrl.empty() ? installHost.c_str() : installUrl.c_str());
-	}
 }
 
 void Bootstrapper::ReportFinishing(const char* result) {
@@ -1080,7 +1065,6 @@ boost::shared_ptr<Bootstrapper> Bootstrapper::Create(HINSTANCE hInstance, Bootst
 		else 
 		{
 			result->LoadSettings();
-			result->SetupGoogleAnalytics();
 			result->SetupInfluxDb();
 
 		}
@@ -1189,7 +1173,7 @@ void Bootstrapper::RegisterUninstall(const TCHAR *productName)
 	std::wstring uninstallString = format_string(_T("\"%s%s\" -uninstall%s"), programDirectory().c_str(), GetBootstrapperFileName().c_str(), perUser ? _T("") : _T(" -alluser"));
 	throwHRESULT (keyProductCode.SetStringValue(_T("UninstallString"), uninstallString.c_str(), REG_EXPAND_SZ), "Failed to set UninstallString key");
 	throwHRESULT (keyProductCode.SetStringValue(_T("Publisher"), _T("GraceRBLX")), "Failed to set Publisher key");
-	throwHRESULT (keyProductCode.SetStringValue(_T("URLInfoAbout"), _T("http://anorrl.lambda.cam")), "Failed to set URLInfoAbout key");
+	throwHRESULT (keyProductCode.SetStringValue(_T("URLInfoAbout"), _T("http://www.anorrl.com")), "Failed to set URLInfoAbout key");
 	throwHRESULT (keyProductCode.SetStringValue(_T("Comments"), convert_s2w(installVersion).c_str()), "Failed to set Comments key");
 	throwHRESULT (keyProductCode.SetStringValue(_T("InstallLocation"), programDirectory().c_str()), "Failed to set InstallLocation key");
 	throwHRESULT (keyProductCode.SetDWORDValue(_T("NoModify"), 1), "Failed to set NoModify key");
@@ -1305,10 +1289,6 @@ void Bootstrapper::validateAndFixChromeState()
 		}
 	}
 
-
-	if (found && GetLogChromeProtocolFix())
-		GoogleAnalyticsHelper::trackEvent(logger, GA_CATEGORY_NAME, "ChromeProtocolHandler", "Blocked");
-
 	// try detect chrome and prompt shutdown if detected
 	bool terminate = false;
 	bool retried = false;
@@ -1365,9 +1345,6 @@ void Bootstrapper::validateAndFixChromeState()
 				if (res == IDYES)
 				{
 					terminate = true;
-
-					if (GetLogChromeProtocolFix())
-						GoogleAnalyticsHelper::trackEvent(logger, GA_CATEGORY_NAME, "ChromeProtocolHandler", "AutoTerminate");
 				}
 				else if (res == IDNO)
 				{
@@ -1376,8 +1353,6 @@ void Bootstrapper::validateAndFixChromeState()
 				}
 				else if (res == IDCANCEL)
 				{
-					if (GetLogChromeProtocolFix())
-						GoogleAnalyticsHelper::trackEvent(logger, GA_CATEGORY_NAME, "ChromeProtocolHandler", "BlockedAndCanceled");
 					break;
 				}
 			}
@@ -1552,9 +1527,6 @@ void Bootstrapper::DoDeployComponents(const std::vector<std::pair<std::wstring, 
 
 		if (Type() == "Client")
 		{
-			GoogleAnalyticsHelper::trackUserTiming(logger, GA_CATEGORY_NAME, "ClientInstallTime", elapsedMillis, installUrl.empty() ? installHost.c_str() : installUrl.c_str());
-			GoogleAnalyticsHelper::trackEvent(logger, GA_CATEGORY_NAME, "ClientInstallThroughput bytes/sec", installUrl.empty() ? installHost.c_str() : installUrl.c_str(), deployer->GetBytesDownloaded() / (elapsedMillis / 1000.0f));
-
 			// also log new installs to influxdb
 			if (!isUpdating)
 			{
@@ -2215,7 +2187,6 @@ void Bootstrapper::run()
 
 		influxDb.addPoint("SettingsLoaded", GetElapsedTime() / 1000.0f); // adding points does not need setup
 
-		SetupGoogleAnalytics();
 		SetupInfluxDb();
 
 #ifdef LOCAL_TESTING
@@ -2349,17 +2320,10 @@ void Bootstrapper::run()
 				}
 				else
 				{
-					if (!IsInstalledVersionUptodate())
+					if (!IsInstalledVersionUptodate() && ValidateInstalledExeVersion())
 					{
-						// track version mismatch
-						if (!GoogleAnalyticsHelper::trackEvent(logger, GA_CATEGORY_NAME, "VersionMismatch"))
-							LOG_ENTRY("WARNING: failed to log version mismatch");
-
-						if (ValidateInstalledExeVersion())
-						{
-							LOG_ENTRY("ANORRLApp version mismatch, forcing reinstall.");
-							force = true;
-						}
+						LOG_ENTRY("ANORRLApp version mismatch, forcing reinstall.");
+						force = true;
 					}
 				}
 
@@ -2430,18 +2394,6 @@ void Bootstrapper::run()
 					installVersion = queryInstalledVersion();
 					if (!IsInstalledVersionUptodate())
 					{
-						std::string label;
-						if (!isNewInstall)
-							label += "Update";
-						else
-							label += "Install";
-						if (force)
-							label += "Force";
-
-						// track version mismatch
-						if (!GoogleAnalyticsHelper::trackEvent(logger, GA_CATEGORY_NAME, "VersionMismatchPostInstall", label.c_str()))
-							LOG_ENTRY("WARNING: failed to log version mismatch post install");
-
 						LOG_ENTRY("WARNING: client version not up to date after install.");
 						postLogFile(false);
 					}
@@ -2697,7 +2649,7 @@ void Bootstrapper::uninstall(bool isPerUser)
 	std::vector<std::wstring> components;
 	components.push_back(getStudioInstallKey());
 	components.push_back(getPlayerInstallKey());
-	components.push_back(getQTStudioInstallKey());
+	components.push_back(getStudioInstallKey());
 	
 	bool finalCleanup = true;
 	for (size_t i = 0;i < components.size();i ++) 
@@ -2724,17 +2676,17 @@ void Bootstrapper::uninstall(bool isPerUser)
 
         LOG_ENTRY("Bootstrapper::uninstall - deleteDesktopShortcut");
         deleteDesktopShortcut(logger, _T(PLAYERLINKNAME_CUR));
-		deleteDesktopShortcut(logger, _T(STUDIOQTLINKNAME_CUR));
+		deleteDesktopShortcut(logger, _T(STUDIOLINKNAME_CUR));
 
         LOG_ENTRY("Bootstrapper::uninstall - deleteProgramsShortcut");
         deleteProgramsShortcut(logger, isPerUser, _T(PLAYERLINKNAME_CUR));
-        deleteProgramsShortcut(logger, isPerUser, _T(STUDIOQTLINKNAME_CUR));
+        deleteProgramsShortcut(logger, isPerUser, _T(STUDIOLINKNAME_CUR));
 
 		// explicitly delete the Qt key since Client deletes its key
 		// the Qt key stays around since it's needed by the shared launcher to install Studio for 
 		//  Build and Edit modes
-        DeleteKey(logger,key,getQTStudioRegistrySubPath().c_str());
-		UnregisterProtocolHandler(getQTStudioProtocolScheme(BaseHost()));
+        DeleteKey(logger,key,getStudioRegistrySubPath().c_str());
+		UnregisterProtocolHandler(getStudioProtocolScheme(BaseHost()));
 	}
 
 	LOG_ENTRY1("Uninstall %s", (isPerUser ? "per user done" : "all users done"));
@@ -3135,7 +3087,7 @@ void Bootstrapper::setLatestProcess()
 {
 	int pid = _getpid();
 
-	const std::string latestProcessName = format_string("anorrl.lambda.cam/%s/%s/latestProcess", installHost.c_str(), Type().c_str());
+	const std::string latestProcessName = format_string("www.anorrl.com/%s/%s/latestProcess", installHost.c_str(), Type().c_str());
 
 	latestProcess.Attach(CreateFileMapping(
 			 INVALID_HANDLE_VALUE,    // use paging file

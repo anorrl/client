@@ -10,7 +10,7 @@
 #endif
 
 #define ANORRLREGKEY        "ANORRLReg"	        // Can't use "ANORRL" because it is used by the old legacy installer
-#define STUDIOQTANORRLREG   "StudioQTANORRLReg" // Technical debt we need to make this two names globally unique and shared
+#define STUDIOANORRLREG   "StudioANORRLReg" // Technical debt we need to make this two names globally unique and shared
 
 //Pull in the win32 version Library
 #pragma comment(lib, "version.lib")
@@ -39,8 +39,8 @@ CRegKey GetKey(CString& out_operation, bool isStudioKey, bool is64bits)
 		// First check HKCU then try HKLM
 		if ( isStudioKey ) 
 		{
-            out_operation = _T("Open HKEY_CURRENT_USER\\Software\\") _T(STUDIOQTANORRLREG) _T(" key");
-			if ( SUCCEEDED(key.Open(HKEY_CURRENT_USER, _T("Software\\") _T(STUDIOQTANORRLREG), regSam)) && key.m_hKey )
+            out_operation = _T("Open HKEY_CURRENT_USER\\Software\\") _T(STUDIOANORRLREG) _T(" key");
+			if ( SUCCEEDED(key.Open(HKEY_CURRENT_USER, _T("Software\\") _T(STUDIOANORRLREG), regSam)) && key.m_hKey )
 			    return key;
 		}
 		else
@@ -54,8 +54,8 @@ CRegKey GetKey(CString& out_operation, bool isStudioKey, bool is64bits)
 	// fallback to HKLM (used by "WinXP SP1" and "UAC off")
 	if ( isStudioKey ) 
 	{
-		out_operation = _T("Open HKEY_LOCAL_MACHINE\\Software\\") _T(STUDIOQTANORRLREG) _T(" key");
-		CheckResult(key.Open(HKEY_LOCAL_MACHINE, _T("Software\\") _T(STUDIOQTANORRLREG), regSam));
+		out_operation = _T("Open HKEY_LOCAL_MACHINE\\Software\\") _T(STUDIOANORRLREG) _T(" key");
+		CheckResult(key.Open(HKEY_LOCAL_MACHINE, _T("Software\\") _T(STUDIOANORRLREG), regSam));
 	}
 	else
 	{

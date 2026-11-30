@@ -245,17 +245,12 @@ void getCurrentVersion(simple_logger<wchar_t> &logger, bool isPerUser, const TCH
 
 std::wstring getPlayerInstallKey()
 {
-	return std::wstring(_T("Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{373B1718-8CC5-4567-8EE2-9033AD08A680}"));
+	return std::wstring(_T("Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{AE118380-B030-455C-A5C3-4D369E445426}"));
 }
 
 std::wstring getStudioInstallKey()
 {
-	return std::wstring(_T("Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{B805FF17-92FE-4757-8142-F0A2850DFE03}"));
-}
-
-std::wstring getQTStudioInstallKey()
-{
-	return std::wstring(_T("Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{2922D6F1-2865-4EFA-97A9-94EEAB3AFA14}"));
+	return std::wstring(_T("Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{7DF65DE5-4183-49F6-9F92-724AF8ED2D90}"));
 }
 
 std::wstring getPlayerCode()
@@ -268,15 +263,10 @@ std::wstring getStudioCode()
 	return std::wstring(_T("Studio"));
 }
 
-std::wstring getQTStudioCode()
-{
-	return std::wstring(_T("QTStudio"));
-}
-
 void appendEnvironmentToProtocolScheme(std::wstring& scheme, const std::string baseUrl)
 {
 	std::vector<std::string> baseHostUrlParts = splitOn(baseUrl, '.');
-	if (baseHostUrlParts[1] != "lambda")
+	if (baseHostUrlParts[1] != "anorrl")
 	{
 		scheme += convert_s2w("-" + baseHostUrlParts[1]);
 	}
@@ -291,7 +281,7 @@ std::wstring getPlayerProtocolScheme(const std::string& baseUrl)
 	return scheme;
 }
 
-std::wstring getQTStudioProtocolScheme(const std::string& baseUrl)
+std::wstring getStudioProtocolScheme(const std::string& baseUrl)
 {
 	std::wstring scheme = _T("anorrl-studio");
 
@@ -308,16 +298,6 @@ std::wstring getStudioRegistrySubPath()
 std::wstring getStudioRegistryPath()
 {
 	return _T("SOFTWARE\\") + getStudioRegistrySubPath();
-}
-
-std::wstring getQTStudioRegistrySubPath()
-{
-	return _T("StudioQTANORRLReg");
-}
-
-std::wstring getQTStudioRegistryPath()
-{
-	return _T("SOFTWARE\\") + getQTStudioRegistrySubPath();
 }
 
 static void createShortcut(const TCHAR *linkFileName, const TCHAR *exePath, const TCHAR *args)

@@ -194,7 +194,6 @@ protected:
 	void ReportToInfluxDb(int throttle, const std::string& json, bool blocking = false);
 	void ReportInstallMetricsToInfluxDb(bool isUpdate, const std::string& result, const std::string& message);
 
-	virtual void SetupGoogleAnalytics() {}
 	virtual bool ValidateInstalledExeVersion() { return false; }
 	virtual bool IsInstalledVersionUptodate() { return true; }
 

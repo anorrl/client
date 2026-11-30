@@ -16,7 +16,6 @@ public:
 		DECLARE_DATA_BOOL(PerModeLoggingEnabled);
 		DECLARE_DATA_BOOL(CountersFireImmediately);
 		DECLARE_DATA_STRING(ExeVersion);
-		DECLARE_DATA_STRING(GoogleAnalyticsAccountPropertyID);
 		DECLARE_DATA_BOOL(ValidateInstalledExeVersion);
 		DECLARE_DATA_BOOL(UseNewCdn);
 		DECLARE_DATA_BOOL(UseNewVersionFetch);

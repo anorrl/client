@@ -4,14 +4,14 @@
 #define STRINGIFY(x) #x
 #define TOSTRING(x) STRINGIFY(x)
 
-#define VER_FILEVERSION             22,8,2026,1
+#define VER_FILEVERSION             29,11,2026,1
 #define VER_FILEVERSION_STR         TOSTRING(VER_FILEVERSION)
 
-#define VER_PRODUCTVERSION          22,8,2026,0
+#define VER_PRODUCTVERSION          29,11,2026,0
 #define VER_PRODUCTVERSION_STR      TOSTRING(VER_PRODUCTVERSION)
 
 #define VER_COMPANYNAME_STR         "kuro.remover"
-#define VER_FILEDESCRIPTION_STR     "ANORRL Studio"
+#define VER_FILEDESCRIPTION_STR     "The Studio for ANORRL! Development and such..."
 #define VER_INTERNALNAME_STR        "ANORRL Studio Qt"
 #define VER_LEGALCOPYRIGHT_STR      "Copyright © 2026 kuro.remover"
 #define VER_LEGALTRADEMARKS1_STR    "All Rights Reserved"

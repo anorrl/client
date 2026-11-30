@@ -109,31 +109,33 @@ float4 imageProcess_ps( VertexOutput IN ) : COLOR0
 	return lerp(float4(color.rgb,1), float4(grayscale.xxx,1), grayscaleLvl) * tintColor;
 }
 
-float4 gauss(float samples, float2 uv)
+float4 gauss(int samples, float2 uv)
 {
 	float2 step = Params1.xy;
 	float sigma = Params1.z;
 
-	float sigmaN1 = 1 / sqrt(2 * 3.1415926 * sigma * sigma);
-	float sigmaN2 = 1 / (2 * sigma * sigma);
+	float sigmaN = 1 / (2 * sigma * sigma);
 
 	// First sample is in the center and accounts for our pixel
-	float4 result = tex2D(Texture, uv) * sigmaN1;
-	float weight = sigmaN1;
+	float4 result = tex2D(Texture, uv);
+	float weight = 1;
 
 	// Every loop iteration computes impact of 4 pixels
 	// Each sample computes impact of 2 neighbor pixels, starting with the next one to the right
-	// Note that we sample exactly in between pixels to leverage bilinear filtering
+	// Note that we sample between pixels to leverage bilinear filtering
 	for (int i = 0; i < samples; ++i)
 	{
-		float ix = 2 * i + 1.5;
-		float iw = 2 * exp(-ix * ix * sigmaN2) * sigmaN1;
+		float ix0 = 2 * i + 1;
+		float ix1 = ix0 + 1;
+		float iw0 = exp(-ix0 * ix0 * sigmaN);
+		float iw1 = exp(-ix1 * ix1 * sigmaN);
+        float iw = iw0 + iw1;
+        float ix = ix0 + iw1 / iw;
 
 		result += (tex2D(Texture, uv + step * ix) + tex2D(Texture, uv - step * ix)) * iw;
 		weight += 2 * iw;
 	}
 
-	// Since the above is an approximation of the integral with step functions, normalization compensates for the error
 	return (result / weight);
 }
 
@@ -184,8 +186,7 @@ float4 ShadowBlurPS(VertexOutput IN): COLOR0
 
 	float2 step = Params1.xy;
 
-	float sigmaN1 = 1 / sqrt(2 * 3.1415926 * sigma * sigma);
-	float sigmaN2 = 1 / (2 * sigma * sigma);
+	float sigmaN = 1 / (2 * sigma * sigma);
 
     float depth = 1;
     float color = 0;
@@ -194,7 +195,7 @@ float4 ShadowBlurPS(VertexOutput IN): COLOR0
 	for (int i = -N; i <= N; ++i)
 	{
         float ix = i;
-		float iw = exp(-ix * ix * sigmaN2) * sigmaN1;
+		float iw = exp(-ix * ix * sigmaN);
 
         float4 data = tex2D(Texture, IN.uv + step * ix);
 

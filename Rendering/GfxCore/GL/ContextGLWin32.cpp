@@ -16,7 +16,7 @@ namespace ARL
 {
 namespace Graphics
 {
-class ContextGLWin32: public ContextGL
+class ContextGLWin32 : public ContextGL
 {
 public:
     ContextGLWin32(void* windowHandle)
@@ -30,7 +30,7 @@ public:
         pfd.dwFlags = PFD_DRAW_TO_WINDOW | PFD_SUPPORT_OPENGL | PFD_DOUBLEBUFFER;
         pfd.iPixelType = PFD_TYPE_RGBA;
         pfd.cColorBits = 32;
-		pfd.cAlphaBits = 8;
+        pfd.cAlphaBits = 8;
         pfd.cDepthBits = 24;
         pfd.cStencilBits = 8;
         pfd.iLayerType = PFD_MAIN_PLANE;
@@ -38,30 +38,32 @@ public:
         int pf = ChoosePixelFormat(hdc, &pfd);
 
         if (!pf)
-			throw ARL::runtime_error("Error choosing pixel format: %x", GetLastError());
+            throw ARL::runtime_error("Error choosing pixel format: %x", GetLastError());
 
         if (!SetPixelFormat(hdc, pf, &pfd))
-			throw ARL::runtime_error("Error setting pixel format: %x", GetLastError());
+            throw ARL::runtime_error("Error setting pixel format: %x", GetLastError());
 
         hglrc = wglCreateContext(hdc);
 
         if (!hglrc)
-			throw ARL::runtime_error("Error creating context: %x", GetLastError());
+            throw ARL::runtime_error("Error creating context: %x", GetLastError());
 
         if (!wglMakeCurrent(hdc, hglrc))
-			throw ARL::runtime_error("Error changing context: %x", GetLastError());
+            throw ARL::runtime_error("Error changing context: %x", GetLastError());
 
+        if (!gladLoaderLoadWGL(hdc))
+            throw ARL::runtime_error("Failed to initialize GLAD WGL with hdc");
 
-        // We need to initialize the context with wgl function, but you can only get the wgl function after you initialize the context.
-        // Let's just reinitialize it.
-            
-		if (GLAD_WGL_ARB_create_context)
-		{
+        // Initialize GLAD
+        if (!gladLoaderLoadGL())
+            throw ARL::runtime_error("Failed to initialize GLAD");
+
+        if (GLAD_WGL_ARB_create_context)
+        {
             wglMakeCurrent(NULL, NULL);
             wglDeleteContext(hglrc);
 
-            //const int attribs[4] = { WGL_CONTEXT_FLAGS_ARB, WGL_CONTEXT_DEBUG_BIT_ARB, 0, 0 };
-            const int attribs[] = { WGL_CONTEXT_MAJOR_VERSION_ARB, 3, WGL_CONTEXT_MINOR_VERSION_ARB, 2, 0, 0 };
+            const int attribs[] = {WGL_CONTEXT_MAJOR_VERSION_ARB, 3, WGL_CONTEXT_MINOR_VERSION_ARB, 2, 0, 0};
 
             hglrc = wglCreateContextAttribsARB(hdc, NULL, attribs);
 
@@ -70,14 +72,14 @@ public:
 
             if (!wglMakeCurrent(hdc, hglrc))
                 throw ARL::runtime_error("Error changing context: %x", GetLastError());
-            
+
             // Reinitialize GLAD with the new context
             if (!gladLoaderLoadGL())
                 throw ARL::runtime_error("Failed to reinitialize GLAD");
-		}
+        }
 
-		if (GLAD_WGL_EXT_swap_control)
-			wglSwapIntervalEXT(0);
+        if (GLAD_WGL_EXT_swap_control)
+            wglSwapIntervalEXT(0);
     }
 
     ~ContextGLWin32()

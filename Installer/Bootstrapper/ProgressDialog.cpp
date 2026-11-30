@@ -297,7 +297,7 @@ VOID CALLBACK TimerProc(HWND hwnd, UINT uMsg, UINT_PTR idEvent, DWORD dwTime)
 			image_name[1023] = 0;
 			std::wstring s = image_name;
 			if (s.find(_T(PLAYEREXENAME)) != std::wstring::npos || 
-				s.find(_T(STUDIOQTEXENAME)) != std::wstring::npos)
+				s.find(_T(STUDIOEXENAME)) != std::wstring::npos)
 			{
 				// close the dialog via WM_COMMAND handler in WindowProc
 				SendMessage(hwnd, WM_CLOSE, 0, 0);

@@ -33,7 +33,7 @@ struct VertexOutput
 #endif
 };
 
-WORLD_MATRIX_ARRAY(WorldMatrixArray, 72);
+WORLD_MATRIX_ARRAY(WorldMatrixArray, 75);
 
 uniform float4 LayerScale;
 

@@ -67,23 +67,22 @@ private:
 #define LLOG_ENTRY3(logger, msg, a1, a2, a3) logger.write_logentry(msg, reinterpret_cast<const void*>(a1), reinterpret_cast<const void*>(a2), reinterpret_cast<const void*>(a3))
 #define LLOG_ENTRY4(logger, msg, a1, a2, a3, a4) logger.write_logentry(msg, reinterpret_cast<const void*>(a1), reinterpret_cast<const void*>(a2), reinterpret_cast<const void*>(a3), reinterpret_cast<const void*>(a4))
 
-#define FIREFOXREGKEY               "@nslambda.lambda.cam/launcher"
-#define FIREFOXREGKEY64             "@nslambda.lambda.cam/launcher64"
+#define FIREFOXREGKEY               "@nsanorrl.anorrl.com/launcher"
+#define FIREFOXREGKEY64             "@nsanorrl.anorrl.com/launcher64"
 
 #define PLAYERLINKNAME_CUR          "ANORRL Player"
 
-// QT Studio names
-#define STUDIOQTEXENAME             "ANORRLStudioBeta.exe"
-#define STUDIOBOOTSTAPPERNAMEBETA   "ANORRLStudioLauncherBeta.exe"
-#define STUDIOQTLINKNAME_CUR        "ANORRL Studio"
+// Studio names
+#define STUDIOEXENAME             "ANORRLStudioBeta.exe"
+#define STUDIOBOOTSTAPPERNAMEBETA "ANORRLStudioLauncherBeta.exe"
+#define STUDIOLINKNAME_CUR        "ANORRL Studio"
 
 // Player names
 #define  PLAYEREXENAME				"ANORRLPlayerBeta.exe"
-#define  PLAYER2010EXENAME			"ANORRLApp.exe"
 
 // Version URL string names (setup.anorrl.com/XXX) - replace XXX with these values to get the most recent version
 // Unfortunately these have to be defined globally so Player knows how to find the latest version of Studio to download
-#define VERSIONGUIDNAMESTUDIO       "versionQTStudio"
+#define VERSIONGUIDNAMESTUDIO       "versionStudio"
 #define VERSIONGUIDNAMERCC			"NOVERSION"
 #define VERSIONGUIDNAMEPLAYER		"version"
 
@@ -108,18 +107,14 @@ void deleteCurVersionKeys(simple_logger<wchar_t> &logger, bool isPerUser, const 
 
 std::wstring getPlayerCode();
 std::wstring getStudioCode();
-std::wstring getQTStudioCode();
 std::wstring getPlayerInstallKey();
 std::wstring getStudioInstallKey();
-std::wstring getQTStudioInstallKey();
 
 std::wstring getPlayerProtocolScheme(const std::string& baseUrl);
-std::wstring getQTStudioProtocolScheme(const std::string& baseUrl);
+std::wstring getStudioProtocolScheme(const std::string& baseUrl);
 
 std::wstring getStudioRegistrySubPath();
 std::wstring getStudioRegistryPath();
-std::wstring getQTStudioRegistrySubPath();
-std::wstring getQTStudioRegistryPath();
 
 void createANORRLShortcut(simple_logger<wchar_t> &logger, bool isPerUser, const TCHAR *linkFileName, const TCHAR *exePath, const TCHAR *args, bool desktop, bool forceCreate);
 void updateExistingANORRLShortcuts(simple_logger<wchar_t> &logger, bool isPerUser, const TCHAR *folder, const TCHAR *exeName, const TCHAR *exeFolderPath, const TCHAR *baseFolderPath);

@@ -84,7 +84,6 @@ protected:
 	virtual HRESULT SheduleANORRLUpdater();
 	virtual HRESULT UninstallANORRLUpdater();
 	
-	virtual void SetupGoogleAnalytics();
 	virtual bool ValidateInstalledExeVersion();
 	virtual bool IsInstalledVersionUptodate();
 

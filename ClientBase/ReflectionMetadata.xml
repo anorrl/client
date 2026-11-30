@@ -4326,7 +4326,7 @@
       <Item class="ReflectionMetadataEnumItem">
 	    <Properties>
 		  <string name="Name">Snow</string>
-          <bool name="Browsable">false</bool>
+          <bool name="Browsable">true</bool>
 	    </Properties>
 	  </Item>
       <Item class="ReflectionMetadataEnumItem">

@@ -13,7 +13,6 @@ DATA_MAP_IMPL_START(ClientInstallerSettings)
 	IMPL_DATA(PerModeLoggingEnabled, false);
 	IMPL_DATA(CountersFireImmediately, false);
 	IMPL_DATA(ExeVersion, "");
-	IMPL_DATA(GoogleAnalyticsAccountPropertyID, "UA-43420590-15");
 	IMPL_DATA(ValidateInstalledExeVersion, false);
 	IMPL_DATA(UseNewCdn, false); 
 	IMPL_DATA(UseNewVersionFetch, false);

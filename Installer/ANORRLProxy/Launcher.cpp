@@ -129,10 +129,10 @@ void CheckResult(HRESULT hr)
 // CLauncher
 const CLauncher::SiteList CLauncher::rgslTrustedSites[] =
 {
-	{ SiteList::Allow, L"http", L"lambda.com"},
-	{ SiteList::Allow, L"http", L"anorrllabs.com" },
-	{ SiteList::Allow, L"https", L"lambda.com"},
-	{ SiteList::Allow, L"https", L"anorrllabs.com" }
+	{ SiteList::Allow, L"http", L"anorrl.com"},
+	//{ SiteList::Allow, L"http", L"anorrllabs.com" },
+	{ SiteList::Allow, L"https", L"anorrl.com"},
+	//{ SiteList::Allow, L"https", L"anorrllabs.com" }
 	//{ SiteList::Allow, L"http", SITELOCK_INTRANET_ZONE }
 };
 

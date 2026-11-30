@@ -21,6 +21,9 @@ float saturate1(float v) { return saturate(v); }
 
 #define GBUFFER_MAX_DEPTH 500.0f 
 
+#define SSAO_SPECULAR_WEIGHT 3
+#define SSAO_DIFFUSE_WEIGHT 0.3
+#define SSAO_FOG_WEIGHT 1
 
 #ifndef DX11
     #define TEX_DECLARE2D(name, reg) sampler2D name: register(s##reg)
@@ -121,23 +124,17 @@ float saturate1(float v) { return saturate(v); }
 
 float4 gbufferPack(float depth, float3 diffuse, float3 specular, float fog)
 {
-	depth = saturate(depth / GBUFFER_MAX_DEPTH);
-	
-	const float3 bitSh	= float3(255*255, 255, 1);
     const float3 lumVec = float3(0.299, 0.587, 0.114);
+    float specularTerm = dot(specular, lumVec);
+    float diffuseTerm = dot(diffuse, lumVec);
 
-	float2 comp;
-	comp = depth*float2(255,255*256);
-	comp = frac(comp);
-	comp = float2(depth,comp.x*256/255) - float2(comp.x, comp.y)/255;
+    // ssaoIntensityParam kills ssao, higher value = less SSAO and other way
+	float ssaoIntensityParam = saturate1((SSAO_FOG_WEIGHT - SSAO_FOG_WEIGHT * fog) + SSAO_SPECULAR_WEIGHT * specularTerm + SSAO_DIFFUSE_WEIGHT * diffuseTerm);
 	
-	float4 result;
-	
-	result.r = lerp(1, dot(specular, lumVec), saturate(3 * fog));
-	result.g = lerp(0, dot(diffuse, lumVec), saturate(3 * fog));
-	result.ba = comp.yx;
-	
-	return result;
+    // SSAO treats depths of 0.997+ as infinite
+    // Sun rays, however, treat depth of 0.999+ as that of sky
+    // To avoid distant objects looking like sky we need to clamp to 0.998
+    return float4(min(depth / GBUFFER_MAX_DEPTH, 0.998), ssaoIntensityParam, 0, 0); // gbuffer is only 2 channel, but we are required to output all 4
 }
 
 float3 lgridOffset(float3 v, float3 n)

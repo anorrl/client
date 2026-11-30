@@ -4,7 +4,7 @@
 
 
  /* File created by MIDL compiler version 7.00.0555 */
-/* at Wed Apr 22 22:04:17 2026
+/* at Sun Nov 29 12:36:43 2026
  */
 /* Compiler settings for ANORRLProxy.idl:
     Oicf, W1, Zp8, env=Win32 (32b run), target_arch=X86 7.00.0555 

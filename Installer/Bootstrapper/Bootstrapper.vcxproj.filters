@@ -42,9 +42,6 @@
     <ClCompile Include="..\..\ClientShared\format_string.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="GoogleAnalyticsHelper.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="HttpTools.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -185,9 +182,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\ClientShared\format_string.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="GoogleAnalyticsHelper.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="HttpTools.h">

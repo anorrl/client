@@ -478,6 +478,8 @@ static const char* getMaterialName(PartMaterial material)
 	case ICE_MATERIAL: return "Ice";
     case COBBLESTONE_MATERIAL: return "Cobblestone";
 
+    case SNOW_MATERIAL: return "Snow";
+
 	default:
 		ARLASSERT(false);
 		return "Plastic";
@@ -507,7 +509,8 @@ static int getMaterialId(PartMaterial material, bool reflectance)
     case SAND_MATERIAL: return 18;
     case FABRIC_MATERIAL: return 19;
     case ICE_MATERIAL: return 20;
-	case NEON_MATERIAL: return 21;
+    case NEON_MATERIAL: return 21;
+    case SNOW_MATERIAL: return 22;
 
     default:
 		return -1;
@@ -1124,7 +1127,7 @@ Vector2int16 MaterialGenerator::getSpecular(PartMaterial material)
     case ICE_MATERIAL: return Vector2int16(255, 190);
 
     default:
-        ARLASSERT(0); // You missed new material
+        //ARLASSERT(0); // You missed new material
         return Vector2int16(0, 50);
     }
 }
@@ -1204,6 +1207,7 @@ float MaterialGenerator::getTiling(PartMaterial material)
             else
                 return 0.2f;
         }
+    case SNOW_MATERIAL: return 0.3f;
     default:
         ARLASSERT(0); // You missed new material
         return 1.f;
