@@ -93,7 +93,7 @@ namespace ARL
 
         public static void CreateZipFromFiles(string fileName, string[] files,  string exclPath)//string[] exclude = null)
         {
-            //File.GetAttributes(data.Path).HasFlag(FileAttributes.Directory)
+            Console.Write(string.Format("\nCreating {0} ... ", fileName));
             using (ZipArchive archive = ZipFile.Open(GetDeployPath(fileName), ZipArchiveMode.Create))
             {
                 foreach (string fPath in files)
@@ -116,10 +116,10 @@ namespace ARL
                         continue;*/
 
                     string zipPath = fPath.Substring(exclPath.Length + (exclPath.EndsWith("\\") ? 0 : 1));
-                    Console.WriteLine(zipPath);
                     archive.CreateEntryFromFile(fPath, zipPath);
                 }
             }
+            Console.Write("Done!");
         }
 
         public static string GetPath(string fileName)

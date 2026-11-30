@@ -2,6 +2,8 @@
 using System.Linq;
 using System.IO;
 using System.Security.Cryptography;
+using System.Diagnostics;
+using System.Collections.Generic;
 
 namespace ARL
 {
@@ -31,9 +33,10 @@ namespace ARL
             
             bool isNumeric = int.TryParse(projectInputKeyInfo, out projectSelectionInput);
 
-            if (!isNumeric || !Enum.IsDefined(typeof(ProjectType), projectSelectionInput))
+            if (!isNumeric || !(projectSelectionInput-1 >= 0 && projectSelectionInput-1 <= 2))
                 Utils.ExitError("Failed to parse input.");
 
+            Console.WriteLine((projectSelectionInput - 1) + "\n");
             projectType = (ProjectType)(projectSelectionInput-1);
             
             Console.Write("Are you sure you want to continue? (Y/N) ");
@@ -44,11 +47,11 @@ namespace ARL
             string path = string.Format(config.BuildSelectionFormat, config.BuildDirectory + Utils.GetProjectTypeTitle(projectType)+"\\");
             Console.WriteLine(path);
             Utils.SetPath(path);
-            Utils.SetDeployPath("version-" + Utils.CalculateMD5(Utils.GetExePath(projectType)).Substring(0,16));
-            //Utils.ExitError();
 
+            string appMD5 = Utils.CalculateMD5(Utils.GetExePath(projectType));
+            Utils.SetDeployPath("version-" + appMD5.Substring(0,16));
+            
             Utils.CreateAppZip(projectType);
-
             Utils.CreateZipFromFiles("Libraries.zip", Directory.GetFiles(path, "*.dll"), path);
             Utils.CreateZipFromFiles("shaders.zip", Directory.GetFiles(config.ClientDirectory+"shaders", "*.pack"), config.ClientDirectory+"shaders");
             CreateContentZip("avatar");
@@ -71,12 +74,33 @@ namespace ARL
                 Utils.CreateZipFromFiles("imageformats.zip", Directory.GetFiles(path + "BuiltInPlugins", "*.*", SearchOption.AllDirectories), "");
             }
 
-            /*BuiltInPlugins.zip
-imageformats.zip*/
+            string version = FileVersionInfo.GetVersionInfo(Utils.GetExePath(projectType)).FileVersion.Replace(" ", "").Replace(".", ",").Replace(",",", ");
+            string author = Environment.UserName;
+            Console.WriteLine(version);
+            Console.WriteLine(author);
 
-            //string[] files = ;
-            //Utils.CreateZipFromFiles("Library.zip", files);
+            Dictionary<string, string> headerData = new Dictionary<string, string>();
+            headerData.Add("action", "upload");
+            headerData.Add("hash", appMD5);
+            headerData.Add("version", version);
+            headerData.Add("package_type", "blank");
+            headerData.Add("hotfix", (!version.EndsWith("1")).ToString());
+            headerData.Add("type", Utils.GetProjectTypeTitle(projectType));
+            headerData.Add("uploader", author);
         }
+
+        /*
+        {
+            "action": "upload",
+            "hash": "v978ab882deff8abc773",
+            "version": "22.09.2026",
+            "package_type": "content-music",
+            "hotfix": false
+            "type": "Studio",
+            "uploader": "kuro"
+        }
+        */
+
 
         static void CreateContentZip(string folder)
         {
