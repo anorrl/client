@@ -75,3 +75,4 @@ build/
 *.pdb
 *.lib
 *.unsuccessfulbuild
+/packages
