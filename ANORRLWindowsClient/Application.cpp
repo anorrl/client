@@ -119,7 +119,7 @@ void Application::logsCleanUpHelper()
 		if (apis.SHGetKnownFolderPath(FOLDERID_LocalAppDataLow, KF_FLAG_CREATE, NULL, &lppwstrPath) != E_NOTIMPL)
 		{
 			std::wstring lowPath = lppwstrPath;
-			lowPath += L"\\RbxLogs\\";
+			lowPath += L"\\ARLLogs\\";
 			folders.push_back(convert_w2s(lowPath));
 			CoTaskMemFree((LPVOID)lppwstrPath);
 		}

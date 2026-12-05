@@ -794,8 +794,8 @@ void BrickColorPropertyItem::updateIcon()
 	}
 	else
 	{
-		ARL::BrickColor rbxColor = m_variantValue.get<ARL::BrickColor>();
-		G3D::Color4uint8 colorToConvert = rbxColor.color4uint8();
+		ARL::BrickColor arlColor = m_variantValue.get<ARL::BrickColor>();
+		G3D::Color4uint8 colorToConvert = arlColor.color4uint8();
 		QColor qtColor(colorToConvert.r, colorToConvert.g, colorToConvert.b, colorToConvert.a);
 		setIcon(1, getColorIcon(qtColor));
 	}

@@ -681,131 +681,131 @@ static ARL::KeyCode keyCodeTOUIKeyCode(int keyCode)
 		return ARL::KeyCode(keyCode - 0xFFFF16);
 
 
-	ARL::KeyCode rbxKey = ARL::SDLK_UNKNOWN;
+	ARL::KeyCode arlKey = ARL::SDLK_UNKNOWN;
 
 	// Handle Special Unordered Keys Here
 	switch (keyCode)
 	{
 	case Qt::Key_CapsLock:
-		rbxKey = ARL::SDLK_CAPSLOCK;
+		arlKey = ARL::SDLK_CAPSLOCK;
 		break;
 	case Qt::Key_Backspace:
-		rbxKey = ARL::SDLK_BACKSPACE;
+		arlKey = ARL::SDLK_BACKSPACE;
 		break;
 	case Qt::Key_Up:
-		rbxKey = ARL::SDLK_UP;
+		arlKey = ARL::SDLK_UP;
 		break;
 	case Qt::Key_Down:
-		rbxKey = ARL::SDLK_DOWN;
+		arlKey = ARL::SDLK_DOWN;
 		break;
 	case Qt::Key_Left:
-		rbxKey = ARL::SDLK_LEFT;
+		arlKey = ARL::SDLK_LEFT;
 		break;
 	case Qt::Key_Right:
-		rbxKey = ARL::SDLK_RIGHT;
+		arlKey = ARL::SDLK_RIGHT;
 		break;
 	case Qt::Key_Insert:
-		rbxKey = ARL::SDLK_INSERT;
+		arlKey = ARL::SDLK_INSERT;
 		break;
 	case Qt::Key_Delete:
-		rbxKey = ARL::SDLK_DELETE;
+		arlKey = ARL::SDLK_DELETE;
 		break;
 	case Qt::Key_Home:
-		rbxKey = ARL::SDLK_HOME;
+		arlKey = ARL::SDLK_HOME;
 		break;
 	case Qt::Key_End:
-		rbxKey = ARL::SDLK_END;
+		arlKey = ARL::SDLK_END;
 		break;
 	case Qt::Key_PageUp:
-		rbxKey = ARL::SDLK_PAGEUP;
+		arlKey = ARL::SDLK_PAGEUP;
 		break;
 	case Qt::Key_PageDown:
-		rbxKey = ARL::SDLK_PAGEDOWN;
+		arlKey = ARL::SDLK_PAGEDOWN;
 		break;
 	case Qt::Key_Space:
-		rbxKey = ARL::SDLK_SPACE;
+		arlKey = ARL::SDLK_SPACE;
 		break;
 	case Qt::Key_Control:
-		rbxKey = ARL::SDLK_LCTRL;
+		arlKey = ARL::SDLK_LCTRL;
 		break;
 	case Qt::Key_Alt:
-		rbxKey = ARL::SDLK_LALT;
+		arlKey = ARL::SDLK_LALT;
 		break;
 	case Qt::Key_Shift:
-		rbxKey = ARL::SDLK_LSHIFT;
+		arlKey = ARL::SDLK_LSHIFT;
 		break;
 	case Qt::Key_Escape:
-		rbxKey = ARL::SDLK_ESCAPE;
+		arlKey = ARL::SDLK_ESCAPE;
 		break;
 	case Qt::Key_Minus:
-		rbxKey = ARL::SDLK_MINUS;
+		arlKey = ARL::SDLK_MINUS;
 		break;
 	case Qt::Key_Equal:
-		rbxKey = ARL::SDLK_EQUALS;
+		arlKey = ARL::SDLK_EQUALS;
 		break;
 	case Qt::Key_Tab:
-		rbxKey = ARL::SDLK_TAB;
+		arlKey = ARL::SDLK_TAB;
 		break;
 	case Qt::Key_Backtab:
 	{
 		if (DFFlag::BackTabInputInStudio)
 		{
-			rbxKey = ARL::SDLK_TAB;
+			arlKey = ARL::SDLK_TAB;
 			break;
 		}
 	}
 	case Qt::Key_BracketLeft:
-		rbxKey = ARL::SDLK_LEFTBRACKET;
+		arlKey = ARL::SDLK_LEFTBRACKET;
 		break;
 	case Qt::Key_BracketRight:
-		rbxKey = ARL::SDLK_RIGHTBRACKET;
+		arlKey = ARL::SDLK_RIGHTBRACKET;
 		break;
 	case Qt::Key_Return:
 	case Qt::Key_Enter:
-		rbxKey = ARL::SDLK_RETURN;
+		arlKey = ARL::SDLK_RETURN;
 		break;
 	case Qt::Key_Semicolon:
-		rbxKey = ARL::SDLK_SEMICOLON;
+		arlKey = ARL::SDLK_SEMICOLON;
 		break;
 	case Qt::Key_QuoteLeft:
-		rbxKey = ARL::SDLK_BACKQUOTE;
+		arlKey = ARL::SDLK_BACKQUOTE;
 		break;
 	case Qt::Key_Apostrophe:
-		rbxKey = ARL::SDLK_QUOTE;
+		arlKey = ARL::SDLK_QUOTE;
 		break;
 	case Qt::Key_QuoteDbl:
-		rbxKey = ARL::SDLK_QUOTEDBL;
+		arlKey = ARL::SDLK_QUOTEDBL;
 		break;
 	case Qt::Key_Backslash:
-		rbxKey = ARL::SDLK_BACKSLASH;
+		arlKey = ARL::SDLK_BACKSLASH;
 		break;
 	case Qt::Key_Comma:
-		rbxKey = ARL::SDLK_COMMA;
+		arlKey = ARL::SDLK_COMMA;
 		break;
 	case Qt::Key_Period:
-		rbxKey = ARL::SDLK_PERIOD;
+		arlKey = ARL::SDLK_PERIOD;
 		break;
 	case Qt::Key_Slash:
-		rbxKey = ARL::SDLK_SLASH;
+		arlKey = ARL::SDLK_SLASH;
 		break;
 	case Qt::Key_multiply:
-		rbxKey = ARL::SDLK_KP_MULTIPLY;
+		arlKey = ARL::SDLK_KP_MULTIPLY;
 		break;
 	case Qt::Key_NumLock:
-		rbxKey = ARL::SDLK_NUMLOCK;
+		arlKey = ARL::SDLK_NUMLOCK;
 		break;
 	case Qt::Key_ScrollLock:
-		rbxKey = ARL::SDLK_SCROLLOCK;
+		arlKey = ARL::SDLK_SCROLLOCK;
 		break;
 	case Qt::Key_Asterisk:
-		rbxKey = ARL::SDLK_ASTERISK;
+		arlKey = ARL::SDLK_ASTERISK;
 		break;
 	case Qt::Key_Plus:
-		rbxKey = ARL::SDLK_PLUS;
+		arlKey = ARL::SDLK_PLUS;
 		break;
 	}
 
-	return rbxKey;
+	return arlKey;
 }
 
 static ARL::ModCode modifiersToUIModCode(int modifier)
