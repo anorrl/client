@@ -69,13 +69,13 @@ namespace ARL {
 		void cacheKeyframePass1(const shared_ptr<Instance>& child) const;
 		CachedKeyframe makeKeyframe(Keyframe* kf) const;
 	protected:
-		bool loop;
+		//bool loop;
 		Priority priority;
 	public:
 		KeyframeSequence();
 		
-		bool getLoop() const { return loop; }
-		void setLoop(bool value);
+		//bool getLoop() const { return loop; }
+		//void setLoop(bool value);
 
 		Priority getPriority() const { return priority; }
 		void setPriority(Priority value);

@@ -18,7 +18,7 @@ static Reflection::BoundFuncDesc<KeyframeSequence, shared_ptr<const Instances>()
 static Reflection::BoundFuncDesc<KeyframeSequence, void(shared_ptr<Instance>)> func_addKeyframe(&KeyframeSequence::addKeyframe, "AddKeyframe", "keyframe", Security::None);
 static Reflection::BoundFuncDesc<KeyframeSequence, void(shared_ptr<Instance>)> func_removeKeyframe(&KeyframeSequence::removeKeyframe, "RemoveKeyframe", "keyframe", Security::None);
 
-const Reflection::PropDescriptor<KeyframeSequence, bool> prop_Loop("Loop", category_Data, &KeyframeSequence::getLoop, &KeyframeSequence::setLoop);
+//const Reflection::PropDescriptor<KeyframeSequence, bool> prop_Loop("Loop", category_Data, &KeyframeSequence::getLoop, &KeyframeSequence::setLoop);
 const Reflection::EnumPropDescriptor<KeyframeSequence, KeyframeSequence::Priority> prop_Priority("Priority", category_Data, &KeyframeSequence::getPriority, &KeyframeSequence::setPriority);
 REFLECTION_END();
 
@@ -45,7 +45,7 @@ EnumDesc<ARL::KeyframeSequence::Priority>::EnumDesc()
 
 KeyframeSequence::KeyframeSequence() 
 : DescribedCreatable<KeyframeSequence, Instance, sKeyframeSequence>()
-, loop(true)
+//, loop(true)
 , priority(KeyframeSequence::ACTION)
 {
 	setName(sKeyframeSequence);
@@ -77,17 +77,17 @@ static void CopyChild(boost::shared_ptr<Instance> instance, Instance* newParent)
 
 void KeyframeSequence::copyKeyframeSequence(KeyframeSequence* other)
 {
-	setLoop(other->getLoop());
+	//setLoop(other->getLoop());
 	setPriority(other->getPriority());
 	other->visitChildren(boost::bind(&CopyChild, _1, this));
 }
-void KeyframeSequence::setLoop(bool value)
+/*void KeyframeSequence::setLoop(bool value)
 {
 	if(loop != value){
 		loop = value;
 		raisePropertyChanged(prop_Loop);
 	}
-}
+}*/
 
 void KeyframeSequence::setPriority(Priority value)
 {
@@ -126,7 +126,7 @@ void KeyframeSequence::apply(std::vector<PoseAccumulator>& jointposes, double la
 		return; // no pose.
 	}
 
-	if( (loop && cache.duration > 0.0) && (keyframetime > cache.duration || keyframetime < 0) )
+	if( (/*loop &&*/ cache.duration > 0.0) && (keyframetime > cache.duration || keyframetime < 0))
 	{
 		float duration = cache.duration;
 		if (keyframetime < 0)
