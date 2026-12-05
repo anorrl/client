@@ -22,7 +22,7 @@ static Reflection::BoundYieldFuncDesc<ChatService, std::string(std::string, shar
 
 static Reflection::RemoteEventDesc<ChatService, void(shared_ptr<Instance>, std::string, ChatService::ChatColor)> event_Chatted(&ChatService::chattedSignal, "Chatted", "part", "message", "color", Security::None, Reflection::RemoteEventCommon::SCRIPTING, Reflection::RemoteEventCommon::BROADCAST);
 
-static Reflection::PropDescriptor<ChatService, bool> prop_loadDefaultChat("LoadDefaultChat", category_Behavior, &ChatService::getLoadDefaultModules, &ChatService::setLoadDefaultModules);
+// static Reflection::PropDescriptor<ChatService, bool> prop_loadDefaultChat("LoadDefaultChat", category_Behavior, &ChatService::getLoadDefaultModules, &ChatService::setLoadDefaultModules);
 REFLECTION_END();
 
 namespace Reflection {
@@ -182,10 +182,10 @@ void ChatService::filterStringForPlayer(std::string stringToFilter, shared_ptr<I
 }
 
 void ChatService::setLoadDefaultModules(bool value) {
-	if (loadDefaultModules != value) {
+	/*if (loadDefaultModules != value) {
 		loadDefaultModules = value;
 		raisePropertyChanged(prop_loadDefaultChat);
-	}
+	}*/
 }
 
 }

@@ -344,8 +344,7 @@ void UserInput::acquireKeyboard()
 
 	diKeyboardPtr->Unacquire();		// for good measure
 
-	HRESULT hr = diKeyboardPtr->SetCooperativeLevel(wnd,
-		DISCL_FOREGROUND | DISCL_EXCLUSIVE);
+	HRESULT hr = diKeyboardPtr->SetCooperativeLevel(wnd, DISCL_FOREGROUND | DISCL_NONEXCLUSIVE); // should be DISCL_NONEXCLUSIVE because it consumes the special keys like a BITCH!
 	if (hr != DI_OK)
 	{
 		DXINPUT_TRACE("diKeyboardPtr->SetCooperativeLevel failed %d\n", hr);

@@ -481,7 +481,7 @@ bool BootstrapperClient::NeedPreDeployRun()
 	}
 
 	CRegKey key;
-	if (SUCCEEDED(key.Open(HKEY_CURRENT_USER, _T("Software\\GraceRBLX\\ANORRL"), KEY_READ)))
+	if (SUCCEEDED(key.Open(HKEY_CURRENT_USER, _T("Software\\kuro.remover\\ANORRL"), KEY_READ)))
 	{
 		TCHAR buf[MAX_PATH];
 		ULONG bufSize = MAX_PATH;
@@ -533,7 +533,7 @@ void BootstrapperClient::RunPreDeploy()
 		DeployComponents(true, false);
 
 		CRegKey key;
-		if (SUCCEEDED(key.Create(HKEY_CURRENT_USER, _T("Software\\GraceRBLX\\ANORRL"))))
+		if (SUCCEEDED(key.Create(HKEY_CURRENT_USER, _T("Software\\kuro.remover\\ANORRL"))))
 		{
 			key.SetStringValue(_T("LastPreVersion"), convert_s2w(preVersion).c_str());
 			LOG_ENTRY("Setting last pre deploy version entry");
@@ -1064,7 +1064,7 @@ void BootstrapperClient::DeployComponents(bool isUpdating, bool commitData)
 	
 	createDirectory((programDirectory() + _T("shaders")).c_str());
 
-	files.push_back(std::pair<std::wstring, std::wstring>(_T("redist.zip"), _T("")));
+	//files.push_back(std::pair<std::wstring, std::wstring>(_T("redist.zip"), _T("")));
 	files.push_back(std::pair<std::wstring, std::wstring>(_T("ANORRLPlayer.zip"), _T("")));
 	files.push_back(std::pair<std::wstring, std::wstring>(_T("Libraries.zip"), _T("")));
 	files.push_back(std::pair<std::wstring, std::wstring>(_T("content-avatar.zip"), _T("content\\avatar\\")));

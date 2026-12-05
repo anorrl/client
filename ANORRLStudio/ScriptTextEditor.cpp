@@ -1518,7 +1518,7 @@ bool ScriptTextEditor::actionState(const QString& actionID,bool& enableState,boo
 		}
 	}
 
-	static QString disableActionList = "groupSelectionAction ungroupSelectionAction pasteIntoAction";
+	static QString disableActionList = "groupAsFolderAction groupSelectionAction ungroupSelectionAction pasteIntoAction";
     if (disableActionList.contains(actionID))
     {
         enableState = false;

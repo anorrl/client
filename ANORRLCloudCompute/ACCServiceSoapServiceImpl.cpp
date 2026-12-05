@@ -1341,7 +1341,6 @@ CWebService::~CWebService()
 
 std::string CWebService::GetSettingsKey()
 {
-	ARL::StandardOut::singleton()->printf(ARL::MESSAGE_SENSITIVE, "settings key: \"%s\"", settingsKey.c_str());
 	if (settingsKey.length() == 0)
 	{
 		const char* envKey = std::getenv("ACC_ACCESS_KEY");

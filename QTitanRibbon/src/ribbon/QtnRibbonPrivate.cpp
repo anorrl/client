@@ -25,9 +25,9 @@
 **
 ****************************************************************************/
 #include <QApplication>
-#include <QDesktopWidget>
 #include <QStyleOption>
 #include <QResizeEvent>
+#include <QDesktopWidget>
 #include <QLineEdit>
 #include <QComboBox>
 #include <QPainter>
@@ -180,7 +180,7 @@ void ExWidgetWrapper::resizeEvent(QResizeEvent* event)
 
 void ExWidgetWrapper::updateGeometries()
 {
-    ARLQStyleOptionFrame2 panel;
+    QStyleOptionFrameV2 panel;
     initStyleOption(&panel);
 
     QRect rect = panel.rect;
@@ -198,11 +198,7 @@ void ExWidgetWrapper::updateGeometries()
         {
             QFontMetrics fm = fontMetrics();
             QSize sz = fm.size(Qt::TextHideMnemonic, d.m_labelText);
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-            int width = sz.width() + fm.horizontalAdvance(QLatin1Char('x'));
-#else
-            int width = sz.width() + fm.width(QLatin1Char('x'));
-#endif
+            int width =  sz.width() + fm.width(QLatin1Char('x'));
             rect.adjust(width, 0, -hMargin, 0);
             d.m_buddy->setGeometry(rect);
         }
@@ -214,7 +210,7 @@ void ExWidgetWrapper::updateGeometries()
     }
 }
 
-void ExWidgetWrapper::initStyleOption(ARLQStyleOptionFrame2* option) const
+void ExWidgetWrapper::initStyleOption(QStyleOptionFrameV2* option) const
 {
     QTN_D(const ExWidgetWrapper);
 
@@ -231,7 +227,7 @@ void ExWidgetWrapper::initStyleOption(ARLQStyleOptionFrame2* option) const
     if (hasEditFocus())
         option->state |= QStyle::State_HasEditFocus;
 #endif
-    option->features = ARLQStyleOptionFrame2::None;
+    option->features = QStyleOptionFrameV2::None;
 }
 
 bool ExWidgetWrapper::isReadOnly() const
@@ -290,7 +286,7 @@ void ExWidgetWrapper::paintEvent(QPaintEvent* event)
     QTN_D(ExWidgetWrapper);
 
     QPainter p(this);
-    ARLQStyleOptionFrame2 panel;
+    QStyleOptionFrameV2 panel;
     initStyleOption(&panel);
 
     if (!d.m_icon.isNull())
@@ -449,11 +445,8 @@ void RibbonDefaultGroupButton::mousePressEvent(QMouseEvent* event)
             {
                 QPoint pnt(0, 0);
                 QRect rc = rect();
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-                QRect screen = QApplication::primaryScreen()->availableGeometry();
-#else
-                QRect screen = QApplication::desktop()->availableGeometry();
-#endif
+
+                QRect screen = QApplication::desktop()->availableGeometry(this);
                 int h = rc.height();
                 if (this->mapToGlobal(QPoint(0, rc.bottom())).y() + h <= screen.height()) 
                     pnt = this->mapToGlobal(rc.bottomLeft());

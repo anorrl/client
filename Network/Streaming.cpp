@@ -1089,6 +1089,10 @@ RakNet::BitStream& operator>>(RakNet::BitStream& stream, PhysicalProperties& p)
 
 RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::Color3uint8& value)
 {
+    ARLASSERT_VERY_FAST(G3D::isFinite(value.r));
+    ARLASSERT_VERY_FAST(G3D::isFinite(value.g));
+    ARLASSERT_VERY_FAST(G3D::isFinite(value.b));
+
     stream.Write(value.r);
     stream.Write(value.g);
     stream.Write(value.b);
@@ -1102,6 +1106,10 @@ RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::Color3uint8& value
     stream >> value.r;
     stream >> value.g;
     stream >> value.b;
+
+    ARLASSERT_VERY_FAST(G3D::isFinite(value.r));
+    ARLASSERT_VERY_FAST(G3D::isFinite(value.g));
+    ARLASSERT_VERY_FAST(G3D::isFinite(value.b));
 
     return stream;
 }

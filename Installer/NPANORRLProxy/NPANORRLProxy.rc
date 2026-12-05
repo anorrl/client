@@ -43,13 +43,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "GraceRBLX"
+            VALUE "CompanyName", "kuro.remover"
             VALUE "FileDescription", "ANORRL Launcher Plugin"
             VALUE "FileExtents", "launcher"
             VALUE "FileOpenName", "ANORRL Launcher Plugin"
             VALUE "FileVersion", "1, 2, 8, 26"
             VALUE "InternalName", "ANORRLLauncherPlugin"
-            VALUE "LegalCopyright", "(c) 2026 GraceRBLX.  All rights reserved."
+            VALUE "LegalCopyright", "(c) 2026 kuro.remover.  All rights reserved."
             VALUE "MIMEType", "application/x-vnd-anorrl-launcher"
             VALUE "OriginalFilename", "NPANORRLProxy.dll"
             VALUE "ProductName", "ANORRL Launcher Plugin"

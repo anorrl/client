@@ -662,6 +662,7 @@
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\rcc.exe -name QtnRibbonResources ..\..\ribbon\QtnRibbonResources.qrc -o debug\qrc_QtnRibbonResources.cpp</Command>
       <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">RCC ..\..\ribbon\QtnRibbonResources.qrc</Message>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">debug\qrc_QtnRibbonResources.cpp;%(Outputs)</Outputs>
+      <SubType>Designer</SubType>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>

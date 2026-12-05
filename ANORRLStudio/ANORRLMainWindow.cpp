@@ -1957,7 +1957,7 @@ void ANORRLMainWindow::setupSlots()
 
     QAction* commonActions[] =
     {
-        rotateSelectionAction, tiltSelectionAction, groupSelectionAction, ungroupSelectionAction,
+        rotateSelectionAction, tiltSelectionAction, groupAsFolderAction, groupSelectionAction, ungroupSelectionAction,
 		selectChildrenAction, moveUpBrickAction, moveDownBrickAction, deleteSelectedAction, 
 		selectAllAction, lockAction, glueSurfaceAction,
 

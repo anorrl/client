@@ -25,11 +25,10 @@
 **
 ****************************************************************************/
 #include <QApplication>
-#include <QMainWindow>
 #include <QDesktopWidget>
+#include <QMainWindow>
 #include <QStyleOption>
 #include <QPainter>
-#include <QScreen>
 #include <QCheckBox>
 #include <QRadioButton>
 #include <QComboBox>
@@ -157,7 +156,7 @@ void RibbonBarPrivate::layoutRibbon()
         parent->setUpdatesEnabled(false);
 
     QStyleOption opt;
-    opt.initFrom(&p);
+    opt.init(&p);
 
     bool saveRibbonBarVisible = m_ribbonBarVisible;
     m_ribbonBarVisible = true;
@@ -901,7 +900,7 @@ void RibbonBarPrivate::currentChanged(int index)
                 QWidget* activePopup = qobject_cast<RibbonPage*>(QApplication::activePopupWidget());
 
                 QStyleOption opt;
-                opt.initFrom(page);
+                opt.init(page);
 
                 const int vmargin = p.style()->pixelMetric(QStyle::PM_MenuBarVMargin, &opt, &p);
                 int heightGroup = maxHeightPages();
@@ -913,11 +912,7 @@ void RibbonBarPrivate::currentChanged(int index)
                 rect.setTop(m_rcTabBar.top());
                 rect.setBottom(m_rcTabBar.bottom());
 
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-				QRect screen = QApplication::primaryScreen()->availableGeometry();
-#else
-                QRect screen = QApplication::desktop()->availableGeometry();
-#endif
+                QRect screen = QApplication::desktop()->availableGeometry(&p);
                 int h = height;
                 if (p.mapToGlobal(QPoint(0, rect.bottom())).y() + h <= screen.height()) 
                     pnt = p.mapToGlobal(rect.bottomLeft());
@@ -1267,12 +1262,11 @@ void RibbonBarPrivate::showKeyTips(QWidget* w)
             if (keyTipWidget->getStringTip().length() > 1)
                 continue;
 
-            QChar chAccel = QChar::Null;
+            QChar chAccel = 0;
             QString strCaption = keyTipWidget->getCaption();
-            QString strUsed;
             for (int n = 0; n < strCaption.length() - 1; n++)
             {
-                if ((strCaption[n] == QLatin1Char(' ')) && (strUsed.indexOf(strCaption[n + 1]) == -1))
+                if ((strCaption[n] == ' ') && (strUsed.indexOf(strCaption[n + 1]) == -1))
                 {
                     chAccel = strCaption[n + 1];
                     strUsed += chAccel;
@@ -1282,21 +1276,21 @@ void RibbonBarPrivate::showKeyTips(QWidget* w)
 
             if (chAccel.isNull())
             {
-                int start = (strCaption[0] == QLatin1Char('&')) ? 1 : 0;
-                if (strCaption[start] == keyTipWidget->getStringTip()[0]) 
+                int start = strCaption[0] == QLatin1Char('&') ? 1 : 0;
+                if (strCaption[start] == keyTipWidget->getStringTip()[0])
                     start++;
 
                 for (int n = start; n < strCaption.length(); n++)
                 {
                     if (strUsed.indexOf(strCaption[n]) == -1)
                     {
-                        chAccel = strCaption[n];
+                        chAccel = keyTipWidget->getCaption()[n];
                         strUsed += chAccel;
                         break;
                     }
                 }
             }
-            if (chAccel.isNull())
+            if (chAccel == 0)
             {
                 QString str = QObject::tr("%1").arg(k);
                 chAccel = str[0];
@@ -1525,7 +1519,7 @@ void RibbonBarPrivate::createWidgetKeyTips(RibbonGroup* group, QWidget* widget, 
     uint align = RibbonKeyTip::AlignTipTop;
 
     QStyleOption opt;
-    opt.initFrom(&p);
+    opt.init(&p);
 
     QRect rcGroup = group->rect();
     rcGroup.translate(group->mapToGlobal(rcGroup.topLeft()));
@@ -1772,7 +1766,7 @@ bool RibbonBarPrivate::pressTipCharEvent(const QKeyEvent* key)
                                 m_levels.clear();
 
                             if (!showMenu)
-                                absButton->animateClick();
+                                absButton->animateClick(0);
                         }
                         return false;
                     }
@@ -2670,7 +2664,7 @@ void RibbonBar::paintEvent(QPaintEvent* event)
     p.setClipRect(rectEvent);
 
     StyleOptionRibbon opt;
-    opt.initFrom(this);
+    opt.init(this);
     opt.frameHelper = d.m_frameHelper;
     opt.rectTabBar = d.m_rcTabBar;
     opt.minimized = d.m_minimized;
@@ -2844,24 +2838,12 @@ void RibbonBar::wheelEvent(QWheelEvent* event)
     if (!isMaximized())
         return;
 
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-	QPointF pos = event->position();
-
-    if (!geometry().contains(pos.toPoint()))
-        return;
-
-    QPoint angleDelta = event->angleDelta();
-
-    bool isScrollDown = angleDelta.y() < 0;
-    d.m_tabBar->currentNextTab(isScrollDown);
-#else
     QPoint pos = event->pos();
 
     if (!geometry().contains(pos))
         return;
 
     d.m_tabBar->currentNextTab(event->delta() < 0);
-#endif
 }
 
 #ifdef CUSTOMIZE_V4_WORK
@@ -2921,7 +2903,7 @@ int RibbonBar::heightForWidth(int) const
 
 QSize RibbonBar::sizeHint() const
 {
-    return QSize(rect().width(), heightForWidth(0)).expandedTo(QSize(0,0));
+    return QSize(rect().width(), heightForWidth(0)).expandedTo(QApplication::globalStrut());
 }
 
 #ifdef Q_OS_WIN
@@ -2940,8 +2922,7 @@ bool RibbonBar::winEvent(MSG* message, long* result)
             return true;
     }
 
-    qintptr* resultPtr = reinterpret_cast<qintptr*>(result);
-    return QMenuBar::nativeEvent(eventType, message, resultPtr);
+    return QMenuBar::nativeEvent(eventType, message, result);
 #else
     if (d.m_frameHelper && d.m_frameHelper->winEvent(message, result))
         return true;

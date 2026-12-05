@@ -1207,7 +1207,7 @@ float MaterialGenerator::getTiling(PartMaterial material)
             else
                 return 0.2f;
         }
-    case SNOW_MATERIAL: return 0.3f;
+    case SNOW_MATERIAL: return 0.1f * 0.25f;
     default:
         ARLASSERT(0); // You missed new material
         return 1.f;

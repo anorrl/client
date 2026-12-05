@@ -168,11 +168,7 @@ QSize RibbonTabPrivate::sizeForWidth(int w) const
         int m = m_indent;
 
         if (m < 0 && m_frameWidth) // no m_indent, but we do have a frame
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-			m = fm.horizontalAdvance(QLatin1Char('x')) - m_margin*2;
-#else
             m = fm.width(QLatin1Char('x')) - m_margin*2;
-#endif
         if (m > 0) 
         {
             if ((m_align & Qt::AlignLeft) || (m_align & Qt::AlignRight))
@@ -235,11 +231,7 @@ QRect RibbonTabPrivate::documentRect() const
     const int m_align = QStyle::visualAlignment(p.layoutDirection(), QFlag(this->m_align));
     int m = m_indent;
     if (m < 0 && m_frameWidth ) // no m_indent, but we do have a frame
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-		m = p.fontMetrics().horizontalAdvance(QLatin1Char('x')) / 2 - m_margin;
-#else
         m = p.fontMetrics().width(QLatin1Char('x')) / 2 - m_margin;
-#endif
     if (m > 0) 
     {
         if (m_align & Qt::AlignLeft)
@@ -433,16 +425,12 @@ bool RibbonTab::validRect() const
     QTN_D(const RibbonTab);
     int wid = 0;    
     QStyleOptionHeader opt;
-    opt.initFrom(this);
+    opt.init(this);
     int clientWidth = opt.rect.width();
     if (!d.m_text.isEmpty())
     {
         QString text = d.m_text;
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-		wid = opt.fontMetrics.horizontalAdvance(text.remove(QChar('&')));
-#else
         wid = opt.fontMetrics.width(text.remove(QChar('&')));
-#endif
     }
     else
         wid = 10;
@@ -461,7 +449,7 @@ void RibbonTab::paintEvent(QPaintEvent* event)
     QPainter p(this);
 
     QStyleOptionHeader opt;
-    opt.initFrom(this);
+    opt.init(this);
     opt.text = p.fontMetrics().elidedText(d.m_text, Qt::ElideRight, opt.rect.adjusted(2,0,-2,0).width());
     opt.textAlignment = d.m_align;
 
@@ -541,12 +529,7 @@ QSize RibbonTab::minimumSizeHint() const
 
 void RibbonTab::enterEvent(QEvent* event)
 {
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-	QEnterEvent* enterEvent = static_cast<QEnterEvent*>(event);
-    QWidget::enterEvent(enterEvent);
-#else
     QWidget::enterEvent(event);
-#endif
     QTN_D(RibbonTab);
     d.m_tabMouseOver = true;
     update();
@@ -1241,7 +1224,7 @@ void RibbonTabBar::paintEvent(QPaintEvent* event)
 {
     QPainter p(this);
     QStyleOption opt;
-    opt.initFrom(this);
+    opt.init(this);
     p.drawRect(opt.rect.adjusted(0, 0, -1, -1));
 }
 */
@@ -1254,7 +1237,7 @@ void RibbonTabBar::mouseDoubleClickEvent(QMouseEvent* event)
 QSize RibbonTabBar::sizeHint() const
 {
     const int heightTabs = style()->pixelMetric((QStyle::PixelMetric)RibbonStyle::PM_RibbonTabsHeight, 0, 0);
-    return QSize(0, heightTabs-2).expandedTo(QSize(0,0));
+    return QSize(0, heightTabs-2).expandedTo(QApplication::globalStrut());
 }
 
 int RibbonTabBar::tabBarWidth() const

@@ -46,6 +46,17 @@ public:
 	virtual void doIt(ARL::IDataState* dataState);
 };
 
+class GroupFolderSelectionVerb : public ARL::EditSelectionVerb
+{
+private:
+	typedef ARL::EditSelectionVerb Super;
+
+public:
+	GroupFolderSelectionVerb(ARL::DataModel* dataModel);
+	virtual bool isEnabled() const;
+	virtual void doIt(ARL::IDataState* dataState);
+};
+
 class UngroupSelectionVerb : public ARL::EditSelectionVerb
 {
 private:

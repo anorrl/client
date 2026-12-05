@@ -6,7 +6,6 @@
 #define IDC_WINDOWSCLIENT               102
 #define IDS_ERROR_REPORT_PROMPT         103
 #define IDR_INVISIBLECURSOR             105
-#define IDR_HTML_CONTACTINGSERVER       114
 #define IDI_ICON1                       114
 #define IDI_WINDOW_ICON                 115
 #define IDS_DEFAULT_IMAGE_INFO          147

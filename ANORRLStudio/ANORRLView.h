@@ -141,8 +141,8 @@ public:
 
 private Q_SLOTS:
 
-    void onInsertPart();
-    void onInsertObject();
+	void onInsertPart();
+	void onInsertObject();
     void handleContextMenu();
     
 private:

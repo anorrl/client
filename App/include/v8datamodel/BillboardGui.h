@@ -55,9 +55,6 @@ namespace ARL {
 		bool getActive() const { return active; }
 		void setActive(bool value);
 
-		bool getEnabled() const { return enabled; }
-		void setEnabled(bool value);
-		
 		void setRenderFunction(boost::function<void(BillboardGui*, Adorn*)> func);
 
 		Instance* getPlayerToHideFrom() const { return playerToHideFrom.lock().get(); }
@@ -74,7 +71,6 @@ namespace ARL {
         UDim2 billboardSize;
         
         bool alwaysOnTop;
-		bool enabled;
 		bool active;
         
         // dynamic state

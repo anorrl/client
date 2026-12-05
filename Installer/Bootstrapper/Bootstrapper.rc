@@ -124,9 +124,11 @@ END
 // Version
 //
 
+//1,0,0,0
+
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,6,6,240
- PRODUCTVERSION 1,6,0,0
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
  FILEFLAGSMASK 0x17L
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -141,13 +143,13 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "GraceRBLX"
+            VALUE "CompanyName", "kuro.remover"
             VALUE "FileDescription", "ANORRL"
-            VALUE "FileVersion", "1, 6, 6, 240"
-            VALUE "LegalCopyright", "(C) 2026 GraceRBLX.  All rights reserved."
+            VALUE "FileVersion", "1, 0, 0, 0"
+            VALUE "LegalCopyright", "(C) 2026 kuro.remover.  All rights reserved."
             VALUE "OriginalFilename", "ANORRL.exe"
             VALUE "ProductName", "ANORRL Bootstrapper"
-            VALUE "ProductVersion", "1, 6, 0, 0"
+            VALUE "ProductVersion", "1, 0, 0, 0"
         END
     END
     BLOCK "VarFileInfo"

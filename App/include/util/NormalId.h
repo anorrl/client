@@ -17,14 +17,21 @@ namespace ARL {
 		NORM_Z_NEG_MASK = 0x20,
 		NORM_ALL_MASK   = 0x3f
 	};
-	enum NormalId { NORM_X = 0, 
-							NORM_Y, 
-							NORM_Z, 
-							NORM_X_NEG, 
-							NORM_Y_NEG, 
-							NORM_Z_NEG,
-							NORM_UNDEFINED};
-
+	enum NormalId {
+		// RIGHT
+		NORM_X = 0, 
+		// TOP
+		NORM_Y,
+		// BACK
+		NORM_Z, 
+		// LEFT		
+		NORM_X_NEG,
+		// BOTTOM
+		NORM_Y_NEG,
+		// FRONT
+		NORM_Z_NEG,
+		NORM_UNDEFINED
+	};
 	
 	bool validNormalId(NormalId normalId);
 

@@ -2789,6 +2789,11 @@ void ClientReplicator::skipPropertyValue(RakNet::BitStream& inBitStream, const s
         G3D::Color3 dummy;
         inBitStream >> dummy;
     }
+    else if (type == Reflection::Type::singleton<G3D::Color3uint8>())
+    {
+        G3D::Color3uint8 dummy;
+        inBitStream >> dummy;
+    }
     else if (type==Reflection::Type::singleton<G3D::Vector2>())
     {
         G3D::Vector2 dummy;

@@ -1582,7 +1582,10 @@ void ANORRLView::handleContextMenu(int x, int y)
     menu.addAction(mainWindow.deleteSelectedAction);
     menu.addSeparator();
 
-    menu.addAction(mainWindow.groupSelectionAction);
+	
+	menu.addAction(mainWindow.groupSelectionAction);
+	menu.addAction(mainWindow.groupAsFolderAction);
+		//QKeySequence(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_G));
 	menu.addAction(mainWindow.ungroupSelectionAction);
     
 	menu.addAction(mainWindow.unionSelectionAction);

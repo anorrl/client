@@ -370,6 +370,9 @@ local function CreateChatMessage()
 
 	function this:GetMessageFontSize(settings)
 		return Util.IsSmallScreenSize() and settings.SmallScreenFontSize or settings.FontSize
+		--[[local fontsize = game:GetService("TextService"):GetTextSize("W", settings.FontSize.Value, Enum.Font.NotoSans, Vector2.new(1, 1)).Y
+		print(fontsize)
+		return fontsize]]
 	end
 
 	function this:OnResize()
@@ -690,8 +693,6 @@ local function CreatePlayerChatMessage(settings, playerChatType, sendingPlayer, 
 			font = this.SendingPlayer.ChatFont
 		end
 		
-		print(font)
-
 		local toMesasgeDisplayText = "To "
 		local toMessageSize = Util.GetStringTextBounds(toMesasgeDisplayText, this.Settings.Font, fontSize)
 		local fromMesasgeDisplayText = "From "
@@ -711,13 +712,13 @@ local function CreatePlayerChatMessage(settings, playerChatType, sendingPlayer, 
 		if this.SendingPlayer then
 			if this.PlayerChatType == Enum.PlayerChatType.Whisper then
 				if this.SendingPlayer == Player and this.ReceivingPlayer then
-					playerColor = Util.ComputeChatColor(this.ReceivingPlayer.Name)
+					playerColor = this.ReceivingPlayer.ChatColor --Util.ComputeChatColor(this.ReceivingPlayer.Name)
 				else
-					playerColor = Util.ComputeChatColor(this.SendingPlayer.Name)
+					playerColor = this.SendingPlayer.ChatColor --Util.ComputeChatColor(this.SendingPlayer.Name)
 				end
 			else
 				if this.SendingPlayer.Neutral then
-					playerColor = Util.ComputeChatColor(this.SendingPlayer.Name)
+					playerColor = this.SendingPlayer.ChatColor --Util.ComputeChatColor(this.SendingPlayer.Name)
 				else
 					playerColor = this.SendingPlayer.TeamColor.Color
 				end

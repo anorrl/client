@@ -218,11 +218,7 @@ void RibbonToolTip::showToolTip(const QPoint &pos, const QString& title, const Q
 #else
         // On windows, we can't use the widget as parent otherwise the window will be
         // raised when the tooltip will be shown
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-        new RibbonToolTip(title, text, icon, QApplication::primaryScreen()->screen(RibbonToolTip::getTipScreen(pos, w)));
-#else
         new RibbonToolTip(title, text, icon, QApplication::desktop()->screen(RibbonToolTip::getTipScreen(pos, w)));
-#endif
 #endif
         RibbonToolTipPrivate::m_instance->setTipRect(w, rect);
         RibbonToolTipPrivate::m_instance->placeTip(pos, w);
@@ -480,7 +476,7 @@ void RibbonToolTip::paintEvent(QPaintEvent* event)
     drawFrame(&p);
 
     QStyleOptionFrame opt;
-    opt.initFrom(this);
+    opt.init(this);
     p.drawPrimitive(QStyle::PE_PanelTipLabel, opt);
     
     QRect rc = contentsRect();
@@ -548,7 +544,7 @@ void RibbonToolTip::resizeEvent(QResizeEvent* event)
 {
     QStyleHintReturnMask frameMask;
     QStyleOption option;
-    option.initFrom(this);
+    option.init(this);
     if (style()->styleHint(QStyle::SH_ToolTip_Mask, &option, this, &frameMask))
         setMask(frameMask.region);
 
@@ -636,36 +632,29 @@ bool RibbonToolTip::eventFilter(QObject *o, QEvent* event)
 
 int RibbonToolTip::getTipScreen(const QPoint& pos, QWidget* w)
 {
-    return 1;
+    if (QApplication::desktop()->isVirtualDesktop())
+        return QApplication::desktop()->screenNumber(pos);
+    else
+        return QApplication::desktop()->screenNumber(w);
 }
 
 void RibbonToolTip::placeTip(const QPoint& pos, QWidget* w)
 {
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-	QRect screenGeometry = QApplication::primaryScreen()->geometry();
-#else
-    QRect screenGeometry = QApplication::desktop()->screenGeometry(getTipScreen(pos, w));
-#endif
+    QRect screen = QApplication::desktop()->screenGeometry(getTipScreen(pos, w));
 
     QPoint p = pos;
-
-    if (p.x() + this->width() > screenGeometry.right())
+    if (p.x() + this->width() > screen.x() + screen.width())
         p.rx() -= 4 + this->width();
-    
-    if (p.y() + this->height() > screenGeometry.bottom())
+    if (p.y() + this->height() > screen.y() + screen.height())
         p.ry() -= 24 + this->height();
-    
-    if (p.y() < screenGeometry.top())
-        p.setY(screenGeometry.top());
-    
-    if (p.x() < screenGeometry.left())
-        p.setX(screenGeometry.left());
-    
-    if (p.x() + this->width() > screenGeometry.right())
-        p.setX(screenGeometry.right() - this->width());
-    
-    if (p.y() + this->height() > screenGeometry.bottom())
-        p.setY(screenGeometry.bottom() - this->height());
+    if (p.y() < screen.y())
+        p.setY(screen.y());
+    if (p.x() + this->width() > screen.x() + screen.width())
+        p.setX(screen.x() + screen.width() - this->width());
+    if (p.x() < screen.x())
+        p.setX(screen.x());
+    if (p.y() + this->height() > screen.y() + screen.height())
+        p.setY(screen.y() + screen.height() - this->height());
 
     this->move(p);
 }
@@ -871,7 +860,7 @@ void RibbonKeyTip::paintEvent(QPaintEvent* event)
 
     QPainter p(this);
     QStyleOption opt;
-    opt.initFrom(this);
+    opt.init(this);
 
     if (d.enabled_)
         opt.state |= QStyle::State_Enabled;

@@ -78,6 +78,7 @@ ARL::Reflection::EnumPropDescriptor<AuthoringSettings,AuthoringSettings::OutputL
 ARL::Reflection::BoundProp<int> prop_RenderThrottlePercentage("Render Throttle Percentage", "General", &AuthoringSettings::renderThrottlePercentage);
 ARL::Reflection::EnumPropDescriptor<AuthoringSettings, AuthoringSettings::UIStyle> prop_UIStyle("UI Style", "General", &AuthoringSettings::getUIStyle, &AuthoringSettings::setUIStyle);
 ARL::Reflection::BoundProp<bool> prop_ClearOuputOnStart("Clear Output On Start", "General", &AuthoringSettings::clearOutputOnStart);
+ARL::Reflection::PropDescriptor<AuthoringSettings, bool> prop_showScriptWarning("Show Script Warning from Toolbox", "General", &AuthoringSettings::getShowScriptsWarningFromToolbox, &AuthoringSettings::setShowScriptsWarningFromToolbox);
 
 // Directories
 ARL::Reflection::BoundProp<QDir> prop_DefaultScriptFileDir("DefaultScriptFileDir", "Directories", &AuthoringSettings::defaultScriptFileDir);
@@ -217,6 +218,7 @@ AuthoringSettings::AuthoringSettings()
     ,renderThrottlePercentage(75)
 	,alwaysSaveScriptChangesWhileRunning(false)
 	,clearOutputOnStart(true)
+	,showScriptsWarningFromToolbox(true)
 	// Script Editor
 #ifdef Q_OS_WIN32
     ,editorFont("Courier New",10)
@@ -515,4 +517,10 @@ void AuthoringSettings::setDragMutliplePartsAsSinglePart(bool state)
 { 
 	dragMultiPartsAsSinglePart = state;
 	ARL::AdvRunDragger::dragMultiPartsAsSinglePart = state; 
+}
+
+void AuthoringSettings::setShowScriptsWarningFromToolbox(bool state)
+{
+	showScriptsWarningFromToolbox = state;
+	raiseChanged(prop_showScriptWarning);
 }

@@ -24,8 +24,6 @@
 **  ADDITIONAL RESTRICTIONS.
 **
 ****************************************************************************/
-#include <QString>
-
 #include <QApplication>
 #include <QStyleOption>
 #include <QPainter>
@@ -57,7 +55,6 @@
 #include <QTableWidget>
 #include <QTreeWidget>
 
-
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
 #include <qdrawutil.h>
 #endif /* Q_OS_WIN*/
@@ -73,6 +70,7 @@
 #include "QtnOfficeStyle.h"
 #include "QtnOfficeStylePrivate.h"
 #include "QtnRibbonGallery.h"
+
 
 using namespace Qtitan;
 
@@ -106,7 +104,7 @@ OfficeStylePrivate::OfficeStylePrivate()
 #endif /* Q_OS_MAC*/
 
 #ifdef Q_OS_WIN
-    m_themeType = OfficeStyle::Office2013Black;
+    m_themeType = OfficeStyle::Office2013White;
 #endif /* Q_OS_WIN*/
 }
 
@@ -286,7 +284,7 @@ void OfficeStylePrivate::refreshMetrics()
     // clean up the old style
     for (QWidgetList::ConstIterator it = all.constBegin(); it != all.constEnd(); ++it) 
     {
-        QWidget* w = *it;
+        register QWidget* w = *it;
         if (!(w->windowType() == Qt::Desktop) && w->testAttribute(Qt::WA_WState_Polished)) 
             p.unpolish(w);
     }
@@ -300,14 +298,14 @@ void OfficeStylePrivate::refreshMetrics()
     // re-polish existing widgets if necessary
     for (QWidgetList::ConstIterator it1 = all.constBegin(); it1 != all.constEnd(); ++it1) 
     {
-        QWidget* w = *it1;
+        register QWidget* w = *it1;
         if (w->windowType() != Qt::Desktop && w->testAttribute(Qt::WA_WState_Polished)) 
             p.polish(w);
     }
 
     for (QWidgetList::ConstIterator it2 = all.constBegin(); it2 != all.constEnd(); ++it2) 
     {
-        QWidget* w = *it2;
+        register QWidget* w = *it2;
         if (w->windowType() != Qt::Desktop && !w->testAttribute(Qt::WA_SetStyle))
         {
             QEvent e(QEvent::StyleChange);
@@ -353,9 +351,6 @@ QString OfficeStylePrivate::theme(const QString& str) const
         case OfficeStyle::Office2013Gray:
             strStyle += ":/res/Office2013Gray/";
             break;
-		case OfficeStyle::Office2013Black:
-			strStyle += ":/res/Office2013Black/";
-			break;
         default:
             Q_ASSERT(false);
             break;
@@ -377,7 +372,7 @@ IOfficePaintManager* OfficeStylePrivate::officePaintManager() const
 void OfficeStylePrivate::makePaintManager()
 {
     QTN_P(OfficeStyle)
-    if (p.getTheme() == OfficeStyle::Office2013White || p.getTheme() == OfficeStyle::Office2013Gray || p.getTheme() == OfficeStyle::Office2013Black)
+    if (p.getTheme() == OfficeStyle::Office2013White || p.getTheme() == OfficeStyle::Office2013Gray)
         setPaintManager(*new OfficePaintManager2013(&p));
     else
         setPaintManager(*new OfficePaintManager(&p));
@@ -391,7 +386,7 @@ QColor OfficeStylePrivate::accentIndexToColor(OfficeStyle::AccentColor accentcol
     {
         case OfficeStyle::AccentColorBlue:
         default:
-            return p.getThemeColor("Window", "AccentColorBlue", QColor(87, 43, 154));
+            return p.getThemeColor("Window", "AccentColorBlue", QColor(43, 87, 154));
 
         case OfficeStyle::AccentColorBrown:
             return p.getThemeColor("Window", "AccentColorBrown", QColor(161, 53, 55));
@@ -975,11 +970,7 @@ QSize OfficeStyle::sizeFromContents(ContentsType ct, const QStyleOption* opt, co
                         QFont fontBold = menuitem->font;
                         fontBold.setBold(true);
                         QFontMetrics fmBold(fontBold);
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-                        w += fmBold.horizontalAdvance(menuitem->text) + 6 + 6;
-#else
                         w += fmBold.width(menuitem->text) + 6 + 6;
-#endif
                         int h =  menuitem->fontMetrics.height() + 6;
                         s.setHeight(qMax(h, 22));
                         s.setWidth(qMax(w, s.width()));
@@ -1910,7 +1901,7 @@ bool OfficeStyle::drawIndicatorToolBarHandle(const QStyleOption* opt, QPainter* 
     {
         for (int y = 4; y < rect.height() - 4; y += 4)
         {
-            p->fillRect(QRect(QPoint(3, y+1), QPoint(4, y + 2)), QColor(251, 234, 251));
+            p->fillRect(QRect(QPoint(3, y+1), QPoint(4, y + 2)), QColor(234, 251, 251));
             p->fillRect(QRect(QPoint(2, y), QPoint(3, y + 1)), d.m_ToolbarGripper);
         }
     } 
@@ -1918,7 +1909,7 @@ bool OfficeStyle::drawIndicatorToolBarHandle(const QStyleOption* opt, QPainter* 
     {
         for (int x = 4; x < opt->rect.width() - 4; x += 4)
         {
-            p->fillRect(QRect(QPoint(x + 1, 3), QPoint(x + 2, 4)), QColor(251, 234, 251));
+            p->fillRect(QRect(QPoint(x + 1, 3), QPoint(x + 2, 4)), QColor(234, 251, 251));
             p->fillRect(QRect(QPoint(x, 2), QPoint(x + 1, 3)), d.m_ToolbarGripper);
         }
     }
@@ -2284,7 +2275,7 @@ bool OfficeStyle::drawTabBarTabShape(const QStyleOption* opt, QPainter* p, const
 /*! \internal */
 bool OfficeStyle::drawTabBarTabLabel(const QStyleOption* opt, QPainter* p, const QWidget* widget) const
 {
-    if (const QStyleOptionTab* tab = qstyleoption_cast<const QStyleOptionTab*>(opt))
+    if (const QStyleOptionTabV3* tab = qstyleoption_cast<const QStyleOptionTabV3*>(opt))
     {
         QPalette palette = opt->palette;  
         QColor color =  palette.color(QPalette::WindowText);
@@ -2303,7 +2294,7 @@ bool OfficeStyle::drawTabBarTabLabel(const QStyleOption* opt, QPainter* p, const
         if (color.isValid())
             palette.setColor(QPalette::WindowText, color);
 
-        QStyleOptionTab optTab = *tab;
+        QStyleOptionTabV3 optTab = *tab;
         optTab.palette = palette;
 
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
@@ -2369,9 +2360,9 @@ bool OfficeStyle::drawToolBoxTabShape(const QStyleOption* opt, QPainter* p, cons
 /*! \internal */
 bool OfficeStyle::drawToolBoxTabLabel(const QStyleOption* opt, QPainter* p, const QWidget* widget) const
 {
-    if (const QStyleOptionToolBox* tb = qstyleoption_cast<const QStyleOptionToolBox*>(opt)) 
+    if (const QStyleOptionToolBoxV2* tb = qstyleoption_cast<const QStyleOptionToolBoxV2*>(opt)) 
     {
-        QStyleOptionToolBox optTB = *tb;
+        QStyleOptionToolBoxV2 optTB = *tb;
 
         optTB.palette.setColor(QPalette::ButtonText, helper().getColor(tr("ShortcutBar"), tr("NormalText")));
 

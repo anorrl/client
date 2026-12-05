@@ -2495,7 +2495,10 @@ void ANORRLIDEDoc::mapFormatMenu(GameState& gameState)
 	mapActionIDWithVerb(gameState,"tiltSelectionAction", &commonVerbs->tiltSelectionVerb);
 
 	verbs.append(new GroupSelectionVerb(dataModel.get()));
-	mapActionIDWithVerb(gameState,"groupSelectionAction", verbs.back());
+	mapActionIDWithVerb(gameState, "groupSelectionAction", verbs.back());
+
+	verbs.append(new GroupFolderSelectionVerb(dataModel.get()));
+	mapActionIDWithVerb(gameState,"groupAsFolderAction", verbs.back());
 
     verbs.append(new UngroupSelectionVerb(dataModel.get()));
     mapActionIDWithVerb(gameState,"ungroupSelectionAction", verbs.back());

@@ -2154,7 +2154,7 @@ void ANORRLGameExplorer::doOpenGameFromGameId(int gameId)
 	header()->show();
 	gameNameEdit->setText("Loading...");
 	gameNameEdit->setEnabled(false);
-	idLabel->setText(QString("Id: %1").arg(currentGameId));
+	idLabel->setText(QString("ID: %1").arg(currentGameId));
 	reloadButton->setEnabled(true);
 }
 

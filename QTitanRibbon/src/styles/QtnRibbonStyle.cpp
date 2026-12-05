@@ -24,37 +24,23 @@
 **  ADDITIONAL RESTRICTIONS.
 **
 ****************************************************************************/
+#include <QToolTip>
 #include <QPaintEngine>
 #include <QApplication>
-
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-#include <QtWidgets/QToolTip>
-#include <QtWidgets/QApplication>
-#include <QtWidgets/QComboBox>
-#include <QtWidgets/QLineEdit>
-#include <QtWidgets/QRadioButton>
-#include <QtWidgets/QLabel>
-#include <QtWidgets/QTabBar>
-#include <QtWidgets/QMdiArea>
-#include <QtWidgets/QStackedWidget>
-#else
-#include <QToolTip>
 #include <QCoreApplication>
 #include <QComboBox>
 #include <QLineEdit>
 #include <QRadioButton>
 #include <QLabel>
 #include <QTabBar>
+#include <QBitmap>
 #include <QMdiArea>
 #include <QStackedWidget>
-#endif
-
-#include <QBitmap>
 #include <qevent.h>
 #include <QLibrary>
 
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
-#include <QtWidgets/qdrawutil.h>
+#include <qdrawutil.h>
 #endif /* Q_OS_WIN*/
 
 #ifdef Q_OS_WIN
@@ -194,9 +180,9 @@ void RibbonStylePrivate::initialization()
 #ifdef Q_OS_WIN
 static QFont qtn_LOGFONTtoQFont(LOGFONT& lf, bool dpiaware)
 {
-    //QString family = QString::fromWCharArray(lf.lfFaceName);
-    //QFont qf(family);
-    //qf.setItalic(lf.lfItalic);
+    QString family = QString::fromWCharArray(lf.lfFaceName);
+    QFont qf(family);
+    qf.setItalic(lf.lfItalic);
     if (lf.lfWeight != FW_DONTCARE) 
     {
         int weight;
@@ -210,27 +196,28 @@ static QFont qtn_LOGFONTtoQFont(LOGFONT& lf, bool dpiaware)
             weight = QFont::Bold;
         else
             weight = QFont::Black;
-        //qf.setWeight(weight);
+        qf.setWeight(weight);
     }
     int lfh = qAbs(lf.lfHeight);
 
     double factor = 64.0;
+    if (QSysInfo::windowsVersion() <= QSysInfo::WV_XP) 
+        factor = 72.0;
 
     HDC displayDC = GetDC(0);
     double currentlogPixel = (double)GetDeviceCaps(displayDC, LOGPIXELSY);
     double delta = RibbonStylePrivate::logPixel/currentlogPixel;
     double scale = factor*(dpiaware ? 1 : delta);
 
-    //qf.setPointSizeF((double)lfh * scale / currentlogPixel);
+    qf.setPointSizeF((double)lfh * scale / currentlogPixel);
 
     ReleaseDC(0, displayDC);
 
-    //qf.setUnderline(false);
-    //qf.setOverline(false);
-    //qf.setStrikeOut(false);
+    qf.setUnderline(false);
+    qf.setOverline(false);
+    qf.setStrikeOut(false);
 
-    //return qf;
-    return QFont();
+    return qf;
 }
 #endif 
 
@@ -322,7 +309,7 @@ void RibbonStylePrivate::updateColors()
     m_paintManeger->modifyColors();
 }
 
-void RibbonStylePrivate::tabLayout(const ARLQStyleOptionTab3* opt, const QWidget* widget, QRect* textRect, QRect* iconRect) const
+void RibbonStylePrivate::tabLayout(const QStyleOptionTabV3* opt, const QWidget* widget, QRect* textRect, QRect* iconRect) const
 {
     QTN_P(const RibbonStyle);
     const QStyle* proxyStyle = p.proxy();
@@ -652,7 +639,7 @@ void RibbonStyle::polish(QWidget* widget)
         widget->setAutoFillBackground(true);
 
         QPalette palette = widget->palette();
-        palette.setColor(QPalette::Window, helper().getColor(tr("TabManager"), tr("AccessHeader")));
+        palette.setColor(QPalette::Background, helper().getColor(tr("TabManager"), tr("AccessHeader")));
         widget->setPalette(palette);
 
         ((QTabBar*)widget)->setExpanding(false);
@@ -687,51 +674,50 @@ void RibbonStyle::unpolish(QWidget* widget)
 }
 
 /*! \reimp */
-void RibbonStyle::drawPrimitive(PrimitiveElement element,
-                                 const QStyleOption* option,
-                                 QPainter* painter,
-                                 const QWidget* widget) const
+void RibbonStyle::drawPrimitive(PrimitiveElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const
 {
-    switch (element)
+    int qtnElement = element;
+
+    switch (qtnElement)
     {
-        case static_cast<int>(PE_RibbonPopupBarButton):
-            drawPopupSystemButton(option, painter, widget);
+        case PE_RibbonPopupBarButton :
+                drawPopupSystemButton(option, painter, widget);
             break;
-        case static_cast<int>(PE_RibbonFileButton):
-            drawSystemButton(option, painter, widget);
+        case PE_RibbonFileButton :
+                drawSystemButton(option, painter, widget);
             break;
-        case static_cast<int>(PE_RibbonOptionButton):
-            drawOptionButton(option, painter, widget);
+        case PE_RibbonOptionButton :
+                drawOptionButton(option, painter, widget);
             break;
-        case static_cast<int>(PE_RibbonGroupScrollButton):
-            drawGroupScrollButton(option, painter, widget);
+        case PE_RibbonGroupScrollButton :
+                drawGroupScrollButton(option, painter, widget);
             break;
-        case static_cast<int>(PE_RibbonQuickAccessButton):
-            drawQuickAccessButton(option, painter, widget);
+        case PE_RibbonQuickAccessButton :
+                drawQuickAccessButton(option, painter, widget);
             break;
-        case static_cast<int>(PE_RibbonTab):
-            drawTabShape(option, painter, widget);
+        case PE_RibbonTab :
+                drawTabShape(option, painter, widget);
             break;
-        case static_cast<int>(PE_RibbonContextHeaders):
-            drawContextHeaders(option, painter);
+        case PE_RibbonContextHeaders:
+                drawContextHeaders(option, painter);
             break;
-        case static_cast<int>(PE_RibbonFillRect):
-            drawFillRect(option, painter, widget);
+        case PE_RibbonFillRect :
+                drawFillRect(option, painter, widget);
             break;
-        case static_cast<int>(PE_RibbonRect):
-            drawRect(option, painter, widget);
+        case PE_RibbonRect :
+                drawRect(option, painter, widget);
             break;
-        case static_cast<int>(PE_RibbonKeyTip):
-            drawKeyTip(option, painter, widget);
+        case PE_RibbonKeyTip :
+                drawKeyTip(option, painter, widget);
             break;
-        case static_cast<int>(PE_Backstage):
-            drawBackstage(option, painter, widget);
+        case PE_Backstage :
+                drawBackstage(option, painter, widget);
             break;
-        case static_cast<int>(PE_RibbonBackstageCloseButton):
-            drawRibbonBackstageCloseButton(option, painter, widget);
+        case PE_RibbonBackstageCloseButton :
+                drawRibbonBackstageCloseButton(option, painter, widget);
             break;
-        case static_cast<int>(PE_RibbonSliderButton):
-            drawRibbonSliderButton(option, painter, widget);
+        case PE_RibbonSliderButton :
+                drawRibbonSliderButton(option, painter, widget);
             break;
         default:
             OfficeStyle::drawPrimitive(element, option, painter, widget);
@@ -1270,7 +1256,7 @@ QRect RibbonStyle::subElementRect(SubElement sr, const QStyleOption* opt, const 
                 if (qobject_cast<QMdiArea*>(widget->parentWidget()))
                 {
                     QTN_D(const RibbonStyle);
-                    ARLQStyleOptionTab3 tabV3(*tab);
+                    QStyleOptionTabV3 tabV3(*tab);
                     QRect dummyIconRect;
                     d.tabLayout(&tabV3, widget, &r, &dummyIconRect);
 
@@ -1292,7 +1278,7 @@ QRect RibbonStyle::subElementRect(SubElement sr, const QStyleOption* opt, const 
             {
                 r = OfficeStyle::subElementRect(sr, opt, widget);
 
-                if (const QStyleOptionTab* tab = qstyleoption_cast<const QStyleOptionTab *>(opt)) 
+                if (const QStyleOptionTabV3* tab = qstyleoption_cast<const QStyleOptionTabV3 *>(opt)) 
                 {
                     QRect rc = r;
                     if (sr != SE_TabBarTabLeftButton)
@@ -1773,8 +1759,7 @@ bool RibbonStyle::drawMenuItem(const QStyleOption* opt, QPainter* p, const QWidg
             {
                 int x, y, w, h;
                 menuitem->rect.getRect(&x, &y, &w, &h);
-                //int tab = menuitem->tabWidth;
-                int tab = 0;
+                int tab = menuitem->tabWidth;
                 bool dis = !(menuitem->state & State_Enabled);
                 bool checked = menuitem->checkType != QStyleOptionMenuItem::NotCheckable ? menuitem->checked : false;
                 bool act = menuitem->state & State_Selected;
@@ -1946,7 +1931,7 @@ bool RibbonStyle::drawTabBarTabLabel(const QStyleOption* opt, QPainter* p, const
 
     if (const QStyleOptionTab *tab = qstyleoption_cast<const QStyleOptionTab*>(opt))
     {
-        ARLQStyleOptionTab3 tabV2(*tab);
+        QStyleOptionTabV3 tabV2(*tab);
         QRect tr = tabV2.rect;
         bool verticalTabs = tabV2.shape == QTabBar::RoundedEast
             || tabV2.shape == QTabBar::RoundedWest

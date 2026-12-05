@@ -23,7 +23,7 @@ function newSound(name, id)
 	sound.SoundId = id
 	sound.Name = name
 	sound.archivable = false
-	sound.Parent = script.Parent.Head
+	sound.Parent = script.Parent.HumanoidRootPart
 	return sound
 end
 
@@ -43,7 +43,7 @@ local sClimbing = newSound("Climbing", "arlasset://sounds/action_footsteps_plast
 sClimbing.Looped = true
 
 local Figure = script.Parent
-local Head = waitForChild(Figure, "Head")
+local HumanoidRootPart = waitForChild(Figure, "HumanoidRootPart")
 local Humanoid = waitForChild(Figure, "Humanoid")
 local hasPlayer = game.Players:GetPlayerFromCharacter(script.Parent)
 local filteringEnabled = game.Workspace.FilteringEnabled
@@ -77,7 +77,7 @@ function onStateFall(state, sound)
 	else
 		sound:Stop()
 	end
-	fallSpeed = math.max(fallSpeed, math.abs(Head.Velocity.Y))
+	fallSpeed = math.max(fallSpeed, math.abs(HumanoidRootPart.Velocity.Y))
 end
 
 
@@ -183,20 +183,20 @@ end
 -- declarations
 
 local Figure = script.Parent.Parent
-local Head = waitForChild(Figure, "Head")
+local HumanoidRootPart = waitForChild(Figure, "HumanoidRootPart")
 local Humanoid = waitForChild(Figure, "Humanoid")
 
-local sGettingUp = waitForChild(Head, "GettingUp")
-local sDied = waitForChild(Head, "Died") 
-local sFreeFalling = waitForChild(Head, "FreeFalling")
-local sJumping = waitForChild(Head, "Jumping")
-local sLanding = waitForChild(Head, "Landing")
-local sSplash = waitForChild(Head, "Splash")
-local sRunning = waitForChild(Head, "Running")
+local sGettingUp = waitForChild(HumanoidRootPart, "GettingUp")
+local sDied = waitForChild(HumanoidRootPart, "Died") 
+local sFreeFalling = waitForChild(HumanoidRootPart, "FreeFalling")
+local sJumping = waitForChild(HumanoidRootPart, "Jumping")
+local sLanding = waitForChild(HumanoidRootPart, "Landing")
+local sSplash = waitForChild(HumanoidRootPart, "Splash")
+local sRunning = waitForChild(HumanoidRootPart, "Running")
 sRunning.Looped = true
-local sSwimming = waitForChild(Head, "Swimming")
+local sSwimming = waitForChild(HumanoidRootPart, "Swimming")
 sSwimming.Looped = true
-local sClimbing =waitForChild(Head, "Climbing")
+local sClimbing =waitForChild(HumanoidRootPart, "Climbing")
 sClimbing.Looped = true
 
 local prevState = "None"
@@ -228,7 +228,7 @@ function onStateFall(state, sound)
 	else
 		sound:Stop()
 	end
-	fallSpeed = math.max(fallSpeed, math.abs(Head.Velocity.Y))
+	fallSpeed = math.max(fallSpeed, math.abs(HumanoidRootPart.Velocity.Y))
 end
 
 

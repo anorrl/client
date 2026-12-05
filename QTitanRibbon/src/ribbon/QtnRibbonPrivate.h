@@ -31,16 +31,9 @@
 #include <QMenu>
 #include <QToolButton>
 #include <QStyleOption>
-#include <QScreen>
 #include "QtitanDef.h"
 
 class QEventLoop;
-
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-#define ARLQStyleOptionFrame2 QStyleOptionFrame
-#else
-#define ARLQStyleOptionFrame2 QStyleOptionFrameV2
-#endif
 
 namespace Qtitan
 {
@@ -86,7 +79,7 @@ namespace Qtitan
 
     protected:
         void updateGeometries();
-        void initStyleOption(ARLQStyleOptionFrame2* option) const;
+        void initStyleOption(QStyleOptionFrameV2* option) const;
 
     protected:
         virtual bool isReadOnly() const;

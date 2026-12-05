@@ -23,6 +23,7 @@ ARL_REGISTER_ENUM(CRenderSettings::FrameRateManagerMode);
 ARL_REGISTER_ENUM(CRenderSettings::AntialiasingMode);
 ARL_REGISTER_ENUM(CRenderSettings::QualityLevel);
 ARL_REGISTER_ENUM(CRenderSettings::ResolutionPreset);
+ARL_REGISTER_ENUM(CRenderSettings::CappedFrameRate);
 
 namespace ARL
 {
@@ -120,6 +121,22 @@ namespace ARL
 			addPair(CRenderSettings::Resolution1920x1200,	"1920x1200");
 			addLegacyName("1920x1200 (wide)", CRenderSettings::Resolution1920x1200);
 		}
+
+		template <>
+		EnumDesc<CRenderSettings::CappedFrameRate>::EnumDesc()
+			:EnumDescriptor("CappedFrameRate")
+		{
+			addPair(CRenderSettings::FrameRate30, "FPS30");
+			addPair(CRenderSettings::FrameRate60, "FPS60");
+			addPair(CRenderSettings::FrameRate120, "FPS120");
+			addPair(CRenderSettings::FrameRate144, "FPS144");
+			addPair(CRenderSettings::FrameRate160, "FPS160");
+			addPair(CRenderSettings::FrameRate165, "FPS165");
+			addPair(CRenderSettings::FrameRate180, "FPS180");
+			addPair(CRenderSettings::FrameRate200, "FPS200");
+			addPair(CRenderSettings::FrameRate240, "FPS240");
+//			addPair(CRenderSettings::FrameRateUnlimited, "Unlimited");
+		}
 	}
 }
 
@@ -153,6 +170,8 @@ static Reflection::BoundFuncDesc<CRenderSettingsItem, int()> func_getMaxQualityL
 
 static Reflection::PropDescriptor<CRenderSettingsItem, int> prop_textureCacheSize("TextureCacheSize", "Cache", &CRenderSettingsItem::getTextureCacheSize, &CRenderSettingsItem::setTextureCacheSize);
 static Reflection::PropDescriptor<CRenderSettingsItem, int> prop_meshCacheSize("MeshCacheSize", "Cache", &CRenderSettingsItem::getMeshCacheSize, &CRenderSettingsItem::setMeshCacheSize);
+
+static Reflection::EnumPropDescriptor<CRenderSettingsItem, CRenderSettingsItem::CappedFrameRate> prop_frameRateCap("FrameRateCap", category_Appearance, &CRenderSettingsItem::getMaxFrameRateCap, &CRenderSettingsItem::setMaxFrameRateCap);
 REFLECTION_END();
 
 const char* const sRenderSettings = "RenderSettings";
@@ -169,6 +188,8 @@ CRenderSettingsItem::CRenderSettingsItem()
 		fullscreenSize = G3D::Vector2int16(1024, 768);
 	else
 		fullscreenSize = G3D::Vector2int16(800, 600);
+
+	frameRateCap = CRenderSettingsItem::FrameRate60;
 }
 
 
@@ -325,6 +346,40 @@ bool CRenderSettingsItem::getObjExportMergeByMaterial() const
 void CRenderSettingsItem::setObjExportMergeByMaterial(bool value)
 {
     objExportMergeByMaterial = value;
+}
+
+float CRenderSettingsItem::getMaxFrameRate() const {
+	switch (frameRateCap) {
+	case CRenderSettings::FrameRate30:
+		return 30.0f;
+	case CRenderSettings::FrameRate60:
+		return 60.0f;
+	case CRenderSettings::FrameRate120:
+		return 120.0f;
+	case CRenderSettings::FrameRate144:
+		return 144.0f;
+	case CRenderSettings::FrameRate160:
+		return 160.0f;
+	case CRenderSettings::FrameRate165:
+		return 165.0f;
+	case CRenderSettings::FrameRate180:
+		return 180.0f;
+	case CRenderSettings::FrameRate200:
+		return 200.0f;
+	case CRenderSettings::FrameRate240:
+		return 240.0f;
+//	case CRenderSettings::FrameRateUnlimited:
+//		return std::numeric_limits<float>::max();
+	default:
+		return 60.f;
+	}
+}
+
+void CRenderSettingsItem::setMaxFrameRateCap(CRenderSettings::CappedFrameRate value) {
+	if (frameRateCap != value) {
+		frameRateCap = value;
+		settingsChangedSignal(&prop_frameRateCap);
+	}
 }
 
 #define SET_VAR_NOREG(T, boolName, boolVar, Category) \

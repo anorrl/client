@@ -43,7 +43,7 @@ namespace Qtitan
     {
         Q_OBJECT
     public:
-        explicit RibbonMainWindow(QWidget* parent = Q_NULL, Qt::WindowFlags flags = Qt::WindowFlags());
+        explicit RibbonMainWindow(QWidget* parent = Q_NULL, Qt::WindowFlags flags = 0);
         ~RibbonMainWindow();
 
     public:

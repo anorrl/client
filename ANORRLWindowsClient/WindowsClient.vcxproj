@@ -410,9 +410,6 @@ echo placeholder &gt;$(BUILD_PATH)\Player\$(Platform)\$(Configuration)\boost.pdb
     <ClInclude Include="..\Win\VistaTools.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="html_con.htm">
-      <DeploymentContent>true</DeploymentContent>
-    </None>
     <None Include="InvisibleCursor.cur" />
   </ItemGroup>
   <ItemGroup>

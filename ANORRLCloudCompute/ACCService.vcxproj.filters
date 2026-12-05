@@ -249,16 +249,20 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="AppSettings.xml" />
     <CustomBuild Include="gSOAP\ACCService.wsdl">
       <Filter>Header Files\gSOAP</Filter>
+    </CustomBuild>
+    <CustomBuild Include="AppSettings.xml">
+      <Filter>Dev Files</Filter>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
     <Text Include="gSOAP\import\README.txt">
       <Filter>Header Files\gSOAP\import</Filter>
     </Text>
-    <Text Include="ReadMe.txt" />
+    <Text Include="ReadMe.txt">
+      <Filter>Dev Files</Filter>
+    </Text>
   </ItemGroup>
   <ItemGroup>
     <Image Include="anorrl.ico">
@@ -331,8 +335,14 @@
     <PublishDLLDependency Include="Mesa-7.8.1\lib\Release\OSMESA32.lib">
       <Filter>Libraries\Mesa\Release</Filter>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="gameserver.txt" />
-    <PublishDLLDependency Include="..\fmod\lib\win32\x86\fmod.dll" />
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\VMProtect\VMProtectWin_2.13\VMProtectSDK32.dll" />
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\VMProtect\VMProtectWin_2.13\VMProtectSDK32.dll">
+      <Filter>Libraries\Release</Filter>
+    </PublishDLLDependency>
+    <PublishDLLDependency Include="..\fmod\lib\win32\x86\fmod.dll">
+      <Filter>Libraries\Release</Filter>
+    </PublishDLLDependency>
+    <PublishDLLDependency Include="gameserver.txt">
+      <Filter>Dev Files</Filter>
+    </PublishDLLDependency>
   </ItemGroup>
 </Project>

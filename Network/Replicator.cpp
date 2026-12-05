@@ -1281,6 +1281,10 @@ bool Replicator::serializeValue(const Reflection::Type& type, const Reflection::
 	{
 		serializeGeneric<G3D::Color3>(value, outBitStream);
 	}
+	else if (type == Reflection::Type::singleton<G3D::Color3uint8>())
+	{
+		serializeGeneric<G3D::Color3uint8>(value, outBitStream);
+	}
 	else if (type==Reflection::Type::singleton<G3D::Vector2>())
 	{
 		serializeGeneric<G3D::Vector2>(value, outBitStream);
@@ -1495,6 +1499,10 @@ void Replicator::serializePropertyValue(const Reflection::ConstProperty& propert
 	{
 		serialize<G3D::Color3>(property, outBitStream);
 	}
+	else if (property.getDescriptor().type == Reflection::Type::singleton<G3D::Color3uint8>())
+	{
+		serialize<G3D::Color3uint8>(property, outBitStream);
+	}
 	else if (property.getDescriptor().type==Reflection::Type::singleton<G3D::Vector2>())
 	{
 		serialize<G3D::Vector2>(property, outBitStream);
@@ -1666,6 +1674,8 @@ bool Replicator::deserializeValue(RakNet::BitStream& inBitStream, const Reflecti
 		deserializeGeneric<BrickColor>(value, inBitStream);
 	else if (type==Reflection::Type::singleton<G3D::Color3>())
 		deserializeGeneric<G3D::Color3>(value, inBitStream);
+	else if (type == Reflection::Type::singleton<G3D::Color3uint8>())
+		deserializeGeneric<G3D::Color3uint8>(value, inBitStream);
 	else if (type ==Reflection::Type::singleton<G3D::Vector2>())
 		deserializeGeneric<G3D::Vector2>(value, inBitStream);
 	else if (type ==Reflection::Type::singleton<G3D::Vector3>())
@@ -1950,6 +1960,8 @@ void Replicator::deserializePropertyValue(RakNet::BitStream& inBitStream, Reflec
 		outValue ? deserializeGeneric<BrickColor>(*outValue, inBitStream) : deserialize<BrickColor>(property, inBitStream);
 	else if (property.getDescriptor().type==Reflection::Type::singleton<G3D::Color3>())
 		outValue ? deserializeGeneric<G3D::Color3>(*outValue, inBitStream) : deserialize<G3D::Color3>(property, inBitStream);
+	else if (property.getDescriptor().type == Reflection::Type::singleton<G3D::Color3uint8>())
+		outValue ? deserializeGeneric<G3D::Color3uint8>(*outValue, inBitStream) : deserialize<G3D::Color3uint8>(property, inBitStream);
 	else if (property.getDescriptor().type==Reflection::Type::singleton<G3D::Vector2>())
 		outValue ? deserializeGeneric<G3D::Vector2>(*outValue, inBitStream) : deserialize<G3D::Vector2>(property, inBitStream);
 	else if (property.getDescriptor().type==Reflection::Type::singleton<G3D::Vector3>())

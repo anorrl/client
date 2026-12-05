@@ -13,6 +13,7 @@
 #include "lfunc.h"
 
 FASTFLAGVARIABLE(PhysPropConstructFromMaterial, false)
+FASTFLAGVARIABLE(Color3FromHexFix, false)
 
 namespace ARL { namespace Lua {
 
@@ -306,8 +307,10 @@ int Color3Bridge::newColor3FromHex(lua_State* L)
 			} else {
 				throw ARL::runtime_error("Unable to convert characters to hex value");
 			}
-			color[i] = (char)strtol(buf, NULL, 16) / 255.0f;
+			color[i] = (float)(strtol(buf, NULL, 16) / 255.0f); // fix: blue component was messed up, did some cast fixes.
 		}
+
+
 		pushNewObject(L, color);
 		return 1;
 	}

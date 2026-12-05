@@ -1170,6 +1170,7 @@ void UpdateUIManager::commonContextMenuActions(QList<QAction *> &commonActions, 
 	commonActions.append(m_pANORRLMainWindow->renameObjectAction);
 	commonActions.append(NULL);
 	commonActions.append(m_pANORRLMainWindow->groupSelectionAction);
+	commonActions.append(m_pANORRLMainWindow->groupAsFolderAction);
 	commonActions.append(m_pANORRLMainWindow->ungroupSelectionAction);
 	commonActions.append(m_pANORRLMainWindow->selectChildrenAction);
 	commonActions.append(m_pANORRLMainWindow->zoomExtentsAction);

@@ -32,10 +32,16 @@ local GRAPHICS_QUALITY_TO_INT = {
 	["Enum.SavedQualitySetting.QualityLevel10"] = 10,
 }
 
-local VIRTUAL_VERSION_LEVELS = 2
-local VIRTUAL_VERSION_INT_TO_STRING = {
-	[0] = "2016",
-	[1] = "2014"
+local FRAME_RATES = {
+	"30 FPS",
+	"60 FPS",
+	"120 FPS",
+	"144 FPS",
+	"160 FPS",
+	"165 FPS",
+	"180 FPS",
+	"200 FPS",
+	"240 FPS",
 }
 
 local PC_CHANGED_PROPS = {
@@ -70,6 +76,11 @@ local overscanScreen = nil
 local function Initialize()
 	local settingsPageFactory = require(ANORRLGui.Modules.Settings.SettingsPageFactory)
 	local this = settingsPageFactory:CreateNewPage()
+	------ PAGE CUSTOMIZATION -------
+	this.Page.ZIndex = 5
+	this.HubRef = this.Page
+
+	function this:SetActive(bleh) end
 
 	----------- FUNCTIONS ---------------
 	local function createGraphicsOptions()
@@ -93,6 +104,14 @@ local function Initialize()
 
 		this.FullscreenEnabler.IndexChanged:connect(function(newIndex)
 			GuiService:ToggleFullscreen()
+		end)
+
+
+		this.FrameRatesFrame, 
+		this.FrameRatesLabel,
+		this.FrameRatesMode = utility:AddNewRow(this, "Frame Rate Limit", "Selector", FRAME_RATES, settings().Rendering.FrameRateCap.Value + 1)
+		this.FrameRatesMode.IndexChanged:connect(function(newIndex)
+			settings().Rendering.FrameRateCap = newIndex - 1
 		end)
 		
 		------------------ Gfx Enabler Selection GUI Setup ------------------
@@ -147,9 +166,10 @@ local function Initialize()
 			SetGraphicsQuality(Enum.QualityLevel.Automatic.Value, true)
 		end
 		local function setGraphicsToManual(level)
-			this.GraphicsQualitySlider:SetZIndex(2)
-			this.GraphicsQualityLabel.ZIndex = 2
+			
+			this.GraphicsQualityLabel.ZIndex = 10
 			this.GraphicsQualitySlider:SetInteractable(true)
+			this.GraphicsQualitySlider:SetZIndex(10)
 
 			-- need to force the quality change if slider is already at this position
 			if this.GraphicsQualitySlider:GetValue() == level then
@@ -177,11 +197,13 @@ local function Initialize()
 		end)
 
 		this.GraphicsQualityEnabler.IndexChanged:connect(function(newIndex)
+			this.GraphicsQualitySlider:SetInteractable(newIndex == 2)
 			if newIndex == 1 then
 				setGraphicsToAuto()
-				this.GraphicsQualitySlider:SetInteractable(false)
+				print("autio")
 			elseif newIndex == 2 then
 				setGraphicsToManual( this.GraphicsQualitySlider:GetValue() )
+				print("manuel")
 			end
 		end)
 		
@@ -201,9 +223,7 @@ local function Initialize()
 				graphicsLevel = GRAPHICS_QUALITY_LEVELS
 			end
 
-			spawn(function()
-				this.GraphicsQualitySlider:SetValue(graphicsLevel)
-			end)
+			this.GraphicsQualitySlider:SetValue(graphicsLevel)
 		end
 	end
 
@@ -639,8 +659,6 @@ local function Initialize()
 
 	this.TabHeader.Icon.Title.Text = "Settings"
 
-	------ PAGE CUSTOMIZATION -------
-	this.Page.ZIndex = 5
 	
 	return this
 end

@@ -25,7 +25,7 @@ local CHAT_BUBBLE_FONT = Enum.Font.NotoSans
 local CHAT_BUBBLE_FONT_SIZE = Enum.FontSize.Size24 -- if you change CHAT_BUBBLE_FONT_SIZE_INT please change this to match
 local CHAT_BUBBLE_FONT_SIZE_INT = 24 -- if you change CHAT_BUBBLE_FONT_SIZE please change this to match
 local CHAT_BUBBLE_LINE_HEIGHT = CHAT_BUBBLE_FONT_SIZE_INT + 10
-local CHAT_BUBBLE_TAIL_HEIGHT = 14
+local CHAT_BUBBLE_TAIL_HEIGHT = 12
 local CHAT_BUBBLE_WIDTH_PADDING = 30
 local CHAT_BUBBLE_FADE_SPEED = 1.5
 
@@ -288,7 +288,7 @@ local function createChatOutput()
 	-- init chat bubble tables
 	local function initChatBubbleType(chatBubbleType, fileName, isInset, sliceRect)
 		this.ChatBubble[chatBubbleType] = createChatBubbleMain(fileName, sliceRect)
-		this.ChatBubbleWithTail[chatBubbleType] = createChatBubbleWithTail(fileName, UDim2.new(0.5, -CHAT_BUBBLE_TAIL_HEIGHT, 1, -5.4), UDim2.new(0, 30, 0, CHAT_BUBBLE_TAIL_HEIGHT), sliceRect)
+		this.ChatBubbleWithTail[chatBubbleType] = createChatBubbleWithTail(fileName, UDim2.new(0.5, -CHAT_BUBBLE_TAIL_HEIGHT, 1, -6), UDim2.new(0, 30, 0, CHAT_BUBBLE_TAIL_HEIGHT), sliceRect)
 		this.ScalingChatBubbleWithTail[chatBubbleType] = createScaledChatBubbleWithTail(fileName, 0.5, UDim2.new(-0.5, 0, 0, isInset and -1 or 0), sliceRect)
 	end
 

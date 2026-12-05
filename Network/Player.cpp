@@ -271,6 +271,7 @@ static Reflection::PropDescriptor<Player, bool> prop_teleported("Teleported", ca
 static Reflection::PropDescriptor<Player, bool> prop_teleportedIn("TeleportedIn", category_Data, &Player::getTeleportedIn, &Player::setTeleportedIn, Reflection::PropertyDescriptor::STANDARD, Security::ANORRLScript);
 
 static Reflection::EnumPropDescriptor<Player, TextService::Font> prop_chatFont("ChatFont", category_Data, &Player::getChatFont, &Player::setChatFont);
+static Reflection::PropDescriptor<Player, Color3> prop_chatColor("ChatColor", category_Data, &Player::getChatColor, &Player::setChatColor);
 
 REFLECTION_END();
 
@@ -3010,6 +3011,25 @@ void Player::setChatFont(TextService::Font value)
 	{
 		chatFont = value;
 		raisePropertyChanged(prop_chatFont);
+	}
+}
+
+void Player::setChatColor(Color3 value)
+{
+	if (chatColor != value)
+	{
+		chatColor = value;
+		raisePropertyChanged(prop_chatColor);
+	}
+}
+
+void Player::setChatColorInt(unsigned int value)
+{
+	Color3 c = Color3::fromARGB(value);
+	if (chatColor != c)
+	{
+		chatColor = c;
+		raisePropertyChanged(prop_chatColor);
 	}
 }
 

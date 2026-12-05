@@ -168,8 +168,7 @@ bool RibbonMainWindow::winEvent(MSG* message, long* result)
             return true;
     }
 
-    qintptr* resultPtr = reinterpret_cast<qintptr*>(result);
-    return QMainWindow::nativeEvent(eventType, message, resultPtr);
+    return QMainWindow::nativeEvent(eventType, message, result);
 #else
     if (d.m_frameHelper)
         return d.m_frameHelper->winEvent(message, result);

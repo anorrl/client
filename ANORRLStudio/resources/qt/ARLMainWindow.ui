@@ -367,7 +367,6 @@
      <string>UI</string>
     </property>
     <addaction name="createScreenGuiAction"/>
-    <addaction name="actionTest"/>
    </widget>
    <addaction name="menuFile"/>
    <addaction name="menuEdit"/>
@@ -2724,7 +2723,7 @@
     <string>Union Selection</string>
    </property>
    <property name="shortcut">
-    <string>Ctrl+Shift+G</string>
+    <string>Ctrl+Shift+U</string>
    </property>
   </action>
   <action name="negateSelectionAction">
@@ -2959,9 +2958,15 @@
     <string>The core GUI object on which tools are built. Add Frames/Labels/Buttons to this object to have them rendered as a 2D overlay</string>
    </property>
   </action>
-  <action name="actionTest">
+  <action name="groupAsFolderAction">
    <property name="text">
-    <string>Test</string>
+    <string>Group as Folder</string>
+   </property>
+   <property name="toolTip">
+    <string>Group things as folder yay</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Shift+G</string>
    </property>
   </action>
  </widget>

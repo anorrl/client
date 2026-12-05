@@ -2,9 +2,9 @@
 <VisualStudioProject
 	ProjectType="Visual C++"
 	Version="9.00"
-	Name="BootstrapperRccService"
+	Name="BootstrapperACCService"
 	ProjectGUID="{65D6AF46-04B0-4C38-9FA9-8566F8D0D8AC}"
-	RootNamespace="BootstrapperRccService"
+	RootNamespace="BootstrapperACCService"
 	SccProjectName="Perforce Project"
 	SccLocalPath=".."
 	SccProvider="MSSCCI:Perforce SCM"
@@ -360,7 +360,7 @@
 			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
 			>
 			<File
-				RelativePath=".\BootstrapperRccService.cpp"
+				RelativePath=".\BootstrapperACCService.cpp"
 				>
 			</File>
 			<File
@@ -406,7 +406,7 @@
 			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
 			>
 			<File
-				RelativePath=".\BootstrapperRccService.h"
+				RelativePath=".\BootstrapperACCService.h"
 				>
 			</File>
 			<File

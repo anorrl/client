@@ -62,6 +62,7 @@
 #include "WebDialog.h"
 #include "CommonInsertWidget.h"
 #include "ANORRLView.h"
+#include "AuthoringSettings.h"
 
 #include "QtUtilities.h"
 
@@ -71,6 +72,7 @@ bool ARLWorkspace::isAnimationAssetUploadEnabled = true;
 bool ARLWorkspace::isImageModelAssetUploadEnabled = false;
 
 FASTFLAG(StudioCSGAssets)
+FASTFLAG(StudioCSGAssetsUploadOnPublish)
 
 FASTFLAGVARIABLE(StudioEnableGameAnimationsTab, true)
 FASTFLAGVARIABLE(StudioRecordToolboxInsert, true)
@@ -124,7 +126,7 @@ bool ARLWorkspace::SaveUrl(const QString &saveUrl)
 			ARL::Visit* visit = ARL::ServiceProvider::create<ARL::Visit>(m_pDataModel);
 			visit->setUploadUrl(urlStr);  // Set the upload URL so that future publishes go to here as well.
 
-			if (FFlag::StudioCSGAssets)
+			if (FFlag::StudioCSGAssets && FFlag::StudioCSGAssetsUploadOnPublish)
 				ARL::PartOperationAsset::publishAll(m_pDataModel);
 
 			m_pDataModel->save(ARL::ContentId(urlStr));
@@ -387,6 +389,17 @@ bool ARLWorkspace::Insert(const QString& urlQStr)
 	return true;
 }
 
+static void findScripts(ARL::Instance* instance, std::vector<weak_ptr<ARL::BaseScript> >& scripts)
+{
+	if (ARL::BaseScript* part = ARL::Instance::fastDynamicCast<ARL::BaseScript>(instance)) {
+		scripts.push_back(shared_from(part));
+	}
+
+	for (size_t i = 0; i < instance->numChildren(); i++) {
+		findScripts(instance->getChild(i), scripts);
+	}
+}
+
 // InsertInto:	TREE_VIEW, SUPPRESS_PROMPTS
 // Insert:      3D_VIEW, ALLOW_PROMPTS
 
@@ -431,6 +444,38 @@ void ARLWorkspace::insert(ARL::Instances& instances, bool insertInto)
 					promptMode = ARL::PUT_TOOL_IN_STARTERPACK;
 			}
 		}
+
+		if (AuthoringSettings::singleton().showScriptsWarningFromToolbox) {
+			std::vector<weak_ptr<ARL::BaseScript>> scripts;
+			for (size_t i = 0; i < instances.size(); ++i)
+				findScripts(instances[i].get(), scripts);
+
+			if (scripts.size() > 0) {
+				QMessageBox msgBox;
+				msgBox.setWindowTitle("Toolbox");
+				msgBox.setText(QString::fromStdString(ARL::format("This model includes %i script(s).", scripts.size())));
+				msgBox.setInformativeText("Please review the scripts to prevent unwanted changes to your game. You can disable scripts by toggling in Properties.\n\nYou can turn this off in settings.");
+				msgBox.setIcon(QMessageBox::Question);
+				msgBox.setStandardButtons(QMessageBox::Cancel | QMessageBox::Ok);
+
+				/*QCheckBox* checkBox = new QCheckBox("Don't show this again.");
+				QGridLayout* layout = qobject_cast<QGridLayout*>(msgBox.layout());
+				if (layout)
+					layout->addWidget(checkBox, 2, 1);
+				msgBox.layout()->activate();
+				msgBox.adjustSize();
+
+				int result = msgBox.exec();
+				bool isChecked = checkBox->isChecked();*/
+
+				if (msgBox.exec() == QMessageBox::Cancel)
+					return;
+
+				//AuthoringSettings::singleton().setShowScriptsWarningFromToolbox(!isChecked);
+			}
+		}
+
+
 	}
 	
 	// Now lock the datamodel (after MessageBox)

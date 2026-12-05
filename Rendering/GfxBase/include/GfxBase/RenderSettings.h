@@ -110,12 +110,26 @@ public:
 		int height;
 	};
 
+	enum CappedFrameRate {
+		FrameRate30,
+		FrameRate60,
+		FrameRate120,
+		FrameRate144,
+		FrameRate160,
+		FrameRate165,
+		FrameRate180,
+		FrameRate200,
+		FrameRate240,
+//		FrameRateUnlimited
+	};
+
 protected:
 	GraphicsMode graphicsMode;
 	AntialiasingMode antialiasingMode;
 	FrameRateManagerMode frameRateManagerMode;
 	QualityLevel qualityLevel;
 	QualityLevel editQualityLevel;
+	CappedFrameRate frameRateCap;
 
 	ResolutionPreset resolutionPreference;
 
@@ -178,9 +192,6 @@ public:
 
 	// FRM would like to report latest setting. Subclass is free to ignore it
 	virtual void setAutoQualityLevel(int level) {}
-
-	float getMaxFrameRate() const { return 240.0f; }
-	float getMinFrameRate() const { return 30.0f; }
 
 	bool getDrawConnectors() const { return drawConnectors; }
     void setDrawConnectors(bool value) { drawConnectors = value; }

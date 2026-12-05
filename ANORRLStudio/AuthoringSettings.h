@@ -90,6 +90,7 @@ public:
     int     maximumOutputLines;
     int     renderThrottlePercentage;
 	bool    clearOutputOnStart;
+	bool    showScriptsWarningFromToolbox;
     
     // Device Deployment
     int deploymentPairingCode;
@@ -225,6 +226,9 @@ public:
 
 	bool getDragMutliplePartsAsSinglePart() const;
 	void setDragMutliplePartsAsSinglePart(bool state);
+
+	bool getShowScriptsWarningFromToolbox() const { return showScriptsWarningFromToolbox; }
+	void setShowScriptsWarningFromToolbox(bool value);
 
 private:
 	void persistPluginsDir();

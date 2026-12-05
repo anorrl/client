@@ -123,11 +123,7 @@ QSize RibbonButton::sizeHint() const
         else
         {
             QSize textSize = fm.size(Qt::TextShowMnemonic, text());
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-            textSize.setWidth(textSize.width() + fm.horizontalAdvance(QLatin1Char(' '))*2);
-#else
             textSize.setWidth(textSize.width() + fm.width(QLatin1Char(' '))*2);
-#endif
             h = style()->pixelMetric((QStyle::PixelMetric)RibbonStyle::PM_RibbonHeightGroup, 0, 0)/3;
 
             if (opt.toolButtonStyle == Qt::ToolButtonTextBesideIcon) 
@@ -154,7 +150,7 @@ QSize RibbonButton::sizeHint() const
     if ((mode== MenuButtonPopup || mode == QToolButton::InstantPopup) && !indicatorCenter)
         w += style()->pixelMetric(QStyle::PM_MenuButtonIndicator, &opt, this);
 
-    return QSize(w, h).expandedTo(QSize(0, 0));
+    return QSize(w, h).expandedTo(QApplication::globalStrut());
 }
 
 

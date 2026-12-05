@@ -1172,7 +1172,7 @@ void Bootstrapper::RegisterUninstall(const TCHAR *productName)
 
 	std::wstring uninstallString = format_string(_T("\"%s%s\" -uninstall%s"), programDirectory().c_str(), GetBootstrapperFileName().c_str(), perUser ? _T("") : _T(" -alluser"));
 	throwHRESULT (keyProductCode.SetStringValue(_T("UninstallString"), uninstallString.c_str(), REG_EXPAND_SZ), "Failed to set UninstallString key");
-	throwHRESULT (keyProductCode.SetStringValue(_T("Publisher"), _T("GraceRBLX")), "Failed to set Publisher key");
+	throwHRESULT (keyProductCode.SetStringValue(_T("Publisher"), _T("kuro.remover")), "Failed to set Publisher key");
 	throwHRESULT (keyProductCode.SetStringValue(_T("URLInfoAbout"), _T("http://www.anorrl.com")), "Failed to set URLInfoAbout key");
 	throwHRESULT (keyProductCode.SetStringValue(_T("Comments"), convert_s2w(installVersion).c_str()), "Failed to set Comments key");
 	throwHRESULT (keyProductCode.SetStringValue(_T("InstallLocation"), programDirectory().c_str()), "Failed to set InstallLocation key");
@@ -2242,7 +2242,7 @@ void Bootstrapper::run()
 					std::ofstream ofs(manifestFileName.c_str());
 
 					// This version of the downloader doesn't show progress
-					status_code = HttpTools::httpGetCdn(this, installHost, format_string("/%s-rbxManifest.txt", installVersion.c_str()), std::string(), ofs, false, boost::bind(&Bootstrapper::dummyProgress, _1, _2));
+					status_code = HttpTools::httpGetCdn(this, installHost, format_string("/%s-arlManifest.txt", installVersion.c_str()), std::string(), ofs, false, boost::bind(&Bootstrapper::dummyProgress, _1, _2));
 				}
 
 				if (status_code == 200 || status_code == 304)

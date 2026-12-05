@@ -16,8 +16,6 @@ class CRenderSettingsItem : public ARL::GlobalAdvancedSettingsItem<CRenderSettin
 	G3D::Vector2int16 currentDisplaySize;
 	std::vector<G3D::Vector2int16> fullScreenSizes;
 public:
-	
-
 	void setShowAggregation(bool value);
 
 	static ARL::Reflection::BoundProp<std::string> prop_profileName;
@@ -63,8 +61,15 @@ public:
     bool getObjExportMergeByMaterial() const;
     void setObjExportMergeByMaterial(bool value);
 
+	float getMaxFrameRate() const;
+	float getMinFrameRate() const { return 30.0f; }
+
+	CappedFrameRate getMaxFrameRateCap() const { return frameRateCap; }
+	void setMaxFrameRateCap(CRenderSettings::CappedFrameRate fpsEnum);
+
 	static ARL::Reflection::EnumPropDescriptor<CRenderSettingsItem, CRenderSettingsItem::ResolutionPreset> prop_resolution;
 
 	// special signal used only in native code
 	arl::signal<void(const ARL::Reflection::PropertyDescriptor*)> settingsChangedSignal;
+private:
 };

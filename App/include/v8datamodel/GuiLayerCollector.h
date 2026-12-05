@@ -52,7 +52,6 @@ namespace ARL {
 		bool rebuildGuiVector;
 
 		bool resetOnSpawn;
-		bool enabled;
         
 		static void LoadZ(const shared_ptr<ARL::Instance>& instance, int displayOrder, GuiLayers guiVectors[]);
 		void loadZVectors();
@@ -72,6 +71,7 @@ namespace ARL {
         boost::unordered_map<Instance*,arl::signals::scoped_connection> propertyConnections;
 	protected:
 		int displayOrder;
+		bool enabled;
 	};
 
 }

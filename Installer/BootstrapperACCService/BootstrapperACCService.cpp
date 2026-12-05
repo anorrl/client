@@ -2,7 +2,7 @@
 //
 
 #include "stdafx.h"
-#include "BootstrapperRccService.h"
+#include "BootstrapperACCService.h"
 #include "FileSystem.h"
 #include "format_string.h"
 
@@ -15,7 +15,7 @@
 
 static Bootstrapper* newBootstrapper(HINSTANCE hInstance)
 {
-	return new BootstrapperRccService(hInstance);
+	return new BootstrapperACCService(hInstance);
 }
 int APIENTRY _tWinMain(HINSTANCE hInstance,
 					   HINSTANCE hPrevInstance,
@@ -26,7 +26,7 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
 	return BootstrapperMain(hInstance,nCmdShow,&newBootstrapper);
 }
 
-BootstrapperRccService::BootstrapperRccService(HINSTANCE hInstance)
+BootstrapperACCService::BootstrapperACCService(HINSTANCE hInstance)
 :Bootstrapper(hInstance)
 {
 	_regSubPath = _T("ANORRLReg");
@@ -36,47 +36,47 @@ BootstrapperRccService::BootstrapperRccService(HINSTANCE hInstance)
 	::CoCreateGuid(&serviceGuid);
 }
 
-std::wstring BootstrapperRccService::GetRegistryPath() const
+std::wstring BootstrapperACCService::GetRegistryPath() const
 {
 	return _regPath;
 }
 
-std::wstring BootstrapperRccService::GetRegistrySubPath() const
+std::wstring BootstrapperACCService::GetRegistrySubPath() const
 {
 	return _regSubPath;
 }
 
-const wchar_t *BootstrapperRccService::GetVersionFileName() const
+const wchar_t *BootstrapperACCService::GetVersionFileName() const
 {
 	return _versionFileName.c_str();
 }
 
-const wchar_t *BootstrapperRccService::GetGuidName() const
+const wchar_t *BootstrapperACCService::GetGuidName() const
 {
 	return _versionGuidName.c_str();
 }
 
-const wchar_t *BootstrapperRccService::GetStartAppMutexName() const
+const wchar_t *BootstrapperACCService::GetStartAppMutexName() const
 {
 	return _emptyString.c_str();
 }
 
-const wchar_t *BootstrapperRccService::GetBootstrapperMutexName() const
+const wchar_t *BootstrapperACCService::GetBootstrapperMutexName() const
 {
 	return _emptyString.c_str();
 }
 
-const wchar_t* BootstrapperRccService::GetFriendlyName() const
+const wchar_t* BootstrapperACCService::GetFriendlyName() const
 {
     return _T("RCC Service");
 }
 
-bool BootstrapperRccService::ProcessArg(wchar_t** args, int &pos, int count)
+bool BootstrapperACCService::ProcessArg(wchar_t** args, int &pos, int count)
 {
 	return false;
 }
 
-std::wstring BootstrapperRccService::programDirectory() const
+std::wstring BootstrapperACCService::programDirectory() const
 {
 	std::wstring dir = FileSystem::getSpecialFolder(FileSystem::ANORRLProgramFiles, true, format_string("RCC-%08X%04X", serviceGuid.Data1, serviceGuid.Data2).c_str());
 	if (dir.empty())
@@ -85,7 +85,7 @@ std::wstring BootstrapperRccService::programDirectory() const
 }
 
 
-bool BootstrapperRccService::EarlyInstall(bool isUninstall)
+bool BootstrapperACCService::EarlyInstall(bool isUninstall)
 {
 	if (isUninstall)
 		uninstallService();
@@ -96,7 +96,7 @@ bool BootstrapperRccService::EarlyInstall(bool isUninstall)
 }
 
 
-void BootstrapperRccService::installService()
+void BootstrapperACCService::installService()
 {
 	deployer->deployVersionedFile(_T("RCC-redist.zip"), NULL, Progress(), true);
 	deployer->deployVersionedFile(_T("RCC-Libraries.zip"), NULL, Progress(), true);
@@ -125,7 +125,7 @@ void BootstrapperRccService::installService()
 	if (res != ERROR_SUCCESS)
 		throw std::runtime_error("Failed writing to registry: 'Software\\ANORRL Corporation\\ANORRL\\RccServicePath'");
 }
-void BootstrapperRccService::uninstallService()
+void BootstrapperACCService::uninstallService()
 {
 	CProcessInformation pi;
 	CreateProcess((programDirectory() + _T("RCCService.exe")).c_str(), _T("-Stop -Uninstall"), pi);

@@ -142,6 +142,7 @@ namespace Network {
 		bool autoJumpEnabled;
 
 		TextService::Font chatFont;
+		Color3 chatColor;
 
 	public:
 		enum MembershipType
@@ -454,6 +455,10 @@ namespace Network {
 
 		void setChatFont(TextService::Font font);
 		TextService::Font getChatFont() const { return chatFont; }
+
+		void setChatColor(Color3 chatColor);
+		void setChatColorInt(unsigned int chatColor);
+		Color3 getChatColor() const { return chatColor;  }
 
 		void loadStarterGear();
 		void onCharacterDied();

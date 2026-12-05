@@ -235,6 +235,13 @@ static int parsePlacePort(int argc, char* argv[]) {
 	return std::atoi(result.c_str());
 }
 
+static int parseGameExpiry(int argc, char* argv[]) {
+	std::string result = parse("-GameExpiry:", argc, argv);
+	if (result.empty())
+		return 600;
+	return std::atoi(result.c_str());
+}
+
 #ifdef ARL_TEST_BUILD
 static LPCTSTR parseMD5(int argc, _TCHAR* argv[])
 {
@@ -357,7 +364,7 @@ int main(int argc, char* argv[])
 
 			ns1__Job job;
 			job.id = "Test";
-			job.expirationInSeconds = 600;
+			job.expirationInSeconds = parseGameExpiry(argc, argv);
 
 			ns1__ScriptExecution se;
 			static std::string scriptName = "Start Server";

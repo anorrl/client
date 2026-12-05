@@ -1,7 +1,7 @@
 #pragma once
 #include "Bootstrapper.h"
 
-class BootstrapperRccService:public Bootstrapper
+class BootstrapperACCService:public Bootstrapper
 {
 private:
 	std::wstring _regPath;
@@ -10,7 +10,7 @@ private:
 	std::wstring _versionGuidName;
 	std::wstring _emptyString;
 
-	virtual std::string Type() { return "Rcc"; };
+	virtual std::string Type() { return "ACC"; };
 
 	virtual std::wstring GetRegistryPath() const;
 	virtual std::wstring GetRegistrySubPath() const;
@@ -22,7 +22,7 @@ private:
 	virtual const wchar_t* GetProtocolHandlerUrlScheme() const { return _T(""); };
 
 public:
-	BootstrapperRccService(HINSTANCE hInstance);
+	BootstrapperACCService(HINSTANCE hInstance);
 	/*override*/ bool ProcessArg(wchar_t** args, int &pos, int count);
 	/*override*/ std::wstring programDirectory() const;
 	/*override*/ bool EarlyInstall(bool isUninstall);

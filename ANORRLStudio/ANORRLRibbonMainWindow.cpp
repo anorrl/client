@@ -1760,8 +1760,8 @@ void ANORRLRibbonMainWindow::handleStyleChange(QAction* pAction)
 		themeId = Qtitan::OfficeStyle::Office2013White;
 	else if (pAction->objectName() == "Office2013Gray")
 		themeId = Qtitan::OfficeStyle::Office2013Gray;
-	else if (pAction->objectName() == "Office2013Black")
-		themeId = Qtitan::OfficeStyle::Office2013Black;
+//	else if (pAction->objectName() == "Office2013Black")
+//		themeId = Qtitan::OfficeStyle::Office2013Black;
 
 	setTheme(themeId);	
 }
@@ -1957,9 +1957,9 @@ void ANORRLRibbonMainWindow::createThemeOptions()
 	action2013Gray->setObjectName("Office2013Gray");
 	action2013Gray->setChecked(themeId == Qtitan::RibbonStyle::Office2013Gray);
 
-	QAction* action2013Black = menuStyle->addAction(tr("Office 2013 Black"));
-	action2013Black->setObjectName("Office2013Black");
-	action2013Black->setChecked(themeId == Qtitan::RibbonStyle::Office2013Black);
+//	QAction* action2013Black = menuStyle->addAction(tr("Office 2013 Black"));
+//	action2013Black->setObjectName("Office2013Black");
+//	action2013Black->setChecked(themeId == Qtitan::RibbonStyle::Office2013Black);
 
 	styleActions->addAction(actionBlue);
 	styleActions->addAction(actionBlack);
@@ -1971,7 +1971,7 @@ void ANORRLRibbonMainWindow::createThemeOptions()
 	styleActions->addAction(action2010Black);
 	styleActions->addAction(action2013White);
 	styleActions->addAction(action2013Gray);
-	styleActions->addAction(action2013Black);
+//	styleActions->addAction(action2013Black);
 	styleActions->setEnabled(true);
 
 	QList<QAction*> styleActionsList= styleActions->actions();
@@ -2030,8 +2030,8 @@ void ANORRLRibbonMainWindow::setTheme(Qtitan::RibbonStyle::Theme themeId)
 			themeId == Qtitan::OfficeStyle::Office2010Silver ||
 			themeId == Qtitan::OfficeStyle::Office2010Black ||
 			themeId == Qtitan::OfficeStyle::Office2013White ||
-			themeId == Qtitan::OfficeStyle::Office2013Gray ||
-			themeId == Qtitan::OfficeStyle::Office2013Black)
+			themeId == Qtitan::OfficeStyle::Office2013Gray) //||
+//			themeId == Qtitan::OfficeStyle::Office2013Black)
 		{
 			pButton->setToolButtonStyle(Qt::ToolButtonTextOnly);
 		}

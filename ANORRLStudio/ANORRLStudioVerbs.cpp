@@ -49,6 +49,7 @@
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/Visit.h"
 #include "v8datamodel/Workspace.h"
+#include "v8datamodel/Folder.h"
 #include "v8datamodel/ToolsPart.h"
 #include "v8tree/Instance.h"
 #include "v8xml/SerializerBinary.h"
@@ -68,6 +69,7 @@
 #include "../CSG/CSGKernel.h"
 #include "ANORRLServicesTools.h"
 #include "tool/MoveResizeJoinTool.h"
+#include "v8datamodel/Accoutrement.h"
 
 // ANORRL Studio Headers
 #include "StudioUtilities.h"
@@ -106,6 +108,8 @@ FASTFLAG(StudioNewWiki)
 FASTFLAG(GameExplorerUseV2AliasEndpoint)
 FASTFLAG(StudioEnableGameAnimationsTab)
 FASTFLAG(PhysicsAnalyzerEnabled)
+
+FASTFLAG(StudioCSGAssetsUploadOnPublish)
 
 DYNAMIC_FASTFLAG(DraggerUsesNewPartOnDuplicate)
 DYNAMIC_FASTFLAG(RestoreTransparencyOnToolChange)
@@ -155,6 +159,41 @@ void GroupSelectionVerb::doIt(IDataState* dataState)
 	ModelInstance* groupInstance = workspace->group(sel->begin(), sel->end()).get();
 
 	sel->setSelection(groupInstance);
+
+	// TODO: Undo/Redo...
+	{
+		DataModel::LegacyLock lock(dataModel, DataModelJob::Write);
+		ChangeHistoryService::requestWaypoint(getName().c_str(), workspace.get());
+	}
+
+	dataState->setDirty(true);
+}
+
+GroupFolderSelectionVerb::GroupFolderSelectionVerb(DataModel* dataModel) :
+	EditSelectionVerb("GroupFolder", dataModel)
+{
+	;
+}
+
+bool GroupFolderSelectionVerb::isEnabled() const
+{
+	if (!Super::isEnabled())
+		return false;
+	else {
+		Selection* sel = ServiceProvider::find< Selection >(dataModel);
+		return sel && sel->size() > 0;
+	}
+}
+
+void GroupFolderSelectionVerb::doIt(IDataState* dataState)
+{
+	FASTLOG(FLog::Verbs, "Gui:GroupFolderSelection");
+
+	Selection* sel = ServiceProvider::create< Selection >(dataModel);
+
+	ARL::Folder* folderInstance = workspace->groupFolder(sel->begin(), sel->end()).get();
+
+	sel->setSelection(folderInstance);
 
 	// TODO: Undo/Redo...
 	{
@@ -936,7 +975,7 @@ void PublishToANORRLAsVerb::initDialog()
 	mutex.lock();
 	try
 	{
-		QString initialUrl = QString("%1/IDE/publishas").arg(ANORRLSettings::getBaseURL());
+		QString initialUrl = QString("%1/ide/publishas").arg(ANORRLSettings::getBaseURL());
 
 		if (!m_dlg)
         {
@@ -969,7 +1008,7 @@ void PublishToANORRLAsVerb::doIt(ARL::IDataState*)
 		initDialog();
 	else
 	{
-		QString initialUrl = QString("%1/IDE/Upload.aspx").arg(ANORRLSettings::getBaseURL());
+		QString initialUrl = QString("%1/ide/publishas").arg(ANORRLSettings::getBaseURL());
 
 		if (!m_dlg)
         {
@@ -1135,12 +1174,20 @@ void PublishSelectionToANORRLVerb::doIt(ARL::IDataState*)
 		}
 	}
 
+	bool isAccessory = false;
+	sel = ARL::ServiceProvider::find<ARL::Selection>(m_pDataModel);
+	if (sel && sel->size() == 1)
+		if (dynamic_cast<ARL::Accoutrement*>(sel->front().get()))
+			isAccessory = true;
+
 	QString initialUrl;
 	if(isScript)
-		initialUrl = QString("%1/UI/Save.aspx?type=Lua").arg(ANORRLSettings::getBaseURL());
+		initialUrl = QString("%1/develop/create/lua").arg(ANORRLSettings::getBaseURL());
+	else if (isAccessory)
+		initialUrl = QString("%1/develop/create/hat").arg(ANORRLSettings::getBaseURL());
 	else if (isAnimation)
 	{
-		initialUrl = QString("%1/UI/Save.aspx?type=Animation").arg(ANORRLSettings::getBaseURL());
+		initialUrl = QString("%1/develop/create/anim").arg(ANORRLSettings::getBaseURL());
 		if (FFlag::StudioEnableGameAnimationsTab)
 		{
 			ANORRLGameExplorer& gameExplorer = UpdateUIManager::Instance().getViewWidget<ANORRLGameExplorer>(eDW_GAME_EXPLORER);
@@ -1149,7 +1196,7 @@ void PublishSelectionToANORRLVerb::doIt(ARL::IDataState*)
 		}
 	}
 	else
-		initialUrl = QString("%1/UI/Save.aspx?type=Model").arg(ANORRLSettings::getBaseURL());
+		initialUrl = QString("%1/develop/create/model").arg(ANORRLSettings::getBaseURL());
 
 	if (!m_dlg)
     {
@@ -2172,7 +2219,7 @@ void PublishToANORRLVerb::save(ARL::ContentId contentID,bool* outError,QString* 
 
     try
     {
-        if (FFlag::StudioCSGAssets)
+        if (FFlag::StudioCSGAssets && FFlag::StudioCSGAssetsUploadOnPublish)
             PartOperationAsset::publishAll(m_pDataModel);
 
 		// it is possible to publish from build mode, where game explorer isn't initialized

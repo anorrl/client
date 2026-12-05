@@ -1,15 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.25420.1
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.37903.5
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Bootstrapper", "Bootstrapper\Bootstrapper.vcxproj", "{C94DE431-40B7-4BBB-9759-E58A58BEAE17}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BootstrapperClient", "BootstrapperClient\BootstrapperClient.vcxproj", "{FD5E0FFA-8A37-4523-AB57-D3363C5A9C2A}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BootstrapperRccService", "BootstrapperRccService\BootstrapperRccService.vcxproj", "{65D6AF46-04B0-4C38-9FA9-8566F8D0D8AC}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BootstrapperACCService", "BootstrapperACCService\BootstrapperACCService.vcxproj", "{65D6AF46-04B0-4C38-9FA9-8566F8D0D8AC}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BootstrapperQTStudio", "BootstrapperQTStudio\BootstrapperQTStudio.vcxproj", "{63953579-396E-44FD-A8CB-EE147F9DBACF}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BootstrapperStudio", "BootstrapperStudio\BootstrapperStudio.vcxproj", "{63953579-396E-44FD-A8CB-EE147F9DBACF}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ANORRLProxy", "ANORRLProxy\ANORRLProxy.vcxproj", "{CEA3474C-2E61-497B-AAF5-6AF75880C657}"
 EndProject

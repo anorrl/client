@@ -24,7 +24,6 @@
 **  ADDITIONAL RESTRICTIONS.
 **
 ****************************************************************************/
-#include <QPainterPath>
 #include <QApplication>
 #include <QSettings>
 #include <QVariant>
@@ -74,8 +73,8 @@ void DrawHelpers::draw3DRect(QPainter& pnt, QColor& col, int x, int y, int w, in
 {
     QPen savePen = pnt.pen();
 
-    QColor light = col.lighter(135);
-    QColor dark = col.darker(140);
+    QColor light = col.light(135);
+    QColor dark = col.dark(140);
     pnt.setPen(up ? light : dark);
     pnt.drawLine(x, y, x+w, y);
     pnt.drawLine(x, y, x, y+h);
@@ -500,7 +499,7 @@ QPixmap DrawHelpers::createIconExStyleWidget(QWidget* widget, int width, int hei
         iconView = false;
 
         class QtnHackLineEdit : public QLineEdit { friend class Qtitan::DrawHelpers; };
-        QStyleOptionFrame opt;
+        QStyleOptionFrameV2 opt;
         ((QtnHackLineEdit*)widget)->initStyleOption(&opt);
         if ( opt.lineWidth <= 0 )
             opt.lineWidth = 1;

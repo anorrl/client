@@ -30,12 +30,6 @@
 #include "QtnOfficeStylePrivate.h"
 #include "QtnRibbonStyle.h"
 
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-#define ARLQStyleOptionTab3 QStyleOptionTab
-#else
-#define ARLQStyleOptionTab3 QStyleOptionTabV3
-#endif
-
 /* IRibbonPaintManager */
 class IRibbonPaintManager
 {
@@ -117,7 +111,7 @@ namespace Qtitan
         void refreshMetrics(QWidget* widget);
         void updateColors();
 
-        void tabLayout(const ARLQStyleOptionTab3* opt, const QWidget* widget, QRect* textRect, QRect* iconRect) const;
+        void tabLayout(const QStyleOptionTabV3* opt, const QWidget* widget, QRect* textRect, QRect* iconRect) const;
         void tabHoverUpdate(QTabBar* tabBar, QEvent* event);
 
         void setMacSmallSize(QWidget* widget);

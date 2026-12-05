@@ -262,6 +262,8 @@ local function Initialize()
 		end
 	end
 
+	function this:SetActive(bool) end
+
 	return this
 end
 

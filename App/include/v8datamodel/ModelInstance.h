@@ -5,6 +5,7 @@
 #include "v8datamodel/Camera.h"
 #include "v8datamodel/PVInstance.h"
 #include "v8datamodel/IModelModifier.h"
+#include "v8datamodel/Folder.h"
 #include "GfxBase/IAdornable.h"
 #include "GfxBase/Part.h"
 #include "util/CameraSubject.h"
@@ -201,7 +202,49 @@ namespace ARL {
 				(*_First)->setParent(newModelInstance.get());
 
 			return newModelInstance;
-		}								 
+		}			
+
+		template<class _InIt>
+		shared_ptr<Folder> groupFolder(_InIt _First, _InIt _Last)
+		{
+			// TODO: Exception handling
+			// TODO: safety: Make a copy of the collection and use THandles?
+			shared_ptr<Folder> newFolderInstance = Folder::createInstance();
+
+			if (!newFolderInstance->canSetChildren(_First, _Last))
+				throw std::runtime_error("The requested items cannot be grouped together");
+
+			// todo: make it so folders are made in a parent folder
+
+			Instance* commonModel = NULL;
+			{
+				_InIt iter = _First;
+				if (iter != _Last)
+				{
+					Instance* commonParent = (*iter)->getParent();
+					for (++iter; iter != _Last; ++iter)
+						commonParent = Instance::findCommonNode(commonParent, (*iter)->getParent());
+
+					for (; commonParent; commonParent = commonParent->getParent())
+					{
+						commonModel = Instance::fastDynamicCast<Folder>(commonParent);
+						if(!commonModel)
+							commonModel = Instance::fastDynamicCast<ModelInstance>(commonParent);
+						if (commonModel)
+							break;
+					}
+				}
+			}
+			if (!commonModel)
+				commonModel = this;
+
+			newFolderInstance->setParent(commonModel);
+
+			for (; _First != _Last; ++_First)
+				(*_First)->setParent(newFolderInstance.get());
+
+			return newFolderInstance;
+		}
 
 		// Find Modifier
 		template<class C>

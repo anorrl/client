@@ -66,6 +66,7 @@ namespace ARL
 	RakNet::BitStream& operator << (RakNet::BitStream& stream, const G3D::Vector3int16& value);
 	RakNet::BitStream& operator << (RakNet::BitStream& stream, const G3D::Vector2int16& value);
 	RakNet::BitStream& operator << (RakNet::BitStream& stream, const G3D::Color3& value);
+	RakNet::BitStream& operator << (RakNet::BitStream& stream, const G3D::Color3uint8& value);
 	RakNet::BitStream& operator << (RakNet::BitStream& stream, const G3D::CoordinateFrame& value);
 	RakNet::BitStream& operator << (RakNet::BitStream& stream, const ARL::Velocity& value);
 	RakNet::BitStream& operator << (RakNet::BitStream& stream, ARL::SystemAddress value);

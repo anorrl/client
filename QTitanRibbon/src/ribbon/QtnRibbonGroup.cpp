@@ -27,6 +27,7 @@
 #include <QApplication>
 #include <QWidgetAction>
 #include <QStyleOption>
+#include <QDesktopWidget>
 #include <QResizeEvent>
 #include <QPainter>
 #include <QAction>
@@ -34,10 +35,7 @@
 #include <QComboBox>
 #include <QSpinBox>
 #include <QListView>
-#include <QScreen>
-#if (QT_VERSION <= QT_VERSION_CHECK(5, 0, 0))
-#include <qdesktopwidget.h>
-#endif
+
 #include "QtnRibbonGroup.h"
 #include "QtnRibbonGallery.h"
 #include "QtnRibbonPrivate.h"
@@ -122,7 +120,7 @@ void GroupDefaultLayout::updateMarginAndSpacing()
 {
     if (!qobject_cast<RibbonGroup*>(parentWidget()))
         return;
-    setContentsMargins( 2,2,2,2 );
+    setMargin( 2 );
     setSpacing( 0 );
 }
 
@@ -145,11 +143,7 @@ int GroupDefaultLayout::getMinimumWidth() const
     {
         QFontMetrics fm = rg->fontMetrics();
         QSize textSize = fm.size(Qt::TextShowMnemonic, txt);
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-		textSize.setWidth(textSize.width() + fm.horizontalAdvance(QLatin1Char(' ')) * 2);
-#else
-        textSize.setWidth(textSize.width() + fm.width(QLatin1Char(' ')) * 2);
-#endif
+        textSize.setWidth(textSize.width() + fm.width(QLatin1Char(' '))*2);
         width = textSize.width() + (rg->isOptionButtonVisible() ? 0 : ADDITIVE_WIDTH-4);
     }
 
@@ -340,7 +334,7 @@ void GroupDefaultLayout::updateGeomArray() const
         return;
     }
 
-    const int margin = this->contentsMargins().left();
+    const int margin = this->margin();
     const int heightGroup = rg->style()->pixelMetric((QStyle::PixelMetric)RibbonStyle::PM_RibbonHeightGroup, 0, rg);
     int height = heightGroup/3;
 
@@ -446,11 +440,7 @@ void GroupDefaultLayout::updateAlignWidget(QList<ExWidgetWrapper*>& alignWrapper
             ExWidgetWrapper* wrapper = alignWrappers.at(i);
             QFontMetrics fm = wrapper->fontMetrics();
             QSize sz = fm.size(Qt::TextHideMnemonic, wrapper->text());
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-			maxWidth = qMax(maxWidth, sz.width() + fm.horizontalAdvance(QLatin1Char('x')));
-#else
             maxWidth = qMax(maxWidth, sz.width() + fm.width(QLatin1Char('x')));
-#endif
         }
         for (int i = 0; i < count; i++)
             alignWrappers.at(i)->setLengthLabel(maxWidth);
@@ -463,7 +453,7 @@ void GroupDefaultLayout::updateBorders(int width, QRect rcBorder) const
     if (!rg)
         return;
 
-    const int margin = this->contentsMargins().left();
+    const int margin = this->margin();
     int groupHeight = rg->style()->pixelMetric((QStyle::PixelMetric)RibbonStyle::PM_RibbonHeightGroup, 0, rg);
     int groupClientHeight = groupHeight;
 
@@ -713,7 +703,7 @@ void GroupDefaultLayout::updateGeomArray_() const
     int totalOffset = nOffset;
     int nRow = 0;
 
-    const int margin = this->contentsMargins().left();
+    const int margin = this->margin();
 
     for (int i = 0; i < dataCount; i++)
     {
@@ -1063,11 +1053,7 @@ void RibbonGroupPrivate::showGroupScroll()
     QTN_P(RibbonGroup);
     if (p.isReduced() && p.isVisible())
     {
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-		QRect screen = QApplication::primaryScreen()->availableGeometry();
-#else
-        QRect screen = QApplication::desktop()->availableGeometry();
-#endif
+        QRect screen = QApplication::desktop()->availableGeometry(&p);
         int totalWidth = p.layout()->minimumSize().width();
         int groupLength = screen.width();
         int scrollPos = m_groupScrollPos;
@@ -1092,7 +1078,7 @@ void RibbonGroupPrivate::showGroupScroll()
 void RibbonGroupPrivate::initStyleOption(QStyleOptionGroupBox& opt) const
 {
     QTN_P(const RibbonGroup)
-    opt.initFrom(&p);
+    opt.init(&p);
     opt.text = m_title;
     opt.lineWidth = p.style()->pixelMetric((QStyle::PixelMetric)RibbonStyle::PM_RibbonHeightCaptionGroup, &opt, &p);
     opt.textAlignment = Qt::AlignHCenter | Qt::AlignVCenter;
@@ -1109,7 +1095,7 @@ int RibbonGroupPrivate::minWidth() const
 {
     QTN_P(const RibbonGroup)
     QStyleOption opt;
-    opt.initFrom(&p);
+    opt.init(&p);
     return QSize(p.style()->pixelMetric((QStyle::PixelMetric)RibbonStyle::PM_RibbonReducedGroupWidth, &opt, &p),  p.sizeHint().height()).width();
 }
 
@@ -1162,11 +1148,7 @@ void RibbonGroupPrivate::recalcWidths(int height)
     Q_UNUSED(height);
     QTN_P(RibbonGroup)
 
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-	QRect rectScreen = QApplication::primaryScreen()->availableGeometry();
-#else
-    QRect rectScreen = QApplication::desktop()->availableGeometry();
-#endif
+    QRect rectScreen = QApplication::desktop()->availableGeometry(&p);
 
     m_widths.clear();
     m_currWidthIndex = 0;
@@ -1739,11 +1721,7 @@ QSize RibbonGroup::sizeHint() const
 
     QFontMetrics fm = fontMetrics();
     QSize textSize = fm.size(Qt::TextShowMnemonic, title());
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-	textSize.setWidth(textSize.width() + fm.horizontalAdvance(QLatin1Char(' ')) * 2);
-#else
-    textSize.setWidth(textSize.width() + fm.width(QLatin1Char(' ')) * 2);
-#endif
+    textSize.setWidth(textSize.width() + fm.width(QLatin1Char(' '))*2);
 
     int width = qMax(textSize.width() + ADDITIVE_WIDTH, sz.width());
     if (d.m_butOption->isVisible())
@@ -1751,17 +1729,13 @@ QSize RibbonGroup::sizeHint() const
 
     if (isReduced() && isVisible())
     {
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-        QRect screen = QApplication::primaryScreen()->availableGeometry();
-#else
-        QRect screen = QApplication::desktop()->availableGeometry();
-#endif
+        QRect screen = QApplication::desktop()->availableGeometry(this);
         width = qMin(screen.width(), width);
     }
 
     sz.setWidth(width);
-    sz.setHeight(heightGroup + heightCaptionGroup + layout()->contentsMargins().left()*2);
-    return sz.expandedTo(QSize(0,0));
+    sz.setHeight(heightGroup + heightCaptionGroup + layout()->margin()*2);
+    return sz.expandedTo(QApplication::globalStrut());
 }
 
 // BEGIN ROBLOX CHANGES
@@ -1866,7 +1840,7 @@ void RibbonGroup::paintEvent(QPaintEvent* event)
     if (windowFlags() & Qt::Popup)
     {
         StyleOptionRibbon opt;
-        opt.initFrom(this);
+        opt.init(this);
         style()->drawControl((QStyle::ControlElement)RibbonStyle::CE_RibbonGroups, &opt, &p, this);
     }
 

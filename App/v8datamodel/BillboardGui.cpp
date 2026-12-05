@@ -129,7 +129,6 @@ namespace ARL {
 		:DescribedCreatable<BillboardGui, GuiLayerCollector, sAdornmentGui>("BillboardGui")
         ,IStepped(StepType_Render)
         ,alwaysOnTop(false)
-		,enabled(true)
 		,active(false)
         ,visibleAndValid(false)
 	{
@@ -369,16 +368,6 @@ namespace ARL {
 		{
 			playerToHideFrom = shared_from(value);
 			raisePropertyChanged(prop_LocalPlayerVisible);
-			shouldRenderSetDirty();
-		}
-	}
-
-	void BillboardGui::setEnabled(bool value)
-	{
-		if (enabled != value)
-		{
-			enabled = value;
-			raisePropertyChanged(prop_Enabled);
 			shouldRenderSetDirty();
 		}
 	}

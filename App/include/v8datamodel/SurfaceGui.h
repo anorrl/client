@@ -40,8 +40,8 @@ namespace ARL {
 		bool getActive() const { return active; }
 		void setActive(bool value);
 
-		bool getEnabled() const { return enabled; }
-		void setEnabled(bool value);
+		bool getAlwaysOnTop() const { return alwaysOnTop; }
+		void setAlwaysOnTop(bool value);
 
 		void setCanvasSize( Vector2 s );
 		Vector2 getCanvasSize() const { return canvasSize; }
@@ -62,7 +62,7 @@ namespace ARL {
 	private:
 		boost::shared_ptr<Instance> getPart() const;
 
-		bool enabled;
+		bool alwaysOnTop;
 		bool active;
 		Vector2 canvasSize;
 		static int s_numInstances;

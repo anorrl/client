@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Security.Cryptography;
@@ -10,6 +11,8 @@ namespace ARL
         private static string path = null;
         private static string deployPath = null;
 
+        private static Dictionary<string, string> arlManifest;
+        
         public static void SetPath(string _path)
         {
             path = _path;
@@ -20,17 +23,26 @@ namespace ARL
             return path;
         }
 
-        public static void SetDeployPath(string _path)
+        public static bool SetDeployPath(string _path)
         {
             deployPath = _path;
 
             if (!deployPath.EndsWith("\\"))
                 deployPath += "\\";
-            
+
             if (!Directory.Exists(deployPath))
+            {
                 Directory.CreateDirectory(deployPath);
+                return true;
+            }
+
             else
-                Console.WriteLine("\nSo this path already exists...\n");
+                return false;
+        }
+
+        public static string GetDeployPath()
+        {
+            return deployPath;
         }
 
         public static string GetProjectTypeTitle(ProjectType type)
@@ -60,6 +72,35 @@ namespace ARL
                     return "ANORRLStudioBeta";
                 default:
                     return null;
+            }
+        }
+        public static string GetInstallerNameFromType(ProjectType type)
+        {
+            switch (type)
+            {
+                case ProjectType.WEBSERVICE:
+                    return "ACCService";
+                case ProjectType.PLAYER:
+                    return "Client";
+                case ProjectType.STUDIO:
+                    return "Studio";
+                default:
+                    throw new Exception();
+            }
+        }
+
+        public static string GetInstallerExeNameFromType(ProjectType type)
+        {
+            switch (type)
+            {
+                //case ProjectType.WEBSERVICE:
+                //    return null;
+                case ProjectType.PLAYER:
+                    return "ANORRLPlayerLauncher.exe";
+                case ProjectType.STUDIO:
+                    return "ANORRLStudioLauncher.exe";
+                default:
+                    throw new Exception();
             }
         }
 
@@ -137,13 +178,58 @@ namespace ARL
             return GetPath(GetAppFromType(type) + ".exe");
         }
 
+        public static string GetInstallerProxyPath(string format, string proxy, string dll, string installerPath)
+        {
+            return string.Format(format, installerPath, proxy, dll);
+        }
+
+        public static string GetInstallerExePath(ProjectType type, string format, string installerPath)
+        {
+            return string.Format(format, installerPath, "Bootstrapper" + GetInstallerNameFromType(type), GetInstallerExeNameFromType(type));
+        }
+
         public static void CreateAppZip(ProjectType type)
         {
-            CreateZipFromFiles(GetZipFromType(type), new string[]{
+            List<string> paths = new List<string>(){
                 GetPath(@"ssl\cacert.pem"),
                 GetExePath(type),
                 GetPath("ReflectionMetadata.xml")
-            }, GetPath());
+            };
+            if(type == ProjectType.STUDIO)
+                paths.Add(GetPath("ANORRLStudioRibbon.xml"));
+
+            CreateZipFromFiles(GetZipFromType(type), paths.ToArray(), GetPath()); 
+        }
+
+        public static string getManifestAsTxt()
+        {
+            string result = "";
+            foreach(KeyValuePair<string, string> pair in arlManifest)
+            {
+                result += pair.Key + "\n";
+                result += pair.Value + "\n";
+            }
+
+            return result.Trim();
+        }
+
+        public static void addFilesToManifest(string[] files, string exclPath)
+        {
+            if (arlManifest == null)
+                arlManifest = new Dictionary<string, string>();
+
+            foreach (string file in files)
+            {
+                addManifest(file, file.Substring(exclPath.Length + (exclPath.EndsWith("\\") ? 0 : 1)));
+            }
+        }
+
+        private static void addManifest(string fileName, string formatFileName)
+        {
+            if (arlManifest == null)
+                arlManifest = new Dictionary<string, string>();
+
+            arlManifest.Add(formatFileName, CalculateMD5(fileName));
         }
 
         public static string CalculateMD5(string filename)
