@@ -2507,9 +2507,6 @@ void ANORRLMainWindow::updateDiscordRPC()
 		case IANORRLDoc::ARLDocType::OBJECTBROWSER:
 			docTypeString = "Browsing the Object Browser";
 			break;
-		case IANORRLDoc::ARLDocType::PROJECTS:
-			docTypeString = "Browsing the Projects";
-			break;
 		}
 
 		if (IANORRLDoc* playDoc = ANORRLDocManager::Instance().getPlayDoc())

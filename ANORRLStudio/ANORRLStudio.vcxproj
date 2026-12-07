@@ -359,7 +359,6 @@ xcopy /E /Y "$(SolutionDir)BuiltInPlugins" "$(ProjectDir)$(OutDir)BuiltInPlugins
     <ClCompile Include="..\ClientShared\SDLGameController.cpp" />
     <ClCompile Include="AddEmulationDeviceDialog.cpp" />
     <ClCompile Include="ANORRLAuthModal.cpp" />
-    <ClCompile Include="ANORRLProjectsWidget.cpp" />
     <ClCompile Include="AuthenticationHelper.cpp" />
     <ClCompile Include="AuthoringSettings.cpp" />
     <ClCompile Include="AutoSaveDialog.cpp" />
@@ -453,7 +452,6 @@ xcopy /E /Y "$(SolutionDir)BuiltInPlugins" "$(ProjectDir)$(OutDir)BuiltInPlugins
     <ClCompile Include="generated\moc_StudioIntellesense.cpp" />
     <ClCompile Include="generated\moc_UpdateUIManager.cpp" />
     <ClCompile Include="generated\moc_WebDialog.cpp" />
-    <ClCompile Include="generated\moc_ANORRLProjectsWidget.cpp" />
     <ClCompile Include="generated\qrc_ANORRLStudio.cpp" />
     <ClCompile Include="KeepSavedChangesDialog.cpp" />
     <ClCompile Include="ManageEmulationDeviceDialog.cpp" />
@@ -554,7 +552,6 @@ xcopy /E /Y "$(SolutionDir)BuiltInPlugins" "$(ProjectDir)$(OutDir)BuiltInPlugins
     <Moc Include="AuthenticationHelper.h" />
     <Moc Include="AddEmulationDeviceDialog.h" />
     <ClInclude Include="..\ClientShared\SDLGameController.h" />
-    <Moc Include="ANORRLProjectsWidget.h" />
     <ClInclude Include="AuthoringSettings.h" />
     <Moc Include="CommonInsertWidget.h" />
     <ClInclude Include="..\Win\DumpErrorUploader.h" />
@@ -583,7 +580,6 @@ xcopy /E /Y "$(SolutionDir)BuiltInPlugins" "$(ProjectDir)$(OutDir)BuiltInPlugins
     <ClInclude Include="ui_ManageEmulationDevDialog.h" />
     <ClInclude Include="ui_PairRbxDevDialog.h" />
     <ClInclude Include="ui_TeamCreate.h" />
-    <ClInclude Include="ui_Projects.h" />
     <ClInclude Include="IExternalHandler.h" />
     <Moc Include="InsertObjectListWidget.h" />
     <ClInclude Include="InsertObjectListWidgetItem.h" />
@@ -901,9 +897,6 @@ xcopy /E /Y "$(SolutionDir)BuiltInPlugins" "$(ProjectDir)$(OutDir)BuiltInPlugins
       <SubType>Designer</SubType>
     </Uic>
     <Uic Include="resources\qt\TeamCreate.ui">
-      <SubType>Designer</SubType>
-    </Uic>
-    <Uic Include="resources\qt\Projects.ui">
       <SubType>Designer</SubType>
     </Uic>
   </ItemGroup>

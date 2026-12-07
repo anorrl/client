@@ -30,7 +30,6 @@ class ANORRLScriptDoc;
 class DocTabManager;
 class DocDockManager;
 class ANORRLIDEDoc;
-class ANORRLProjectsWidget;
 
 namespace ARL
 {
@@ -114,7 +113,6 @@ private:
 	ARL::BaldPtr<ANORRLIDEDoc>              m_pPlayDoc;
 	ARL::BaldPtr<ANORRLObjectBrowserDoc>    m_pObjectBrowser;
 	ARL::BaldPtr<ANORRLWebDoc>              m_pWebDoc;
-	ARL::BaldPtr<ANORRLProjectsWidget>      m_pProjects;
 	tScriptDocs				                m_OpenScriptDocs;
     ARL::BaldPtr<DocTabManager>             m_DocTabManager;
     ARL::BaldPtr<DocDockManager>            m_DocDockManager;

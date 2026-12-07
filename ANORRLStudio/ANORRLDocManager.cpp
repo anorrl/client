@@ -26,7 +26,6 @@
 #include "ANORRLScriptDoc.h"
 #include "ANORRLWebDoc.h"
 #include "ANORRLObjectBrowserDoc.h"
-#include "ANORRLProjectsWidget.h"
 #include "UpdateUIManager.h"
 #include "ScriptTextEditor.h"
 
@@ -206,13 +205,6 @@ IANORRLDoc* ANORRLDocManager::getOrCreateDoc(IANORRLDoc::ARLDocType docType)
 		    if ( !m_pObjectBrowser )
 			    m_pObjectBrowser = new ANORRLObjectBrowserDoc();
 			pDoc = m_pObjectBrowser;
-            break;
-        }
-        case IANORRLDoc::PROJECTS:
-        {
-            if (!m_pProjects)
-                m_pProjects = new ANORRLProjectsWidget(m_pMainWindow);
-            pDoc = m_pProjects;
             break;
         }
         default:

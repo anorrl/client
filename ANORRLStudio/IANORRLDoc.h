@@ -39,8 +39,7 @@ public:
 		IDE, 
         BROWSER, 
         SCRIPT, 
-        OBJECTBROWSER,
-		PROJECTS
+        OBJECTBROWSER
 	};
 	
 	enum ARLCloseRequest

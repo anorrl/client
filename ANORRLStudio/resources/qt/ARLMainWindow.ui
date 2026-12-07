@@ -7,14 +7,14 @@
     <x>0</x>
     <y>0</y>
     <width>1280</width>
-    <height>893</height>
+    <height>765</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>ANORRL Studio</string>
   </property>
   <property name="windowIcon">
-   <iconset resource="../../ANORRLStudio.qrc">
+   <iconset resource="ANORRLStudio.qrc">
     <normaloff>:/images/ANORRLStudio.png</normaloff>:/images/ANORRLStudio.png</iconset>
   </property>
   <property name="dockOptions">
@@ -362,12 +362,6 @@
     <addaction name="separator"/>
     <addaction name="goToLineAction"/>
    </widget>
-   <widget class="QMenu" name="uiMenu">
-    <property name="title">
-     <string>UI</string>
-    </property>
-    <addaction name="createScreenGuiAction"/>
-   </widget>
    <addaction name="menuFile"/>
    <addaction name="menuEdit"/>
    <addaction name="scriptMenu"/>
@@ -377,7 +371,6 @@
    <addaction name="menuTools"/>
    <addaction name="menuWindow"/>
    <addaction name="menuHelp"/>
-   <addaction name="uiMenu"/>
   </widget>
   <widget class="QDockWidget" name="outputWindow">
    <property name="minimumSize">
@@ -406,16 +399,7 @@
      </size>
     </property>
     <layout class="QGridLayout" name="gridLayout">
-     <property name="leftMargin">
-      <number>0</number>
-     </property>
-     <property name="topMargin">
-      <number>0</number>
-     </property>
-     <property name="rightMargin">
-      <number>0</number>
-     </property>
-     <property name="bottomMargin">
+     <property name="margin">
       <number>0</number>
      </property>
      <property name="spacing">
@@ -456,16 +440,7 @@
    </attribute>
    <widget class="QWidget" name="dockWidgetContents">
     <layout class="QGridLayout" name="gridLayout_3">
-     <property name="leftMargin">
-      <number>0</number>
-     </property>
-     <property name="topMargin">
-      <number>0</number>
-     </property>
-     <property name="rightMargin">
-      <number>0</number>
-     </property>
-     <property name="bottomMargin">
+     <property name="margin">
       <number>0</number>
      </property>
      <property name="spacing">
@@ -638,16 +613,7 @@
      </size>
     </property>
     <layout class="QGridLayout" name="gridLayout_2">
-     <property name="leftMargin">
-      <number>0</number>
-     </property>
-     <property name="topMargin">
-      <number>0</number>
-     </property>
-     <property name="rightMargin">
-      <number>0</number>
-     </property>
-     <property name="bottomMargin">
+     <property name="margin">
       <number>0</number>
      </property>
      <property name="spacing">
@@ -702,7 +668,7 @@
   </widget>
   <action name="fileOpenAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/open_document_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/open_document_16_h.png</iconset>
    </property>
    <property name="text">
@@ -720,7 +686,7 @@
   </action>
   <action name="undoAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/undo_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/undo_16_h.png</iconset>
    </property>
    <property name="text">
@@ -738,7 +704,7 @@
   </action>
   <action name="redoAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/redo_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/redo_16_h.png</iconset>
    </property>
    <property name="text">
@@ -756,7 +722,7 @@
   </action>
   <action name="deleteSelectedAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/delete_x_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/delete_x_16_h.png</iconset>
    </property>
    <property name="text">
@@ -794,7 +760,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/lock.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/lock.png</iconset>
    </property>
    <property name="text">
@@ -815,7 +781,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/t_anchor_old.png</normaloff>:/images/t_anchor_old.png</iconset>
    </property>
    <property name="text">
@@ -836,7 +802,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/move-parts.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/move-parts.png</iconset>
    </property>
    <property name="text">
@@ -857,7 +823,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/advT_rotateGrid_old.png</normaloff>:/images/advT_rotateGrid_old.png</iconset>
    </property>
    <property name="text">
@@ -875,7 +841,7 @@
   </action>
   <action name="zoomInAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/c_zoomIn_old.png</normaloff>:/images/c_zoomIn_old.png</iconset>
    </property>
    <property name="text">
@@ -890,7 +856,7 @@
   </action>
   <action name="zoomOutAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/c_zoomOut_old.png</normaloff>:/images/c_zoomOut_old.png</iconset>
    </property>
    <property name="text">
@@ -905,7 +871,7 @@
   </action>
   <action name="tiltUpAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/c_tiltUpCamera_old.png</normaloff>:/images/c_tiltUpCamera_old.png</iconset>
    </property>
    <property name="text">
@@ -920,7 +886,7 @@
   </action>
   <action name="tiltDownAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/c_tiltDownCamera_old.png</normaloff>:/images/c_tiltDownCamera_old.png</iconset>
    </property>
    <property name="text">
@@ -932,7 +898,7 @@
   </action>
   <action name="panRightAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/c_panRight_old.png</normaloff>:/images/c_panRight_old.png</iconset>
    </property>
    <property name="text">
@@ -944,7 +910,7 @@
   </action>
   <action name="panLeftAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/c_panLeft_old.png</normaloff>:/images/c_panLeft_old.png</iconset>
    </property>
    <property name="text">
@@ -959,7 +925,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/glue-surface.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/glue-surface.png</iconset>
    </property>
    <property name="text">
@@ -971,7 +937,7 @@
   </action>
   <action name="cutAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/cut_clipboard_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/cut_clipboard_16_h.png</iconset>
    </property>
    <property name="text">
@@ -989,7 +955,7 @@
   </action>
   <action name="copyAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/copy_clipboard_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/copy_clipboard_16_h.png</iconset>
    </property>
    <property name="text">
@@ -1007,7 +973,7 @@
   </action>
   <action name="pasteAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/paste_clipboard_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/paste_clipboard_16_h.png</iconset>
    </property>
    <property name="text">
@@ -1028,7 +994,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/smooth-surface.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/smooth-surface.png</iconset>
    </property>
    <property name="text">
@@ -1043,7 +1009,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/weld-surface.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/weld-surface.png</iconset>
    </property>
    <property name="text">
@@ -1058,7 +1024,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/connector-surface.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/connector-surface.png</iconset>
    </property>
    <property name="text">
@@ -1073,7 +1039,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/indents-surface.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/indents-surface.png</iconset>
    </property>
    <property name="text">
@@ -1088,7 +1054,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/universals-surface.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/universals-surface.png</iconset>
    </property>
    <property name="text">
@@ -1103,7 +1069,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/hinge-surface.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/hinge-surface.png</iconset>
    </property>
    <property name="text">
@@ -1118,7 +1084,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/smooth-no-outlines-surface.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/smooth-no-outlines-surface.png</iconset>
    </property>
    <property name="text">
@@ -1130,7 +1096,7 @@
   </action>
   <action name="groupSelectionAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/group_16.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/group_16.png</iconset>
    </property>
    <property name="text">
@@ -1148,7 +1114,7 @@
   </action>
   <action name="ungroupSelectionAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/ungroup_16.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/ungroup_16.png</iconset>
    </property>
    <property name="text">
@@ -1166,7 +1132,7 @@
   </action>
   <action name="moveUpBrickAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/s_moveUp_old.png</normaloff>:/images/s_moveUp_old.png</iconset>
    </property>
    <property name="text">
@@ -1181,7 +1147,7 @@
   </action>
   <action name="moveDownBrickAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/s_moveDown_old.png</normaloff>:/images/s_moveDown_old.png</iconset>
    </property>
    <property name="text">
@@ -1196,7 +1162,7 @@
   </action>
   <action name="rotateSelectionAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/s_rotate_old.png</normaloff>:/images/s_rotate_old.png</iconset>
    </property>
    <property name="text">
@@ -1214,7 +1180,7 @@
   </action>
   <action name="tiltSelectionAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/s_tilt_old.png</normaloff>:/images/s_tilt_old.png</iconset>
    </property>
    <property name="text">
@@ -1235,7 +1201,7 @@
     <bool>false</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/playsolo.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/playsolo.png</iconset>
    </property>
    <property name="text">
@@ -1259,7 +1225,7 @@
     <bool>false</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/play.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/play.png</iconset>
    </property>
    <property name="text">
@@ -1283,7 +1249,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/pause.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/pause.png</iconset>
    </property>
    <property name="text">
@@ -1373,7 +1339,7 @@
   </action>
   <action name="simulationResetAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/reset.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/reset.png</iconset>
    </property>
    <property name="text">
@@ -1394,7 +1360,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/advT_jointManual_old.png</normaloff>:/images/advT_jointManual_old.png</iconset>
    </property>
    <property name="text">
@@ -1415,7 +1381,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/advT_gridToOne_old.png</normaloff>:/images/advT_gridToOne_old.png</iconset>
    </property>
    <property name="text">
@@ -1430,7 +1396,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/advT_gridToOneFifth_old.png</normaloff>:/images/advT_gridToOneFifth_old.png</iconset>
    </property>
    <property name="text">
@@ -1445,7 +1411,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/advT_gridOff_old.png</normaloff>:/images/advT_gridOff_old.png</iconset>
    </property>
    <property name="text">
@@ -1460,7 +1426,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/resize.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/resize.png</iconset>
    </property>
    <property name="text">
@@ -1484,7 +1450,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/motor-surface.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/motor-surface.png</iconset>
    </property>
    <property name="text">
@@ -1499,7 +1465,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/paintcan.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/paintcan.png</iconset>
    </property>
    <property name="text">
@@ -1520,7 +1486,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/material_picker_16.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/material_picker_16.png</iconset>
    </property>
    <property name="text">
@@ -1541,7 +1507,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/color-picker.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/color-picker.png</iconset>
    </property>
    <property name="text">
@@ -1556,7 +1522,7 @@
   </action>
   <action name="fileSaveAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/save_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/save_16_h.png</iconset>
    </property>
    <property name="text">
@@ -1577,7 +1543,7 @@
   </action>
   <action name="executeScriptAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/script_go.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/script_go.png</iconset>
    </property>
    <property name="text">
@@ -1600,7 +1566,7 @@
   </action>
   <action name="fileSaveAsAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/save_green_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/save_green_16_h.png</iconset>
    </property>
    <property name="text">
@@ -1618,7 +1584,7 @@
   </action>
   <action name="fileNewAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/new_document_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/new_document_16_h.png</iconset>
    </property>
    <property name="text">
@@ -1664,7 +1630,7 @@
   </action>
   <action name="zoomExtentsAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/c_zoomExtent_old.png</normaloff>:/images/c_zoomExtent_old.png</iconset>
    </property>
    <property name="text">
@@ -1688,7 +1654,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/TA_BasicObjects.png</normaloff>:/images/TA_BasicObjects.png</iconset>
    </property>
    <property name="text">
@@ -1785,7 +1751,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/TA_ObjectBrowser.png</normaloff>:/images/TA_ObjectBrowser.png</iconset>
    </property>
    <property name="text">
@@ -1897,7 +1863,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/images/t_drag_old.png</normaloff>:/images/t_drag_old.png</iconset>
    </property>
    <property name="text">
@@ -1931,7 +1897,7 @@
   </action>
   <action name="fastLogDumpAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/bug_error.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/bug_error.png</iconset>
    </property>
    <property name="text">
@@ -1949,7 +1915,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/toolbox.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/toolbox.png</iconset>
    </property>
    <property name="text">
@@ -1964,7 +1930,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/axis_widget.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/axis_widget.png</iconset>
    </property>
    <property name="text">
@@ -1990,7 +1956,7 @@
   </action>
   <action name="filePublishedProjectsAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/open_document_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/open_document_16_h.png</iconset>
    </property>
    <property name="text">
@@ -2011,7 +1977,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/report.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/report.png</iconset>
    </property>
    <property name="text">
@@ -2026,7 +1992,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/Task-Scheduler-color.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/Task-Scheduler-color.png</iconset>
    </property>
    <property name="text">
@@ -2041,7 +2007,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/jobs.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/jobs.png</iconset>
    </property>
    <property name="text">
@@ -2056,7 +2022,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/explorer.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/explorer.png</iconset>
    </property>
    <property name="text">
@@ -2074,7 +2040,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/table.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/table.png</iconset>
    </property>
    <property name="text">
@@ -2089,7 +2055,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/output.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/output.png</iconset>
    </property>
    <property name="text">
@@ -2107,7 +2073,7 @@
     <bool>false</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/world.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/world.png</iconset>
    </property>
    <property name="text">
@@ -2122,7 +2088,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/fullscreen.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/fullscreen.png</iconset>
    </property>
    <property name="text">
@@ -2179,7 +2145,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/no-collision-dragger.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/no-collision-dragger.png</iconset>
    </property>
    <property name="text">
@@ -2205,7 +2171,7 @@
   </action>
   <action name="openPluginsFolderAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/open_document_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/open_document_16_h.png</iconset>
    </property>
    <property name="text">
@@ -2217,7 +2183,7 @@
   </action>
   <action name="unlockAllAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/lock_open.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/lock_open.png</iconset>
    </property>
    <property name="text">
@@ -2295,7 +2261,7 @@
   </action>
   <action name="screenShotAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/picture-icon.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/picture-icon.png</iconset>
    </property>
    <property name="text">
@@ -2334,7 +2300,7 @@
   </action>
   <action name="stepIntoAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/stepInto.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/stepInto.png</iconset>
    </property>
    <property name="text">
@@ -2349,7 +2315,7 @@
   </action>
   <action name="stepOverAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/stepOver.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/stepOver.png</iconset>
    </property>
    <property name="text">
@@ -2364,7 +2330,7 @@
   </action>
   <action name="stepOutAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/stepOut.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/stepOut.png</iconset>
    </property>
    <property name="text">
@@ -2425,7 +2391,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/RibbonBar/images/Studio Ribbon Icons/help.png</normaloff>:/RibbonBar/images/Studio Ribbon Icons/help.png</iconset>
    </property>
    <property name="text">
@@ -2466,7 +2432,7 @@
   </action>
   <action name="resetViewAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/reset_layout.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/reset_layout.png</iconset>
    </property>
    <property name="text">
@@ -2478,7 +2444,7 @@
   </action>
   <action name="gridSizeToTwoAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/grid_one.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/grid_one.png</iconset>
    </property>
    <property name="text">
@@ -2490,7 +2456,7 @@
   </action>
   <action name="gridSizeToFourAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/grid.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/grid.png</iconset>
    </property>
    <property name="text">
@@ -2502,7 +2468,7 @@
   </action>
   <action name="gridSizeToSixteenAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/grid_sixteen.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/grid_sixteen.png</iconset>
    </property>
    <property name="text">
@@ -2611,7 +2577,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/find.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/find.png</iconset>
    </property>
    <property name="text">
@@ -2672,7 +2638,7 @@
   </action>
   <action name="duplicateSelectionAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/copy_clipboard_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/copy_clipboard_16_h.png</iconset>
    </property>
    <property name="text">
@@ -2690,7 +2656,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/output.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/output.png</iconset>
    </property>
    <property name="text">
@@ -2713,7 +2679,7 @@
   </action>
   <action name="unionSelectionAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/union_16.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/union_16.png</iconset>
    </property>
    <property name="text">
@@ -2728,7 +2694,7 @@
   </action>
   <action name="negateSelectionAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/negate_16.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/negate_16.png</iconset>
    </property>
    <property name="text">
@@ -2743,7 +2709,7 @@
   </action>
   <action name="separateSelectionAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/separate_16.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/separate_16.png</iconset>
    </property>
    <property name="text">
@@ -2758,7 +2724,7 @@
     <bool>false</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/RibbonBar/images/Studio 2.0 icons/32x32/delete_x_32.png</normaloff>:/RibbonBar/images/Studio 2.0 icons/32x32/delete_x_32.png</iconset>
    </property>
    <property name="text">
@@ -2784,7 +2750,7 @@
   </action>
   <action name="pairRbxDeviceAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/pair_device_16.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/pair_device_16.png</iconset>
    </property>
    <property name="text">
@@ -2817,7 +2783,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/RibbonBar/images/RibbonIcons/View/Tutorials.png</normaloff>:/RibbonBar/images/RibbonIcons/View/Tutorials.png</iconset>
    </property>
    <property name="text">
@@ -2832,7 +2798,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/output.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/output.png</iconset>
    </property>
    <property name="text">
@@ -2847,7 +2813,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/RibbonBar/images/RibbonIcons/View/TeamCreate.png</normaloff>:/RibbonBar/images/RibbonIcons/View/TeamCreate.png</iconset>
    </property>
    <property name="text">
@@ -2867,7 +2833,7 @@
   </action>
   <action name="manageEmulationDeviceAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/emulate_device_16.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/emulate_device_16.png</iconset>
    </property>
    <property name="text">
@@ -2879,7 +2845,7 @@
   </action>
   <action name="launchHelpForSelectionAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/RibbonBar/images/Studio Ribbon Icons/help.png</normaloff>:/RibbonBar/images/Studio Ribbon Icons/help.png</iconset>
    </property>
    <property name="text">
@@ -2894,7 +2860,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/RibbonBar/images/RibbonIcons/View/Output.png</normaloff>:/RibbonBar/images/RibbonIcons/View/Output.png</iconset>
    </property>
    <property name="text">
@@ -2906,7 +2872,7 @@
   </action>
   <action name="fileOpenRecentSavesAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/open_document_16_h.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/open_document_16_h.png</iconset>
    </property>
    <property name="text">
@@ -2921,7 +2887,7 @@
   </action>
   <action name="goToLineAction">
    <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
+    <iconset resource="ANORRLStudio.qrc">
      <normaloff>:/16x16/images/Studio 2.0 icons/16x16/goToLine.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/goToLine.png</iconset>
    </property>
    <property name="text">
@@ -2934,31 +2900,20 @@
     <string>Ctrl+G</string>
    </property>
   </action>
-  <action name="downloadPlaceCopyAction">
-   <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
-     <normaloff>:/16x16/images/Studio 2.0 icons/16x16/download_copy.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/download_copy.png</iconset>
-   </property>
-   <property name="text">
-    <string>Download a Copy...</string>
-   </property>
-   <property name="toolTip">
-    <string>Download a copy of the active document</string>
-   </property>
-  </action>
-  <action name="createScreenGuiAction">
-   <property name="icon">
-    <iconset resource="../../ANORRLStudio.qrc">
-     <normaloff>:/RibbonBar/images/RibbonIcons/UI/icon_screenGUI.png</normaloff>:/RibbonBar/images/RibbonIcons/UI/icon_screenGUI.png</iconset>
-   </property>
-   <property name="text">
-    <string>ScreenGUI</string>
-   </property>
-   <property name="toolTip">
-    <string>The core GUI object on which tools are built. Add Frames/Labels/Buttons to this object to have them rendered as a 2D overlay</string>
-   </property>
-  </action>
-  <action name="groupAsFolderAction">
+   <action name="downloadPlaceCopyAction">
+     <property name="icon">
+       <iconset resource="ANORRLStudio.qrc">
+         <normaloff>:/16x16/images/Studio 2.0 icons/16x16/download_copy.png</normaloff>:/16x16/images/Studio 2.0 icons/16x16/download_copy.png
+       </iconset>
+     </property>
+     <property name="text">
+       <string>Download a Copy...</string>
+     </property>
+     <property name="toolTip">
+       <string>Download a copy of the active document</string>
+     </property>     
+   </action>
+   <action name="groupAsFolderAction">
    <property name="text">
     <string>Group as Folder</string>
    </property>
@@ -2971,7 +2926,7 @@
   </action>
  </widget>
  <resources>
-  <include location="../../ANORRLStudio.qrc"/>
+  <include location="ANORRLStudio.qrc"/>
  </resources>
  <connections/>
 </ui>

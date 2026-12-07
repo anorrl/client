@@ -636,12 +636,6 @@
     <ClCompile Include="generated\moc_ANORRLAuthModal.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ANORRLProjectsWidget.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="generated\moc_ANORRLProjectsWidget.cpp">
-      <Filter>Generated Files</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AuthoringSettings.h">
@@ -759,9 +753,6 @@
       <Filter>Generated Files</Filter>
     </ClInclude>
     <ClInclude Include="ui_PairRbxDevDialog.h">
-      <Filter>Generated Files</Filter>
-    </ClInclude>
-    <ClInclude Include="ui_Projects.h">
       <Filter>Generated Files</Filter>
     </ClInclude>
     <ClInclude Include="ui_TeamCreate.h">
@@ -1071,9 +1062,6 @@
     <Moc Include="ANORRLAuthModal.h">
       <Filter>Header Files</Filter>
     </Moc>
-    <Moc Include="ANORRLProjectsWidget.h">
-      <Filter>Header Files</Filter>
-    </Moc>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="ExternalHandlers.h">
@@ -1135,9 +1123,6 @@
       <Filter>Resource Files\QT</Filter>
     </Uic>
     <Uic Include="resources\qt\TeamCreate.ui">
-      <Filter>Resource Files\QT</Filter>
-    </Uic>
-    <Uic Include="resources\qt\Projects.ui">
       <Filter>Resource Files\QT</Filter>
     </Uic>
   </ItemGroup>

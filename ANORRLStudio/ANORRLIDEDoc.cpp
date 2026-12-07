@@ -111,7 +111,6 @@
 #include "ANORRLChatWidget.h"
 #include "PlayersDataManager.h"
 #include "ANORRLTeamCreateWidget.h"
-#include "ANORRLProjectsWidget.h"
 
 #include "ANORRLServicesTools.h"
 
