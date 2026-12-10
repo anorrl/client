@@ -27,7 +27,7 @@
 #ifndef QTN_POPUPSTYLE_H
 #define QTN_POPUPSTYLE_H
 
-//#include <QWindowsStyle>
+//#include <QProxyStyle>
 #include <QtnOfficeStyle.h>
 #include <QStyleOption>
 
@@ -53,7 +53,7 @@ namespace Qtitan
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
     class PopupDrawHelper : public QCommonStyle
 #else
-    class PopupDrawHelper : public QWindowsStyle
+    class PopupDrawHelper : public QProxyStyle
 #endif
     {
       Q_OBJECT

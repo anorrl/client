@@ -31,7 +31,7 @@
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
 #include <QCommonStyle>
 #else
-#include <QWindowsStyle>
+#include <QProxyStyle>
 #endif
 
 #include "QtitanDef.h"
@@ -46,7 +46,7 @@ namespace Qtitan
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
     class QTITAN_EXPORT CommonStyle : public QCommonStyle
 #else
-    class QTITAN_EXPORT CommonStyle : public QWindowsStyle
+    class QTITAN_EXPORT CommonStyle : public QProxyStyle
 #endif
     {
       Q_OBJECT

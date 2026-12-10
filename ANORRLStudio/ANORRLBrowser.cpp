@@ -111,7 +111,7 @@ void ANORRLBrowser::drawLoadingWatermark()
     {
         QPainter painter(this);
         painter.setRenderHint(QPainter::Antialiasing);
-        painter.setRenderHint(QPainter::HighQualityAntialiasing);
+        //painter.setRenderHint(QPainter::HighQualityAntialiasing);
         
         // Used to fade in the graphic at the beginning of the load timer.
         float fadeIn = m_refreshIncr * 0.5f;

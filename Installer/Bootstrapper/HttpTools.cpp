@@ -519,6 +519,9 @@ namespace HttpTools
 		if (contentType)
 			request_stream << "Content-Type: " << contentType << "\r\n";
 		request_stream << "Connection: close\r\n";
+#ifdef ACCBOOTLOADER
+		request_stream << "ACCServiceKey: \"" << ACCBOOTLOADER << "\"\r\n";
+#endif
 		if (!etag.empty())
 			request_stream << "If-None-Match: \"" << etag << "\"\r\n";
 		// TODO: Accept gzip encoding!

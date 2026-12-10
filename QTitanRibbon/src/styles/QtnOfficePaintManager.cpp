@@ -25,7 +25,8 @@
 **
 ****************************************************************************/
 #include <QApplication>
-#include <QDesktopWidget>
+#include <QScreen>
+#include <QGuiApplication>
 #include <QMainWindow>
 #include <QPainter>
 #include <QStyle>
@@ -729,7 +730,7 @@ bool OfficePaintManager::drawShapedFrame(const QStyleOption* opt, QPainter* p, c
     bool ret = false;
     if (const QMdiArea* mdiArea = qobject_cast<const QMdiArea*>(w))
     {
-        if (const QStyleOptionFrameV3* f = qstyleoption_cast<const QStyleOptionFrameV3*>(opt)) 
+        if (const QStyleOptionFrame* f = qstyleoption_cast<const QStyleOptionFrame*>(opt)) 
         {
             int frameShape  = f->frameShape;
             int frameShadow = QFrame::Plain;
@@ -1056,7 +1057,7 @@ bool OfficePaintManager::drawScrollBarSlider(const QStyleOption* opt, QPainter* 
                 if (opt->rect.width() > 10)
                 {
                     QPixmap soImageScrollThumbGripperHorizontal = cached("ControlGalleryScrollThumbGripperHorizontal.png");
-                    Q_ASSERT(soImageScrollThumbGripperHorizontal);
+                    Q_ASSERT(!soImageScrollThumbGripperHorizontal.isNull());
                     drawImage(soImageScrollThumbGripperHorizontal, *p, rcGripper, sourceRectImage(soImageScrollThumbGripperHorizontal.rect(), state, 3));
                 }
             }
@@ -1065,7 +1066,7 @@ bool OfficePaintManager::drawScrollBarSlider(const QStyleOption* opt, QPainter* 
                 if (opt->rect.height() > 10)
                 {
                     QPixmap soImageScrollThumbGripperVertical = cached("ControlGalleryScrollThumbGripperVertical.png");
-                    Q_ASSERT(soImageScrollThumbGripperVertical);
+                    Q_ASSERT(!soImageScrollThumbGripperVertical.isNull());
                     drawImage(soImageScrollThumbGripperVertical, *p, rcGripper, sourceRectImage(soImageScrollThumbGripperVertical.rect(), state, 3));
                 }
             }
@@ -1144,7 +1145,7 @@ bool OfficePaintManager::drawSizeGrip(const QStyleOption* opt, QPainter* p, cons
 /*! \internal */
 bool OfficePaintManager::drawPanelItemViewItem(const QStyleOption* opt, QPainter* p, const QWidget* widget) const
 {
-    if (const QStyleOptionViewItemV4* vopt = qstyleoption_cast<const QStyleOptionViewItemV4*>(opt))
+    if (const QStyleOptionViewItem* vopt = qstyleoption_cast<const QStyleOptionViewItem*>(opt))
     {
         const QAbstractItemView* view = qobject_cast<const QAbstractItemView*>(widget);
         if (!view)
@@ -1197,10 +1198,10 @@ bool OfficePaintManager::drawPanelItemViewItem(const QStyleOption* opt, QPainter
                 //                QRect srcRect = QRect(0, 0, sectionSize.width(), sectionSize.height());
                 //                QRect pixmapRect = vopt->rect;
                 bool reverse = vopt->direction == Qt::RightToLeft;
-                bool leftSection = vopt->viewItemPosition == QStyleOptionViewItemV4::Beginning;
-                bool rightSection = vopt->viewItemPosition == QStyleOptionViewItemV4::End;
+                bool leftSection = vopt->viewItemPosition == QStyleOptionViewItem::Beginning;
+                bool rightSection = vopt->viewItemPosition == QStyleOptionViewItem::End;
 
-                if (vopt->viewItemPosition == QStyleOptionViewItemV4::OnlyOne || vopt->viewItemPosition == QStyleOptionViewItemV4::Invalid)
+                if (vopt->viewItemPosition == QStyleOptionViewItem::OnlyOne || vopt->viewItemPosition == QStyleOptionViewItem::Invalid)
                 {
                     QRect rect(QPoint(vopt->rect.left(), vopt->rect.top()), sectionSize);
                     drawImage(soImage, *p, rect, sourceRectImage(soImage.rect(), state, 4), QRect(QPoint(4, 4), QPoint(4, 4)));
@@ -1219,7 +1220,7 @@ bool OfficePaintManager::drawPanelItemViewItem(const QStyleOption* opt, QPainter
                     QRect rect(QPoint(vopt->rect.left(), vopt->rect.top()), sectionSize);
                     drawImage(copyPix, *p, rect, sourceRectImage(copyPix.rect(), state, 4), QRect(QPoint(4, 4), QPoint(4, 4)));
                 }
-                else if (vopt->viewItemPosition == QStyleOptionViewItemV4::Middle)
+                else if (vopt->viewItemPosition == QStyleOptionViewItem::Middle)
                 {
                     QRect rectImage = soImage.rect();
                     QPixmap copyPix = soImage.copy(4, 0, rectImage.width()-8, rectImage.height());
@@ -1737,7 +1738,7 @@ bool OfficePaintManager2013::drawIndicatorDockWidgetResizeHandle(const QStyleOpt
         if (const QMainWindow* mainWindow = qobject_cast<const QMainWindow*>(w))
         {
             QRect rcFrame = mainWindow->rect();
-            QRect screen = QApplication::desktop()->availableGeometry(mainWindow);
+            QRect screen = (QGuiApplication::primaryScreen() ? QGuiApplication::primaryScreen()->availableGeometry() : QRect());
 
             rect.setTop(-rcFrame.top());
             rect.setBottom(rect.top() + screen.height() + 10);
@@ -1826,8 +1827,8 @@ bool OfficePaintManager2013::drawIndicatorCheckRadioButton(QStyle::PrimitiveElem
         rc.setWidth(11); rc.setHeight(11);
 
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
-        bool oldQt4CompatiblePainting = p->testRenderHint(QPainter::Qt4CompatiblePainting);
-        p->setRenderHint(QPainter::Qt4CompatiblePainting);
+        bool oldQt4CompatiblePainting = p->testRenderHint(QPainter::RenderHint(0));
+        p->setRenderHint(QPainter::RenderHint(0));
 #else
         bool oldQt4CompatiblePainting = p->testRenderHint(QPainter::Antialiasing);
         p->setRenderHint(QPainter::Antialiasing);
@@ -1860,7 +1861,7 @@ bool OfficePaintManager2013::drawIndicatorCheckRadioButton(QStyle::PrimitiveElem
         p->setPen(oldPen);
 
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
-        p->setRenderHint(QPainter::Qt4CompatiblePainting, oldQt4CompatiblePainting);
+        p->setRenderHint(QPainter::RenderHint(0), oldQt4CompatiblePainting);
 #else
         p->setRenderHint(QPainter::Antialiasing, oldQt4CompatiblePainting);
 #endif
@@ -2241,7 +2242,7 @@ bool OfficePaintManager2013::drawShapedFrame(const QStyleOption* opt, QPainter* 
     bool ret = false;
     if (const QMdiArea* mdiArea = qobject_cast<const QMdiArea*>(w))
     {
-        if (const QStyleOptionFrameV3* f = qstyleoption_cast<const QStyleOptionFrameV3*>(opt)) 
+        if (const QStyleOptionFrame* f = qstyleoption_cast<const QStyleOptionFrame*>(opt)) 
         {
             int frameShape  = f->frameShape;
             int frameShadow = QFrame::Plain;
@@ -2857,7 +2858,11 @@ OfficePaintManager2013::ImageState OfficePaintManager2013::stateByColor(const QC
     if (!color.isValid())
         return Black;
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    float h, l, s, a;
+#else
     qreal h, l, s, a;
+#endif
     color.getHslF(&h, &s, &l, &a);
 
     if (backgroundColor)

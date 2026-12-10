@@ -117,7 +117,7 @@
       <AdditionalOptions>/Zm450</AdditionalOptions>
       <Optimization>MaxSpeed</Optimization>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <AdditionalIncludeDirectories>$(CONTRIB_PATH)\windows\x86\discord\discord-rpc-win32-static\include;.;..\ClientBase;..\Win;..\Base\include;..\Log\include;..\App\include;..\Network;..\Network\raknet\Source;..\Network\include;generated;$(CONTRIB_PATH)\SDL2.0.4\include;$(CONTRIB_PATH)\boost_1_56_0;..\fmod\include;..\fmod\api\inc;..\RbxDebug;..\RbxTestHooks;..\Rendering\AppDraw\include;..\Rendering\RbxG3D\include;..\Rendering\g3d\include;..\Rendering\g3d\png;..\App.BulletPhysics;..\Rendering\GfxBase\include;..\Rendering\GfxRender;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtCore;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtGui;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\ActiveQt;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtWebKitWidgets;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtWebKit;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtNetwork;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtWidgets;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtConcurrent;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtPrintSupport;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtXml;..\ClientShared;..\QTitanRibbon\include;..\CSG;..\Rendering\GfxCore\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(CONTRIB_PATH)\windows\x86\discord\discord-rpc-win32-static\include;.;..\ClientBase;..\Win;..\Base\include;..\Log\include;..\App\include;..\Network;..\Network\raknet\Source;..\Network\include;generated;$(CONTRIB_PATH)\SDL2.0.4\include;$(CONTRIB_PATH)\boost_1_56_0;..\fmod\include;..\fmod\api\inc;..\RbxDebug;..\RbxTestHooks;..\Rendering\AppDraw\include;..\Rendering\RbxG3D\include;..\Rendering\g3d\include;..\Rendering\g3d\png;..\App.BulletPhysics;..\Rendering\GfxBase\include;..\Rendering\GfxRender;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtCore;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtGui;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\ActiveQt;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtWebKitWidgets;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtWebKit;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtNetwork;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtWidgets;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtConcurrent;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtPrintSupport;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtXml;..\ClientShared;..\QTitanRibbon\include;..\CSG;..\Rendering\GfxCore\include</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>BOOST_THREAD_PROVIDES_FUTURE_CONTINUATION;BOOST_THREAD_BUILD_LIB;ARL_STUDIO_BUILD;WIN32;NDEBUG;QT_THREAD_SUPPORT;QT_NO_KEYWORDS;QT_DLL;QT_GUI_LIB;QT_CORE_LIB;QT_WEBKIT_LIB;_SECURE_SCL=0;MACONLY_ADVANCED_DOCK_WIDGETS;QT_ANORRL_STUDIO;USE_PCH_HEADERS;_STUDIO_BUILD;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
@@ -133,9 +133,9 @@
       <MultiProcessorCompilation>false</MultiProcessorCompilation>
     </ClCompile>
     <Link>
-      <AdditionalDependencies>SDL2.lib;qtmain.lib;QtGui4.lib;QtCore4.lib;QtNetwork4.lib;QtXml4.lib;QtWebKit4.lib;gdi32.lib;comdlg32.lib;oleaut32.lib;imm32.lib;winmm.lib;winspool.lib;ws2_32.lib;ole32.lib;user32.lib;advapi32.lib;msimg32.lib;shell32.lib;kernel32.lib;uuid.lib;arlribbon.lib;..\CSG\sgCore\sgCore.lib;zlib.lib;libcurl_a.lib;fmod_vc.lib;discord-rpc.lib;opengl32.lib;wininet.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>SDL2.lib;qtmain.lib;Qt5Gui.lib;Qt5Core.lib;Qt5Network.lib;Qt5Xml.lib;Qt5WebKit.lib;Qt5WebKitWidgets.lib;Qt5Widgets.lib;gdi32.lib;comdlg32.lib;oleaut32.lib;imm32.lib;winmm.lib;winspool.lib;ws2_32.lib;ole32.lib;user32.lib;advapi32.lib;msimg32.lib;shell32.lib;kernel32.lib;uuid.lib;arlribbon.lib;..\CSG\sgCore\sgCore.lib;zlib.lib;libcurl_a.lib;fmod_vc.lib;discord-rpc.lib;opengl32.lib;wininet.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(OutDir)ANORRLStudioBeta.exe</OutputFile>
-      <AdditionalLibraryDirectories>$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\lib;..\fmod\lib\win32\x86;$(CONTRIB_PATH)\windows\x86\SDK\Lib;$(CONTRIB_PATH)\SDL2.0.4\VisualC\Win32\Release;$(CONTRIB_PATH)\windows\x86\zlib\zlib-1.2.8\lib;$(CONTRIB_PATH)\windows\x86\curl\curl-8.16.0\builds\libcurl-vc11-x86-release-static-sspi-schannel\lib;$(CONTRIB_PATH)\windows\x86\VMProtect\VMProtectWin_2.13;..\QTitanRibbon\roblox_build;$(CONTRIB_PATH)\boost_1_56_0\lib;$(CONTRIB_PATH)\windows\x86\discord\discord-rpc-win32-static\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\lib;..\fmod\lib\win32\x86;$(CONTRIB_PATH)\windows\x86\SDK\Lib;$(CONTRIB_PATH)\SDL2.0.4\VisualC\Win32\Release;$(CONTRIB_PATH)\windows\x86\zlib\zlib-1.2.8\lib;$(CONTRIB_PATH)\windows\x86\curl\curl-8.16.0\builds\libcurl-vc11-x86-release-static-sspi-schannel\lib;$(CONTRIB_PATH)\windows\x86\VMProtect\VMProtectWin_2.13;..\QTitanRibbon\build;$(CONTRIB_PATH)\boost_1_56_0\lib;$(CONTRIB_PATH)\windows\x86\discord\discord-rpc-win32-static\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
       <LargeAddressAware>true</LargeAddressAware>
@@ -147,9 +147,9 @@
       <Message>Copy Plugins</Message>
       <Command>rmdir "$(OutDir)imageformats"
 mkdir "$(OutDir)imageformats"
-copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qgif.dll $(OutDir)imageformats\
-copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qjpeg.dll $(OutDir)imageformats\
-copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qwebp.dll $(OutDir)imageformats\
+copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qgif.dll $(OutDir)imageformats\
+copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qjpeg.dll $(OutDir)imageformats\
+copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qwebp.dll $(OutDir)imageformats\
 copy /Y "$(SolutionDir)CSG\sgCore\sgCore.dll" $(OutDir)
 copy /Y "$(SolutionDir)CSG\sgCore\sgCore.pdb" $(OutDir)
 copy /Y "$(SolutionDir)QTitanRibbon\roblox_build\arlribbon.dll" "$(OutDir)"
@@ -192,7 +192,7 @@ echo placeholder &gt; "$(OutDir)boost.pdb"
       <AdditionalOptions>/Zm450</AdditionalOptions>
       <Optimization>MaxSpeed</Optimization>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <AdditionalIncludeDirectories>.;..\ClientBase;..\Win;..\Base\include;..\Log\include;..\App\include;..\Network;..\Network\raknet\Source;..\Network\include;$(CONTRIB_PATH)\SDL2.0.4\include;$(CONTRIB_PATH)\boost_1_56_0\include;..\fmod\include;..\fmod\api\inc;..\RbxDebug;..\RbxTestHooks;..\Rendering\AppDraw\include;..\Rendering\RbxG3D\include;..\Rendering\g3d\include;..\Rendering\g3d\png;..\App.BulletPhysics;..\Rendering\GfxRender;..\Rendering\GfxBase\include;$(CONTRIB_PATH)\DSBaseClasses\Sources;$(CONTRIB_PATH)\SDK\Include;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtCore;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtGui;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\ActiveQt;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtWebKit;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtNetwork;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtXml;..\ClientShared;..\QTitanRibbon\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.;..\ClientBase;..\Win;..\Base\include;..\Log\include;..\App\include;..\Network;..\Network\raknet\Source;..\Network\include;$(CONTRIB_PATH)\SDL2.0.4\include;$(CONTRIB_PATH)\boost_1_56_0\include;..\fmod\include;..\fmod\api\inc;..\RbxDebug;..\RbxTestHooks;..\Rendering\AppDraw\include;..\Rendering\RbxG3D\include;..\Rendering\g3d\include;..\Rendering\g3d\png;..\App.BulletPhysics;..\Rendering\GfxRender;..\Rendering\GfxBase\include;$(CONTRIB_PATH)\DSBaseClasses\Sources;$(CONTRIB_PATH)\SDK\Include;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtCore;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtGui;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\ActiveQt;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtWebKit;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtNetwork;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtXml;..\ClientShared;..\QTitanRibbon\include</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>BOOST_THREAD_BUILD_LIB;WIN32;NDEBUG;QT_THREAD_SUPPORT;QT_NO_KEYWORDS;QT_DLL;QT_GUI_LIB;QT_CORE_LIB;QT_WEBKIT_LIB;_SECURE_SCL=0;MACONLY_ADVANCED_DOCK_WIDGETS;QT_ANORRL_STUDIO;USE_PCH_HEADERS;_STUDIO_BUILD;ARL_TEST_BUILD;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
@@ -208,7 +208,7 @@ echo placeholder &gt; "$(OutDir)boost.pdb"
     <Link>
       <AdditionalDependencies>$(CONTRIB_PATH)\SDL2.0.4\VisualC\Win32\Release\SDL2.lib;qtmain.lib;QtGui4.lib;QtCore4.lib;QtNetwork4.lib;QtXml4.lib;QtWebKit4.lib;gdi32.lib;comdlg32.lib;oleaut32.lib;imm32.lib;winmm.lib;winspool.lib;ws2_32.lib;ole32.lib;user32.lib;advapi32.lib;msimg32.lib;shell32.lib;kernel32.lib;uuid.lib;wmvcore.lib;$(CONTRIB_PATH)\DSBaseClasses\Lib\strmbase.lib;arlribbon.lib;..\CSG\sgCore\sgCore.lib;zlib.lib;libcurl_a.lib;fmod_vc.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(OutDir)$(ProjectName)Beta.exe</OutputFile>
-      <AdditionalLibraryDirectories>$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\lib;..\fmod\win32\lib;$(CONTRIB_PATH)\SDK\Lib;$(CONTRIB_PATH)\SDL2\VisualC\Win32\Release;$(CONTRIB_PATH)\windows\x86\zlib\zlib-1.2.8\lib;$(CONTRIB_PATH)\windows\x86\curl\curl-7.43.0\lib;$(CONTRIB_PATH)\VMProtectWin;..\QTitanRibbon\roblox_build;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\lib;..\fmod\win32\lib;$(CONTRIB_PATH)\SDK\Lib;$(CONTRIB_PATH)\SDL2\VisualC\Win32\Release;$(CONTRIB_PATH)\windows\x86\zlib\zlib-1.2.8\lib;$(CONTRIB_PATH)\windows\x86\curl\curl-7.43.0\lib;$(CONTRIB_PATH)\VMProtectWin;..\QTitanRibbon\roblox_build;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
       <LargeAddressAware>true</LargeAddressAware>
@@ -219,10 +219,10 @@ echo placeholder &gt; "$(OutDir)boost.pdb"
     </Link>
     <PostBuildEvent>
       <Message>Copy Plugins</Message>
-      <Command>copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qgif4.dll $(ProjectDir)$(OutDir)imageformats\imageformats\
-copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qgif4.pdb $(ProjectDir)$(OutDir)imageformats\imageformats\
-copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qjpeg4.dll $(ProjectDir)$(OutDir)imageformats\imageformats\
-copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qjpeg4.pdb $(ProjectDir)$(OutDir)imageformats\imageformats\
+      <Command>copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qgif4.dll $(ProjectDir)$(OutDir)imageformats\imageformats\
+copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qgif4.pdb $(ProjectDir)$(OutDir)imageformats\imageformats\
+copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qjpeg4.dll $(ProjectDir)$(OutDir)imageformats\imageformats\
+copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qjpeg4.pdb $(ProjectDir)$(OutDir)imageformats\imageformats\
 copy /Y "$(SolutionDir)CSG\sgCore\sgCore.dll" $(ProjectDir)$(OutDir)
 copy /Y "$(SolutionDir)CSG\sgCore\sgCore.pdb" $(ProjectDir)$(OutDir)
 copy /Y "$(SolutionDir)QTitanRibbon\roblox_build\arlribbon.dll" $(ProjectDir)$(OutDir)
@@ -245,7 +245,7 @@ xcopy /E /Y "$(SolutionDir)BuiltInPlugins" "$(ProjectDir)$(OutDir)BuiltInPlugins
       <Optimization>Disabled</Optimization>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <WholeProgramOptimization>false</WholeProgramOptimization>
-      <AdditionalIncludeDirectories>.;..\ClientBase;..\Win;..\Base\include;..\Log\include;..\App\include;..\Network;..\Network\raknet\Source;..\Network\include;$(CONTRIB_PATH)\SDL2.0.4\include;$(CONTRIB_PATH)\boost_1_56_0\include;..\fmod\include;..\fmod\api\inc;..\RbxDebug;..\RbxTestHooks;..\Rendering\AppDraw\include;..\Rendering\RbxG3D\include;..\Rendering\g3d\include;..\Rendering\g3d\png;..\App.BulletPhysics;..\Rendering\GfxBase\include;..\Rendering\GfxRender;$(CONTRIB_PATH)\DSBaseClasses\Sources;$(CONTRIB_PATH)\SDK\Include;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtCore;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtGui;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\ActiveQt;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtWebKit;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtNetwork;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtXml;..\ClientShared;..\QTitanRibbon\include;..\CSG;..\Rendering\GfxCore\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.;..\ClientBase;..\Win;..\Base\include;..\Log\include;..\App\include;..\Network;..\Network\raknet\Source;..\Network\include;$(CONTRIB_PATH)\SDL2.0.4\include;$(CONTRIB_PATH)\boost_1_56_0\include;..\fmod\include;..\fmod\api\inc;..\RbxDebug;..\RbxTestHooks;..\Rendering\AppDraw\include;..\Rendering\RbxG3D\include;..\Rendering\g3d\include;..\Rendering\g3d\png;..\App.BulletPhysics;..\Rendering\GfxBase\include;..\Rendering\GfxRender;$(CONTRIB_PATH)\DSBaseClasses\Sources;$(CONTRIB_PATH)\SDK\Include;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtCore;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtGui;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\ActiveQt;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtWebKit;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtNetwork;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtXml;..\ClientShared;..\QTitanRibbon\include;..\CSG;..\Rendering\GfxCore\include</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>BOOST_THREAD_BUILD_LIB;ARL_STUDIO_BUILD;WIN32;_NOOPT;NDEBUG;QT_THREAD_SUPPORT;QT_NO_KEYWORDS;QT_DLL;QT_GUI_LIB;QT_CORE_LIB;QT_WEBKIT_LIB;_SECURE_SCL=0;MACONLY_ADVANCED_DOCK_WIDGETS;QT_ANORRL_STUDIO;USE_PCH_HEADERS;_STUDIO_BUILD;Q_COMPILER_RVALUE_REFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessSuppressLineNumbers>false</PreprocessSuppressLineNumbers>
       <MinimalRebuild>true</MinimalRebuild>
@@ -263,7 +263,7 @@ xcopy /E /Y "$(SolutionDir)BuiltInPlugins" "$(ProjectDir)$(OutDir)BuiltInPlugins
       <AdditionalDependencies>$(CONTRIB_PATH)\SDL2.0.4\VisualC\Win32\Release\SDL2.lib;qtmain.lib;QtGui4.lib;QtCore4.lib;QtNetwork4.lib;fmod_vc.lib;QtXml4.lib;QtWebKit4.lib;gdi32.lib;comdlg32.lib;oleaut32.lib;imm32.lib;winmm.lib;winspool.lib;ws2_32.lib;ole32.lib;user32.lib;advapi32.lib;msimg32.lib;shell32.lib;kernel32.lib;uuid.lib;wmvcore.lib;$(CONTRIB_PATH)\DSBaseClasses\Lib\strmbase.lib;arlribbon.lib;..\CSG\sgCore\sgCore.lib;zlib.lib;libcurl_a.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ShowProgress>LinkVerboseLib</ShowProgress>
       <OutputFile>$(OutDir)$(ProjectName)Beta.exe</OutputFile>
-      <AdditionalLibraryDirectories>$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\lib;..\fmod\win32\lib;$(CONTRIB_PATH)\SDK\Lib;$(CONTRIB_PATH)\SDL2\VisualC\Win32\Release;$(CONTRIB_PATH)\windows\x86\zlib\zlib-1.2.8\lib;$(CONTRIB_PATH)\windows\x86\curl\curl-7.43.0\lib;$(CONTRIB_PATH)\VMProtectWin_2.13;..\QTitanRibbon\roblox_build;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\lib;..\fmod\win32\lib;$(CONTRIB_PATH)\SDK\Lib;$(CONTRIB_PATH)\SDL2\VisualC\Win32\Release;$(CONTRIB_PATH)\windows\x86\zlib\zlib-1.2.8\lib;$(CONTRIB_PATH)\windows\x86\curl\curl-7.43.0\lib;$(CONTRIB_PATH)\VMProtectWin_2.13;..\QTitanRibbon\roblox_build;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
       <OptimizeReferences />
@@ -274,10 +274,10 @@ xcopy /E /Y "$(SolutionDir)BuiltInPlugins" "$(ProjectDir)$(OutDir)BuiltInPlugins
     </Link>
     <PostBuildEvent>
       <Message>Copy Plugins</Message>
-      <Command>copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qgif4.dll $(ProjectDir)$(OutDir)imageformats\imageformats\
-copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qgif4.pdb $(ProjectDir)$(OutDir)imageformats\imageformats\
-copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qjpeg4.dll $(ProjectDir)$(OutDir)imageformats\imageformats\
-copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qjpeg4.pdb $(ProjectDir)$(OutDir)imageformats\imageformats\
+      <Command>copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qgif4.dll $(ProjectDir)$(OutDir)imageformats\imageformats\
+copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qgif4.pdb $(ProjectDir)$(OutDir)imageformats\imageformats\
+copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qjpeg4.dll $(ProjectDir)$(OutDir)imageformats\imageformats\
+copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qjpeg4.pdb $(ProjectDir)$(OutDir)imageformats\imageformats\
 copy /Y "$(SolutionDir)CSG\sgCore\sgCore.dll" $(ProjectDir)$(OutDir)
 copy /Y "$(SolutionDir)CSG\sgCore\sgCore.pdb" $(ProjectDir)$(OutDir)
 copy /Y "$(SolutionDir)QTitanRibbon\roblox_build\arlribbon.dll" $(ProjectDir)$(OutDir)
@@ -305,7 +305,7 @@ xcopy /E /Y "$(SolutionDir)BuiltInPlugins" "$(ProjectDir)$(OutDir)BuiltInPlugins
       <Optimization>Disabled</Optimization>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <WholeProgramOptimization>false</WholeProgramOptimization>
-      <AdditionalIncludeDirectories>.;..\ClientBase;..\Win;..\Base\include;..\Log\include;..\App\include;..\Network;..\Network\raknet\Source;..\Network\include;$(CONTRIB_PATH)\SDL2.0.4\include;$(CONTRIB_PATH)\boost_1_56_0\include;..\fmod\include;..\fmod\api\inc;..\RbxDebug;..\RbxTestHooks;..\Rendering\AppDraw\include;..\Rendering\RbxG3D\include;..\Rendering\g3d\include;..\Rendering\g3d\png;..\App.BulletPhysics;..\Rendering\GfxBase\include;..\Rendering\GfxRender;$(CONTRIB_PATH)\DSBaseClasses\Sources;$(CONTRIB_PATH)\SDK\Include;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtCore;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtGui;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\ActiveQt;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtWebKit;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtNetwork;$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\include\QtXml;..\ClientShared;..\QTitanRibbon\include;..\CSG;..\Rendering\GfxCore\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.;..\ClientBase;..\Win;..\Base\include;..\Log\include;..\App\include;..\Network;..\Network\raknet\Source;..\Network\include;$(CONTRIB_PATH)\SDL2.0.4\include;$(CONTRIB_PATH)\boost_1_56_0\include;..\fmod\include;..\fmod\api\inc;..\RbxDebug;..\RbxTestHooks;..\Rendering\AppDraw\include;..\Rendering\RbxG3D\include;..\Rendering\g3d\include;..\Rendering\g3d\png;..\App.BulletPhysics;..\Rendering\GfxBase\include;..\Rendering\GfxRender;$(CONTRIB_PATH)\DSBaseClasses\Sources;$(CONTRIB_PATH)\SDK\Include;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtCore;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtGui;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\ActiveQt;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtWebKit;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtNetwork;$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\include\QtXml;..\ClientShared;..\QTitanRibbon\include;..\CSG;..\Rendering\GfxCore\include</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>BOOST_THREAD_BUILD_LIB;ARL_STUDIO_BUILD;WIN32;_DEBUG;QT_THREAD_SUPPORT;QT_NO_KEYWORDS;QT_DLL;QT_GUI_LIB;QT_CORE_LIB;QT_WEBKIT_LIB;_SECURE_SCL=0;MACONLY_ADVANCED_DOCK_WIDGETS;QT_ANORRL_STUDIO;USE_PCH_HEADERS;_STUDIO_BUILD;Q_COMPILER_RVALUE_REFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessSuppressLineNumbers>false</PreprocessSuppressLineNumbers>
       <MinimalRebuild>true</MinimalRebuild>
@@ -322,7 +322,7 @@ xcopy /E /Y "$(SolutionDir)BuiltInPlugins" "$(ProjectDir)$(OutDir)BuiltInPlugins
       <AdditionalDependencies>$(CONTRIB_PATH)\SDL2.0.4\VisualC\Win32\Release\SDL2.lib;qtmaind.lib;QtGuid4.lib;QtCored4.lib;QtNetworkd4.lib;QtXmld4.lib;QtWebKitd4.lib;gdi32.lib;comdlg32.lib;oleaut32.lib;imm32.lib;winmm.lib;winspool.lib;ws2_32.lib;ole32.lib;user32.lib;advapi32.lib;msimg32.lib;shell32.lib;kernel32.lib;uuid.lib;wmvcore.lib;$(CONTRIB_PATH)\DSBaseClasses\Lib\strmbasd.lib;qtnribbond3.lib;..\CSG\sgCore\sgCore.lib;zlib.lib;libcurl_a.lib;fmod_vc.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ShowProgress>LinkVerboseLib</ShowProgress>
       <OutputFile>$(OutDir)$(ProjectName)Beta.exe</OutputFile>
-      <AdditionalLibraryDirectories>$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\lib;..\fmod\win32\lib;$(CONTRIB_PATH)\SDK\Lib;$(CONTRIB_PATH)\SDL2.0.4\VisualC\Win32\Release;$(CONTRIB_PATH)\windows\x86\zlib\zlib-1.2.8\lib;$(CONTRIB_PATH)\windows\x86\curl\curl-7.43.0\lib;$(CONTRIB_PATH)\VMProtectWin_2.13;..\QTitanRibbon\roblox_build;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\lib;..\fmod\win32\lib;$(CONTRIB_PATH)\SDK\Lib;$(CONTRIB_PATH)\SDL2.0.4\VisualC\Win32\Release;$(CONTRIB_PATH)\windows\x86\zlib\zlib-1.2.8\lib;$(CONTRIB_PATH)\windows\x86\curl\curl-7.43.0\lib;$(CONTRIB_PATH)\VMProtectWin_2.13;..\QTitanRibbon\roblox_build;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
       <OptimizeReferences>
@@ -335,10 +335,10 @@ xcopy /E /Y "$(SolutionDir)BuiltInPlugins" "$(ProjectDir)$(OutDir)BuiltInPlugins
     </Link>
     <PostBuildEvent>
       <Message>Copy Plugins</Message>
-      <Command>copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qgifd4.dll $(ProjectDir)$(OutDir)imageformats\imageformats\
-copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qgifd4.pdb $(ProjectDir)$(OutDir)imageformats\imageformats\
-copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qjpegd4.dll $(ProjectDir)$(OutDir)imageformats\imageformats\
-copy /Y $(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\plugins\imageformats\qjpegd4.pdb $(ProjectDir)$(OutDir)imageformats\imageformats\
+      <Command>copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qgifd4.dll $(ProjectDir)$(OutDir)imageformats\imageformats\
+copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qgifd4.pdb $(ProjectDir)$(OutDir)imageformats\imageformats\
+copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qjpegd4.dll $(ProjectDir)$(OutDir)imageformats\imageformats\
+copy /Y $(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\plugins\imageformats\qjpegd4.pdb $(ProjectDir)$(OutDir)imageformats\imageformats\
 copy /Y "$(SolutionDir)CSG\sgCore\sgCore.dll" $(ProjectDir)$(OutDir)
 copy /Y "$(SolutionDir)CSG\sgCore\sgCore.pdb" $(ProjectDir)$(OutDir)
 copy /Y "$(SolutionDir)QTitanRibbon\roblox_build\arlribbond.dll" $(ProjectDir)$(OutDir)
@@ -690,94 +690,97 @@ xcopy /E /Y "$(SolutionDir)BuiltInPlugins" "$(ProjectDir)$(OutDir)BuiltInPlugins
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseTest|Win32'">true</ExcludedFromBuild>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</DeploymentContent>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\phonond4.dll">
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\bin\phonond4.dll">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='NoOpt|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseTest|Win32'">true</ExcludedFromBuild>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\phonond4.pdb">
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\bin\phonond4.pdb">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='NoOpt|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseTest|Win32'">true</ExcludedFromBuild>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtCored4.dll">
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\bin\QtCored4.dll">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='NoOpt|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseTest|Win32'">true</ExcludedFromBuild>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtCored4.pdb">
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\bin\QtCored4.pdb">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='NoOpt|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseTest|Win32'">true</ExcludedFromBuild>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtGuid4.dll">
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\bin\QtGuid4.dll">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='NoOpt|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseTest|Win32'">true</ExcludedFromBuild>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtGuid4.pdb">
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\bin\QtGuid4.pdb">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='NoOpt|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseTest|Win32'">true</ExcludedFromBuild>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtNetworkd4.dll">
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\bin\QtNetworkd4.dll">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='NoOpt|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseTest|Win32'">true</ExcludedFromBuild>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtNetworkd4.pdb">
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\bin\QtNetworkd4.pdb">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='NoOpt|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseTest|Win32'">true</ExcludedFromBuild>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtWebKitd4.dll">
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\bin\QtWebKitd4.dll">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='NoOpt|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseTest|Win32'">true</ExcludedFromBuild>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtWebKitd4.pdb">
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\bin\QtWebKitd4.pdb">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='NoOpt|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseTest|Win32'">true</ExcludedFromBuild>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtXmld4.dll">
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\bin\QtXmld4.dll">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='NoOpt|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseTest|Win32'">true</ExcludedFromBuild>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtXmld4.pdb">
+    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\5.5\msvc2012\bin\QtXmld4.pdb">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='NoOpt|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseTest|Win32'">true</ExcludedFromBuild>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\phonon4.dll">
+    <PublishDLLDependency Include="..\..\Library\windows\x86\Qt\5.5\msvc2012\bin\Qt5WebKitWidgets.dll">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtCore4.dll">
+    <PublishDLLDependency Include="..\..\Library\windows\x86\Qt\5.5\msvc2012\bin\Qt5Widgets.dll">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtGui4.dll">
+    <PublishDLLDependency Include="..\..\Library\windows\x86\Qt\5.5\msvc2012\bin\Qt5Core.dll">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtNetwork4.dll">
+    <PublishDLLDependency Include="..\..\Library\windows\x86\Qt\5.5\msvc2012\bin\Qt5Gui.dll">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtWebKit4.dll">
+    <PublishDLLDependency Include="..\..\Library\windows\x86\Qt\5.5\msvc2012\bin\Qt5Network.dll">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
     </PublishDLLDependency>
-    <PublishDLLDependency Include="$(CONTRIB_PATH)\windows\x86\Qt\4.8.5\msvc2012\bin\QtXml4.dll">
+    <PublishDLLDependency Include="..\..\Library\windows\x86\Qt\5.5\msvc2012\bin\Qt5WebKit.dll">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+    </PublishDLLDependency>
+    <PublishDLLDependency Include="..\..\Library\windows\x86\Qt\5.5\msvc2012\bin\Qt5Xml.dll">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
     </PublishDLLDependency>
   </ItemGroup>

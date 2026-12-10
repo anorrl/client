@@ -8,7 +8,9 @@
 
 #include <QGridLayout>
 #include <QLabel>
+#include <QDialog>
 #include <QPushButton>
+#include <QLineEdit>
 
 #include "ANORRLSettings.h"
 #include "AuthenticationHelper.h"

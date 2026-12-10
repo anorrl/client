@@ -25,7 +25,8 @@
 **
 ****************************************************************************/
 #include <QApplication>
-#include <QDesktopWidget>
+#include <QScreen>
+#include <QGuiApplication>
 #include <QMainWindow>
 #include <QStyleOption>
 #include <QPainter>
@@ -62,6 +63,11 @@
 #endif // Q_OS_WIN
 
 using namespace Qtitan;
+
+static void qtnInitRibbonResources()
+{
+    Q_INIT_RESOURCE(QtnRibbonResources);
+}
 
 const QString strCustomizeQAToolBar = QString("customizeQAToolBar");
 
@@ -156,7 +162,7 @@ void RibbonBarPrivate::layoutRibbon()
         parent->setUpdatesEnabled(false);
 
     QStyleOption opt;
-    opt.init(&p);
+    opt.initFrom(&p);
 
     bool saveRibbonBarVisible = m_ribbonBarVisible;
     m_ribbonBarVisible = true;
@@ -900,7 +906,7 @@ void RibbonBarPrivate::currentChanged(int index)
                 QWidget* activePopup = qobject_cast<RibbonPage*>(QApplication::activePopupWidget());
 
                 QStyleOption opt;
-                opt.init(page);
+                opt.initFrom(page);
 
                 const int vmargin = p.style()->pixelMetric(QStyle::PM_MenuBarVMargin, &opt, &p);
                 int heightGroup = maxHeightPages();
@@ -912,7 +918,7 @@ void RibbonBarPrivate::currentChanged(int index)
                 rect.setTop(m_rcTabBar.top());
                 rect.setBottom(m_rcTabBar.bottom());
 
-                QRect screen = QApplication::desktop()->availableGeometry(&p);
+                QRect screen = (QGuiApplication::primaryScreen() ? QGuiApplication::primaryScreen()->availableGeometry() : QRect());
                 int h = height;
                 if (p.mapToGlobal(QPoint(0, rect.bottom())).y() + h <= screen.height()) 
                     pnt = p.mapToGlobal(rect.bottomLeft());
@@ -1262,7 +1268,7 @@ void RibbonBarPrivate::showKeyTips(QWidget* w)
             if (keyTipWidget->getStringTip().length() > 1)
                 continue;
 
-            QChar chAccel = 0;
+            QChar chAccel = QChar(0);
             QString strCaption = keyTipWidget->getCaption();
             for (int n = 0; n < strCaption.length() - 1; n++)
             {
@@ -1519,7 +1525,7 @@ void RibbonBarPrivate::createWidgetKeyTips(RibbonGroup* group, QWidget* widget, 
     uint align = RibbonKeyTip::AlignTipTop;
 
     QStyleOption opt;
-    opt.init(&p);
+    opt.initFrom(&p);
 
     QRect rcGroup = group->rect();
     rcGroup.translate(group->mapToGlobal(rcGroup.topLeft()));
@@ -1766,7 +1772,7 @@ bool RibbonBarPrivate::pressTipCharEvent(const QKeyEvent* key)
                                 m_levels.clear();
 
                             if (!showMenu)
-                                absButton->animateClick(0);
+                                absButton->animateClick();
                         }
                         return false;
                     }
@@ -1942,6 +1948,7 @@ void RibbonBarPrivate::toggledMinimized()
 RibbonBar::RibbonBar(QWidget* parent)
     : QMenuBar(parent)
 {
+    qtnInitRibbonResources();
     QTN_INIT_PRIVATE(RibbonBar);
     QTN_D(RibbonBar);
     d.init();
@@ -2664,7 +2671,7 @@ void RibbonBar::paintEvent(QPaintEvent* event)
     p.setClipRect(rectEvent);
 
     StyleOptionRibbon opt;
-    opt.init(this);
+    opt.initFrom(this);
     opt.frameHelper = d.m_frameHelper;
     opt.rectTabBar = d.m_rcTabBar;
     opt.minimized = d.m_minimized;
@@ -2838,12 +2845,16 @@ void RibbonBar::wheelEvent(QWheelEvent* event)
     if (!isMaximized())
         return;
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    QPoint pos = event->position().toPoint();
+#else
     QPoint pos = event->pos();
+#endif
 
     if (!geometry().contains(pos))
         return;
 
-    d.m_tabBar->currentNextTab(event->delta() < 0);
+    d.m_tabBar->currentNextTab(event->angleDelta().y() < 0);
 }
 
 #ifdef CUSTOMIZE_V4_WORK
@@ -2903,7 +2914,7 @@ int RibbonBar::heightForWidth(int) const
 
 QSize RibbonBar::sizeHint() const
 {
-    return QSize(rect().width(), heightForWidth(0)).expandedTo(QApplication::globalStrut());
+    return QSize(rect().width(), heightForWidth(0)).expandedTo(QSize(0, 0));
 }
 
 #ifdef Q_OS_WIN

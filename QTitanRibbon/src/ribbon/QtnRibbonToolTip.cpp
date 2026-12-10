@@ -25,7 +25,8 @@
 **
 ****************************************************************************/
 #include <qapplication.h>
-#include <qdesktopwidget.h>
+#include <QScreen>
+#include <QGuiApplication>
 #include <qhash.h>
 #include <qstyle.h>
 #include <QIcon>
@@ -142,7 +143,8 @@ RibbonToolTip::RibbonToolTip(const QString& title, const QString& text, const QI
         d.m_label->setPalette(QToolTip::palette());
         d.m_label->setFont(QToolTip::font());
         d.m_label->ensurePolished();
-        d.m_label->setMargin(1 + style()->pixelMetric(QStyle::PM_ToolTipLabelFrameWidth, 0, this));
+        int fw = 1 + style()->pixelMetric(QStyle::PM_ToolTipLabelFrameWidth, 0, this);
+        d.m_label->setContentsMargins(fw, fw, fw, fw);
         d.m_label->setFrameStyle(QFrame::NoFrame);
     }
 
@@ -154,7 +156,8 @@ RibbonToolTip::RibbonToolTip(const QString& title, const QString& text, const QI
     setPalette(QToolTip::palette());
     setFont(QToolTip::font());
     ensurePolished();
-    setMargin(1 + style()->pixelMetric(QStyle::PM_ToolTipLabelFrameWidth, 0, this));
+    int fw = 1 + style()->pixelMetric(QStyle::PM_ToolTipLabelFrameWidth, 0, this);
+    setContentsMargins(fw, fw, fw, fw);
     setFrameStyle(QFrame::NoFrame);
     qApp->installEventFilter(this);
     setWindowOpacity(style()->styleHint(QStyle::SH_ToolTipLabel_Opacity, 0, this) / 255.0);
@@ -411,7 +414,7 @@ QSize RibbonToolTip::sizeHint() const
 		/* 
 		int w = fm.averageCharWidth() * 80;
 		QRect rcTitle = fm.boundingRect(0, 0, w, 2000, flags | Qt::TextSingleLine, d.m_textTitle);
-		szTitle = QSize(rcTitle.width() + fm.width(QLatin1Char('x'))*2 + 4, rcTitle.height() + 20);
+		szTitle = QSize(rcTitle.width() + fm.horizontalAdvance(QLatin1Char('x'))*2 + 4, rcTitle.height() + 20);
 		*/
 
 		// END ROBLOX CHANGES
@@ -476,7 +479,7 @@ void RibbonToolTip::paintEvent(QPaintEvent* event)
     drawFrame(&p);
 
     QStyleOptionFrame opt;
-    opt.init(this);
+    opt.initFrom(this);
     p.drawPrimitive(QStyle::PE_PanelTipLabel, opt);
     
     QRect rc = contentsRect();
@@ -544,7 +547,7 @@ void RibbonToolTip::resizeEvent(QResizeEvent* event)
 {
     QStyleHintReturnMask frameMask;
     QStyleOption option;
-    option.init(this);
+    option.initFrom(this);
     if (style()->styleHint(QStyle::SH_ToolTip_Mask, &option, this, &frameMask))
         setMask(frameMask.region);
 
@@ -632,15 +635,18 @@ bool RibbonToolTip::eventFilter(QObject *o, QEvent* event)
 
 int RibbonToolTip::getTipScreen(const QPoint& pos, QWidget* w)
 {
-    if (QApplication::desktop()->isVirtualDesktop())
-        return QApplication::desktop()->screenNumber(pos);
-    else
-        return QApplication::desktop()->screenNumber(w);
+    Q_UNUSED(w);
+    QScreen* scr = Qtitan::qtnScreenAt(pos);
+    int idx = scr ? QGuiApplication::screens().indexOf(scr) : 0;
+    return idx >= 0 ? idx : 0;
 }
 
 void RibbonToolTip::placeTip(const QPoint& pos, QWidget* w)
 {
-    QRect screen = QApplication::desktop()->screenGeometry(getTipScreen(pos, w));
+    Q_UNUSED(w);
+    QScreen* scr = Qtitan::qtnScreenAt(pos);
+    if (!scr) scr = QGuiApplication::primaryScreen();
+    QRect screen = scr ? scr->geometry() : QRect();
 
     QPoint p = pos;
     if (p.x() + this->width() > screen.x() + screen.width())
@@ -860,7 +866,7 @@ void RibbonKeyTip::paintEvent(QPaintEvent* event)
 
     QPainter p(this);
     QStyleOption opt;
-    opt.init(this);
+    opt.initFrom(this);
 
     if (d.enabled_)
         opt.state |= QStyle::State_Enabled;

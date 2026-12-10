@@ -60,7 +60,7 @@ void PopupDrawHelper::polish(QWidget* widget)
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
     QCommonStyle::polish(widget);
 #else
-    QWindowsStyle::polish(widget);
+    QProxyStyle::polish(widget);
 #endif
 }
 
@@ -69,7 +69,7 @@ QRect PopupDrawHelper::subControlRect(ComplexControl control, const QStyleOption
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
     QRect rect = QCommonStyle::subControlRect(control, opt, subControl, widget);
 #else
-    QRect rect = QWindowsStyle::subControlRect(control, opt, subControl, widget);
+    QRect rect = QProxyStyle::subControlRect(control, opt, subControl, widget);
 #endif
 
     switch (control) 
@@ -134,7 +134,7 @@ QRect PopupDrawHelper::subControlRect(ComplexControl control, const QStyleOption
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
             return QCommonStyle::subControlRect(control, opt, subControl, widget);
 #else
-            return QWindowsStyle::subControlRect(control, opt, subControl, widget);
+            return QProxyStyle::subControlRect(control, opt, subControl, widget);
 #endif
     }
 
@@ -158,7 +158,7 @@ int PopupDrawHelper::pixelMetric(PixelMetric metric, const QStyleOption* option,
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
                 value = QCommonStyle::pixelMetric(metric);
 #else
-                value = QWindowsStyle::pixelMetric(metric);
+                value = QProxyStyle::pixelMetric(metric);
 #endif
     }
     return value;
@@ -181,7 +181,7 @@ QStyle::SubControl PopupDrawHelper::hitTestComplexControl(ComplexControl control
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
             ret = QCommonStyle::hitTestComplexControl(control, opt, pt, widget);
 #else
-            ret = QWindowsStyle::hitTestComplexControl(control, opt, pt, widget);
+            ret = QProxyStyle::hitTestComplexControl(control, opt, pt, widget);
 #endif
     }
     return ret;
@@ -261,7 +261,7 @@ void PopupDrawHelper::drawComplexControl(ComplexControl cc, const QStyleOptionCo
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
             QCommonStyle::drawComplexControl(cc, opt, p, widget);
 #else
-            QWindowsStyle::drawComplexControl(cc, opt, p, widget);
+            QProxyStyle::drawComplexControl(cc, opt, p, widget);
 #endif
     }
 }
@@ -275,19 +275,19 @@ void PopupDrawHelper::drawPrimitive(PrimitiveElement element, const QStyleOption
             {
                 QRect rect = option->rect;
                 int titleBarHeight = proxy()->pixelMetric(PM_TitleBarHeight, 0, 0);
-                p->fillRect(rect, /*optFrame->palette*/m_palBackground.background().color());
+                p->fillRect(rect, /*optFrame->palette*/m_palBackground.window().color());
                 rect.adjust(3, titleBarHeight, -3, -3);
-                p->fillRect(rect, /*optFrame->palette*/m_palBackground.foreground().color());
+                p->fillRect(rect, /*optFrame->palette*/m_palBackground.windowText().color());
                 rect.adjust(optFrame->lineWidth, optFrame->lineWidth, -optFrame->lineWidth, -optFrame->lineWidth); 
                 rect.setBottom(rect.top() + 30);
-                DrawHelpers::drawGradientFill(*p, rect, /*optFrame->palette*/m_palBackground.foreground().color().dark(111), /*optFrame->palette*/m_palBackground.foreground().color(), true);
+                DrawHelpers::drawGradientFill(*p, rect, /*optFrame->palette*/m_palBackground.windowText().color().darker(111), /*optFrame->palette*/m_palBackground.windowText().color(), true);
                 break;
             }
         default:
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
             QCommonStyle::drawPrimitive(element, option, p, widget);
 #else
-            QWindowsStyle::drawPrimitive(element, option, p, widget);
+            QProxyStyle::drawPrimitive(element, option, p, widget);
 #endif
     }
 }
@@ -296,8 +296,8 @@ void PopupDrawHelper::refreshPalette()
 {
     m_fontBold = true;
     m_clrText = QColor(255, 255, 255);
-    m_palBackground.setColor(QPalette::Background, QColor(116, 116, 116));
-    m_palBackground.setColor(QPalette::Foreground, QColor(255, 255, 255));
+    m_palBackground.setColor(QPalette::Window, QColor(116, 116, 116));
+    m_palBackground.setColor(QPalette::WindowText, QColor(255, 255, 255));
 }
 
 
@@ -341,7 +341,7 @@ void PopupOffice2000DrawHelper::drawPrimitive(PrimitiveElement element, const QS
             if (const QStyleOptionFrame* optFrame = qstyleoption_cast<const QStyleOptionFrame*>(option)) 
             {
                 QRect rect = optFrame->rect;
-                DrawHelpers::drawGradientFill(*p, rect, m_palBackground.background().color(), m_palBackground.background().color(), true);
+                DrawHelpers::drawGradientFill(*p, rect, m_palBackground.window().color(), m_palBackground.window().color(), true);
                 DrawHelpers::draw3DRect(*p, m_palFrame.shadow().color(), m_palFrame.shadow().color(), 
                     rect.x(), rect.y(), rect.width()-1, rect.height()-1, false);
 
@@ -370,7 +370,7 @@ void PopupOffice2000DrawHelper::drawPrimitive(PrimitiveElement element, const QS
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
             QCommonStyle::drawPrimitive(element, option, p, widget);
 #else
-            QWindowsStyle::drawPrimitive(element, option, p, widget);
+            QProxyStyle::drawPrimitive(element, option, p, widget);
 #endif
     }
 }
@@ -476,7 +476,7 @@ QRect PopupOffice2003DrawHelper::subControlRect(ComplexControl control, const QS
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
         return QCommonStyle::subControlRect(control, option, subControl, widget);
 #else
-        return QWindowsStyle::subControlRect(control, option, subControl, widget);
+        return QProxyStyle::subControlRect(control, option, subControl, widget);
 #endif
     }
 

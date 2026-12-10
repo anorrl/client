@@ -30,9 +30,45 @@
 #define QTITAN_DEF_H
 
 #include <QtCore/QProcess>
+#include <QtGui/QFontMetrics>
+#include <QtGui/QGuiApplication>
+#include <QtGui/QScreen>
 
 namespace Qtitan
 {
+    inline int qtnTextWidth(const QFontMetrics& fm, const QString& text)
+    {
+#if QT_VERSION >= QT_VERSION_CHECK(5, 11, 0)
+        return fm.horizontalAdvance(text);
+#else
+        return fm.width(text);
+#endif
+    }
+
+    inline int qtnTextWidth(const QFontMetrics& fm, QChar ch)
+    {
+#if QT_VERSION >= QT_VERSION_CHECK(5, 11, 0)
+        return fm.horizontalAdvance(ch);
+#else
+        return fm.width(ch);
+#endif
+    }
+
+    inline QScreen* qtnScreenAt(const QPoint& pos)
+    {
+#if QT_VERSION >= QT_VERSION_CHECK(5, 10, 0)
+        return QGuiApplication::screenAt(pos);
+#else
+        const QList<QScreen*> screens = QGuiApplication::screens();
+        for (QScreen* screen : screens)
+        {
+            if (screen && screen->geometry().contains(pos))
+                return screen;
+        }
+        return QGuiApplication::primaryScreen();
+#endif
+    }
+
     #ifndef QTITAN_LIBRARY_STATIC
     #ifdef QTITAN_LIBRARY
     #define QTITAN_EXPORT Q_DECL_EXPORT

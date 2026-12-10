@@ -1,3 +1,5 @@
+#include <QActionGroup>
+#include <QPainterPath>
 /****************************************************************************
 **
 ** Qtitan Library by Developer Machines (Microsoft-Ribbon implementation for Qt.C++)
@@ -27,11 +29,9 @@
 #include <QApplication>
 #include <QPaintEvent>
 #include <QPainter>
-#include <QPainterPath>
 #include <QStyleOption>
 #include <QFileInfo>
 #include <QColor>
-#include <QActionGroup>
 #include <QKeySequence>
 #include <qevent.h>
 
@@ -147,7 +147,7 @@ QSize RibbonSystemButton::sizeHint() const
     QSize sz = QToolButton::sizeHint();
 
     const int heightTabs = style()->pixelMetric((QStyle::PixelMetric)RibbonStyle::PM_RibbonTabsHeight, 0, 0) - 2;
-    return QSize(sz.width() + 24, heightTabs).expandedTo(QSize(0,0));
+    return QSize(sz.width() + 24, heightTabs).expandedTo(QSize(0, 0));
 }
 
 /*! \reimp */
@@ -442,7 +442,11 @@ void RibbonSystemPopupBar::paintEvent(QPaintEvent* event)
     menuOpt.state = QStyle::State_None;
     menuOpt.checkType = QStyleOptionMenuItem::NotCheckable;
     menuOpt.maxIconWidth = 0;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    menuOpt.reservedShortcutWidth = 0;
+#else
     menuOpt.tabWidth = 0;
+#endif
     style()->drawPrimitive( QStyle::PE_FrameMenu, &menuOpt, &p, this);
     
     QList<QAction*> actionList = actions();
@@ -880,7 +884,11 @@ void RibbonPageSystemRecentFileListPrivate::initStyleOption(QStyleOptionMenuItem
     }
 
     option->text = textAndAccel;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    option->reservedShortcutWidth = 0;
+#else
     option->tabWidth = 0;
+#endif
     option->maxIconWidth = 0;
     option->menuRect = p.rect();
 }
@@ -1051,12 +1059,7 @@ void RibbonPageSystemRecentFileList::mouseReleaseEvent(QMouseEvent* event)
 /*! \reimp */
 void RibbonPageSystemRecentFileList::enterEvent(QEvent* event)
 {
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-    QEnterEvent* enterEvent = static_cast<QEnterEvent*>(event);
-    RibbonPageSystemPopupListCaption::enterEvent(enterEvent);
-#else
     RibbonPageSystemPopupListCaption::enterEvent(event);
-#endif
 
     QEvent leaveEvent(QEvent::Leave);
     QApplication::sendEvent(parentWidget(), &leaveEvent);
@@ -1347,7 +1350,11 @@ void RibbonPageSystemPopup::paintEvent(QPaintEvent* event)
     menuOpt.state = QStyle::State_None;
     menuOpt.checkType = QStyleOptionMenuItem::NotCheckable;
     menuOpt.maxIconWidth = 0;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    menuOpt.reservedShortcutWidth = 0;
+#else
     menuOpt.tabWidth = 0;
+#endif
     menuOpt.text = d.m_caption;
     style()->drawPrimitive(QStyle::PE_FrameMenu, &menuOpt, &p, this );
 

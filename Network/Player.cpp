@@ -939,7 +939,8 @@ void Player::setTeam(Team* value)
 {
 	Players* players = ServiceProvider::find<Players>(this);
 	if (!players || getParent() != players)
-		throw ARL::runtime_error("Failed to set %s's team because the player left the game", getName().c_str());
+		return;
+		//throw ARL::runtime_error("Failed to set %s's team because the player left the game", getName().c_str());
 
 	bool makeNeutral = false;
 

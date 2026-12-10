@@ -960,7 +960,7 @@ void RibbonPage::paintEvent(QPaintEvent* event)
     {
         QPainter p(this);
         StyleOptionRibbon opt;
-        opt.init(this);
+        opt.initFrom(this);
         style()->drawControl((QStyle::ControlElement)RibbonStyle::CE_RibbonGroups, &opt, &p, this->parentWidget());
     }
 }

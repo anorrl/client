@@ -99,6 +99,8 @@ namespace ARL
                     return "ANORRLPlayerLauncher.exe";
                 case ProjectType.STUDIO:
                     return "ANORRLStudioLauncher.exe";
+                case ProjectType.WEBSERVICE:
+                    return "ANORRLACCLauncher.exe";
                 default:
                     throw new Exception();
             }
@@ -197,6 +199,15 @@ namespace ARL
             };
             if(type == ProjectType.STUDIO)
                 paths.Add(GetPath("ANORRLStudioRibbon.xml"));
+            if (type == ProjectType.WEBSERVICE)
+            {
+                paths.Clear();
+                paths = new List<string>(){
+                    GetPath(@"ssl\cacert.pem"),
+                    GetExePath(type),
+                };
+            }
+                
 
             CreateZipFromFiles(GetZipFromType(type), paths.ToArray(), GetPath()); 
         }

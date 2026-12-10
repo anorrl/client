@@ -79,7 +79,8 @@ namespace ARL
                     Utils.CreateZipFromFiles("imageformats.zip", Directory.GetFiles(path + "imageformats", "*.*", SearchOption.AllDirectories), path + "imageformats");
                 }
 
-                File.Copy(installerExePath, Utils.GetDeployPath(Path.GetFileName(installerExePath)));
+                if(projectType != ProjectType.WEBSERVICE)
+                    File.Copy(installerExePath, Utils.GetDeployPath(Path.GetFileName(installerExePath)));
 
                 if(projectType == ProjectType.PLAYER) { 
                     Utils.CreateZipFromFiles(
@@ -163,7 +164,8 @@ namespace ARL
             //tils.CreateZipFromFiles("Libraries.zip", Directory.GetFiles(path, "*.dll"), path);
 
             AddBuildFileToManifest(Utils.GetAppFromType(type) + ".exe");
-            AddBuildFileToManifest("ReflectionMetadata.xml");
+            if(type != ProjectType.WEBSERVICE)
+                AddBuildFileToManifest("ReflectionMetadata.xml");
             AddBuildFileToManifest("ssl\\cacert.pem");
             AddBuildFolderToManifest("", "*.dll", SearchOption.TopDirectoryOnly);
 

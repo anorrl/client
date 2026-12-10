@@ -685,14 +685,13 @@ local function CreatePlayerChatMessage(settings, playerChatType, sendingPlayer, 
 	local function CreateMessageGuiElement()
 		local fontSize = this:GetMessageFontSize(this.Settings)
 		
-		local font = this.Settings.Font
-		if this.ReceivingPlayer then
+		local font = this.Settings.Font		
+		if this.SendingPlayer == Player and this.ReceivingPlayer then
 			font = this.ReceivingPlayer.ChatFont
-		end
-		if this.SendingPlayer == Player then
+		else
 			font = this.SendingPlayer.ChatFont
 		end
-		
+
 		local toMesasgeDisplayText = "To "
 		local toMessageSize = Util.GetStringTextBounds(toMesasgeDisplayText, this.Settings.Font, fontSize)
 		local fromMesasgeDisplayText = "From "

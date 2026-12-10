@@ -6,6 +6,7 @@
 #include "FileSystem.h"
 #include "format_string.h"
 
+#include <boost/filesystem.hpp>
 
 #include "AtlPath.h"
 #include "atlutil.h"
@@ -68,7 +69,7 @@ const wchar_t *BootstrapperACCService::GetBootstrapperMutexName() const
 
 const wchar_t* BootstrapperACCService::GetFriendlyName() const
 {
-    return _T("RCC Service");
+    return _T("ACC Service");
 }
 
 bool BootstrapperACCService::ProcessArg(wchar_t** args, int &pos, int count)
@@ -78,7 +79,7 @@ bool BootstrapperACCService::ProcessArg(wchar_t** args, int &pos, int count)
 
 std::wstring BootstrapperACCService::programDirectory() const
 {
-	std::wstring dir = FileSystem::getSpecialFolder(FileSystem::ANORRLProgramFiles, true, format_string("RCC-%08X%04X", serviceGuid.Data1, serviceGuid.Data2).c_str());
+	std::wstring dir = FileSystem::getSpecialFolder(FileSystem::ANORRLUserApplicationData, true, format_string("ACC-%08X%04X", serviceGuid.Data1, serviceGuid.Data2).c_str());
 	if (dir.empty())
 		throw std::runtime_error("Failed to create programDirectory");
 	return dir;
@@ -98,40 +99,71 @@ bool BootstrapperACCService::EarlyInstall(bool isUninstall)
 
 void BootstrapperACCService::installService()
 {
-	deployer->deployVersionedFile(_T("RCC-redist.zip"), NULL, Progress(), true);
-	deployer->deployVersionedFile(_T("RCC-Libraries.zip"), NULL, Progress(), true);
-	deployer->deployVersionedFile(_T("RCC-shaders.zip"), NULL, Progress(), true);
-	deployer->deployVersionedFile(_T("RCC-content.zip"), NULL, Progress(), true);
-	deployer->deployVersionedFile(_T("RCC-platformcontent.zip"), NULL, Progress(), true);
-	deployer->deployVersionedFile(_T("RCCService.zip"), NULL, Progress(), true);
+	boost::filesystem::remove_all(boost::filesystem::path(programDirectory()));
+
+	createDirectory((programDirectory() + _T("content")).c_str());
+	createDirectory((programDirectory() + _T("content\\avatar")).c_str());
+	createDirectory((programDirectory() + _T("content\\configs")).c_str());
+	createDirectory((programDirectory() + _T("content\\fonts")).c_str());
+	createDirectory((programDirectory() + _T("content\\particles")).c_str());
+	createDirectory((programDirectory() + _T("content\\retros")).c_str());
+	createDirectory((programDirectory() + _T("content\\sky")).c_str());
+	createDirectory((programDirectory() + _T("content\\sounds")).c_str());
+	createDirectory((programDirectory() + _T("content\\textures")).c_str());
+
+	createDirectory((programDirectory() + _T("PlatformContent")).c_str());
+	createDirectory((programDirectory() + _T("PlatformContent\\pc")).c_str());
+	createDirectory((programDirectory() + _T("PlatformContent\\pc\\textures")).c_str());
+	createDirectory((programDirectory() + _T("PlatformContent\\pc\\terrain")).c_str());
+
+	createDirectory((programDirectory() + _T("shaders")).c_str());
+
+	createDirectory((programDirectory() + _T("content\\scripts")).c_str());
+	
+
+	deployer->deployVersionedFile(_T("ACCService.zip"), NULL, Progress(), true);
+	deployer->deployVersionedFile(_T("ACC-Libraries.zip"), NULL, Progress(), true);
+
+	deployer->deployVersionedFile(_T("ACC-content-avatar.zip"), _T("content\\avatar\\"), Progress(), true);
+	deployer->deployVersionedFile(_T("ACC-content-configs.zip"), _T("content\\configs\\"), Progress(), true);
+	deployer->deployVersionedFile(_T("ACC-content-particles.zip"), _T("content\\particles\\"), Progress(), true);
+	deployer->deployVersionedFile(_T("ACC-content-retros.zip"), _T("content\\retros\\"), Progress(), true);
+	deployer->deployVersionedFile(_T("ACC-content-sky.zip"), _T("content\\sky\\"), Progress(), true);
+	deployer->deployVersionedFile(_T("ACC-content-sounds.zip"), _T("content\\sounds\\"), Progress(), true);
+	deployer->deployVersionedFile(_T("ACC-content-textures.zip"), _T("content\\textures\\"), Progress(), true);
+	deployer->deployVersionedFile(_T("ACC-content-scripts.zip"), _T("content\\scripts\\"), Progress(), true);
+	deployer->deployVersionedFile(_T("ACC-platformcontent-textures.zip"), _T("PlatformContent\\pc\\textures\\"), Progress(), true);
+	deployer->deployVersionedFile(_T("ACC-platformcontent-terrain.zip"), _T("PlatformContent\\pc\\terrain\\"), Progress(), true);
+	deployer->deployVersionedFile(_T("ACC-shaders.zip"), _T("shaders\\"), Progress(), true);
 
 	writeAppSettings();
 
-	//First stop/uninstall the old RCCService.exe
-	std::wstring prog = programDirectory() + _T("RCCService.exe");
-	CProcessInformation pi;
-	CreateProcess(prog.c_str(), _T("-stop -uninstall"), pi);
-	if (WAIT_TIMEOUT==pi.WaitForSingleObject(30*1000))
-		throw std::runtime_error("RCCService.exe -stop -uninstall timed out");
+	//First stop/uninstall the old ACCService.exe
+	//std::wstring prog = programDirectory() + _T("ACCService.exe");
+	//CProcessInformation pi;
+	//CreateProcess(prog.c_str(), _T("-stop -uninstall"), pi);
+	//if (WAIT_TIMEOUT==pi.WaitForSingleObject(30*1000))
+	//	throw std::runtime_error("ACCService.exe -stop -uninstall timed out");
 	
 	// Write the installation dir to the registry
-	const TCHAR rbxRegPath[] = _T("Software\\GraceRBLX\\ANORRL");
+	const TCHAR rbxRegPath[] = _T("Software\\kuro.remover\\ANORRL");
 	CRegKey pathKey;
-	pathKey.Create(HKEY_LOCAL_MACHINE, rbxRegPath);
+	pathKey.Create(HKEY_CURRENT_USER, rbxRegPath);
 	if (pathKey.m_hKey == NULL)
-		throw std::runtime_error("Unable to create/open reg key: 'Software\\ANORRL Corporation\\ANORRL'");
+		throw std::runtime_error("Unable to create/open reg key: 'Software\\kuro.remover\\ANORRL'");
 
-	LONG res = pathKey.SetStringValue(_T("RccServicePath"), (LPCTSTR)ProgramDirectory().c_str());
+	LONG res = pathKey.SetStringValue(_T("ACCServicePath"), (LPCTSTR)ProgramDirectory().c_str());
 	if (res != ERROR_SUCCESS)
-		throw std::runtime_error("Failed writing to registry: 'Software\\ANORRL Corporation\\ANORRL\\RccServicePath'");
+		throw std::runtime_error("Failed writing to registry: 'Software\\kuro.remover\\ANORRL\\ACCServicePath'");
 }
 void BootstrapperACCService::uninstallService()
 {
-	CProcessInformation pi;
-	CreateProcess((programDirectory() + _T("RCCService.exe")).c_str(), _T("-Stop -Uninstall"), pi);
+	boost::filesystem::remove_all(boost::filesystem::path(programDirectory()));
+	/*CProcessInformation pi;
+	CreateProcess((programDirectory() + _T("ACCService.exe")).c_str(), _T("-Stop -Uninstall"), pi);
 
 	if (WAIT_TIMEOUT==pi.WaitForSingleObject(10*1000))
-		throw std::runtime_error("RCCService.exe -Stop -Uninstall timed out");
+		throw std::runtime_error("ACCService.exe -Stop -Uninstall timed out");*/
 }
 
 

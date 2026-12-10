@@ -74,6 +74,11 @@
 
 using namespace Qtitan;
 
+static void qtnInitRibbonResources()
+{
+    Q_INIT_RESOURCE(QtnRibbonResources);
+}
+
 static const int windowsItemFrame        =  2; // menu item frame width
 static const int windowsItemHMargin      =  3; // menu item hor text margin
 static const int windowsItemVMargin      =  2; // menu item ver text margin
@@ -114,6 +119,7 @@ OfficeStylePrivate::~OfficeStylePrivate()
 
 void OfficeStylePrivate::initialization()
 {
+    qtnInitRibbonResources();
     updateColors();
 }
 
@@ -284,7 +290,7 @@ void OfficeStylePrivate::refreshMetrics()
     // clean up the old style
     for (QWidgetList::ConstIterator it = all.constBegin(); it != all.constEnd(); ++it) 
     {
-        register QWidget* w = *it;
+        QWidget* w = *it;
         if (!(w->windowType() == Qt::Desktop) && w->testAttribute(Qt::WA_WState_Polished)) 
             p.unpolish(w);
     }
@@ -298,14 +304,14 @@ void OfficeStylePrivate::refreshMetrics()
     // re-polish existing widgets if necessary
     for (QWidgetList::ConstIterator it1 = all.constBegin(); it1 != all.constEnd(); ++it1) 
     {
-        register QWidget* w = *it1;
+        QWidget* w = *it1;
         if (w->windowType() != Qt::Desktop && w->testAttribute(Qt::WA_WState_Polished)) 
             p.polish(w);
     }
 
     for (QWidgetList::ConstIterator it2 = all.constBegin(); it2 != all.constEnd(); ++it2) 
     {
-        register QWidget* w = *it2;
+        QWidget* w = *it2;
         if (w->windowType() != Qt::Desktop && !w->testAttribute(Qt::WA_SetStyle))
         {
             QEvent e(QEvent::StyleChange);
@@ -680,13 +686,13 @@ void OfficeStyle::polish(QWidget* widget)
     else if (widget->inherits("Qtitan::QuickCustomizationPopup"))
     {
         QPalette palette = widget->palette();
-        palette.setColor(QPalette::All, QPalette::Background, helper().getColor("Ribbon", "RibbonFace"));
+        palette.setColor(QPalette::All, QPalette::Window, helper().getColor("Ribbon", "RibbonFace"));
         widget->setPalette(palette);
     }
     else if (widget->inherits("QTableView") || widget->inherits("Qtitan::Grid"))
     {
         QPalette palette = widget->palette();
-        palette.setColor(QPalette::All, QPalette::Background, helper().getColor("Ribbon", "RibbonFace"));
+        palette.setColor(QPalette::All, QPalette::Window, helper().getColor("Ribbon", "RibbonFace"));
         widget->setPalette(palette);
     }
     else if (qobject_cast<QTableView*>(widget) || widget->inherits("Qtitan::Grid"))
@@ -730,26 +736,26 @@ void OfficeStyle::polish(QWidget* widget)
     else if (qobject_cast<QMainWindow*>(widget))
     {
         QPalette palette = widget->palette();
-        palette.setColor(QPalette::Background, d.m_clrDockBar);
+        palette.setColor(QPalette::Window, d.m_clrDockBar);
         widget->setPalette(palette);
     }
     else if (!isDialogsIgnored() && qobject_cast<QDialog*>(widget))
     {
         QPalette palette = widget->palette();
-        palette.setColor(QPalette::Background, helper().getColor(tr("Dialog"), tr("Background")));
+        palette.setColor(QPalette::Window, helper().getColor(tr("Dialog"), tr("Background")));
         widget->setPalette(palette);
     }
     else if (qobject_cast<QDockWidget*>(widget))
     {
         widget->setAutoFillBackground(true);
         QPalette palette = widget->palette();
-        palette.setColor(QPalette::Background, d.m_clrDockBar);
+        palette.setColor(QPalette::Window, d.m_clrDockBar);
         widget->setPalette(palette);
     }
     else if(qobject_cast<QStatusBar*>(widget))
     {
         QPalette palette = widget->palette();
-        palette.setColor(QPalette::Foreground, d.m_clrStatusBarText);
+        palette.setColor(QPalette::WindowText, d.m_clrStatusBarText);
         widget->setPalette(palette);
     }
     else if(qobject_cast<QMdiArea*>(widget))
@@ -779,14 +785,14 @@ void OfficeStyle::polish(QWidget* widget)
     {
         QPalette palette = widget->palette();
         palette.setBrush(QPalette::Shadow, d.m_tickSlider);
-        palette.setBrush(QPalette::Foreground, d.m_tickSlider);
+        palette.setBrush(QPalette::WindowText, d.m_tickSlider);
         widget->setPalette(palette);
     }
     else if (qobject_cast<QTabBar*>(widget) && qobject_cast<QMdiArea*>(widget->parentWidget()))
     {
         widget->setAutoFillBackground(true);
         QPalette palette = widget->palette();
-        palette.setColor(QPalette::Background, helper().getColor(tr("TabManager"), tr("HeaderFaceLight")));
+        palette.setColor(QPalette::Window, helper().getColor(tr("TabManager"), tr("HeaderFaceLight")));
         widget->setPalette(palette);
         ((QTabBar*)widget)->setExpanding(false);
     }
@@ -814,7 +820,7 @@ void OfficeStyle::polish(QPalette& palette)
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
     QCommonStyle::polish(palette);
 #else
-    QWindowsStyle::polish(palette);
+    QProxyStyle::polish(palette);
 #endif
 }
 
@@ -970,7 +976,7 @@ QSize OfficeStyle::sizeFromContents(ContentsType ct, const QStyleOption* opt, co
                         QFont fontBold = menuitem->font;
                         fontBold.setBold(true);
                         QFontMetrics fmBold(fontBold);
-                        w += fmBold.width(menuitem->text) + 6 + 6;
+                        w += Qtitan::qtnTextWidth(fmBold, menuitem->text) + 6 + 6;
                         int h =  menuitem->fontMetrics.height() + 6;
                         s.setHeight(qMax(h, 22));
                         s.setWidth(qMax(w, s.width()));
@@ -1301,7 +1307,12 @@ bool OfficeStyle::drawMenuItem(const QStyleOption* opt, QPainter* p, const QWidg
     {
         int x, y, w, h;
         menuitem->rect.getRect(&x, &y, &w, &h);
-        int tab = menuitem->tabWidth;
+        int tab =
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+            menuitem->reservedShortcutWidth;
+#else
+            menuitem->tabWidth;
+#endif
         bool dis = !(menuitem->state & State_Enabled);
         bool checked = menuitem->checkType != QStyleOptionMenuItem::NotCheckable ? menuitem->checked : false;
         bool act = menuitem->state & State_Selected;
@@ -1408,7 +1419,7 @@ bool OfficeStyle::drawMenuItem(const QStyleOption* opt, QPainter* p, const QWidg
                 /*
                 if (dis && !act && styleHint(SH_EtchDisabledText, opt, widget)) 
                 {
-                    p->setPen(menuitem->palette.light().color());
+                    p->setPen(menuitem->palette.lighter().color());
                     p->drawText(vShortcutRect.adjusted(1,1,1,1), text_flags, s.mid(t + 1));
                     p->setPen(discol);
                 }
@@ -1427,7 +1438,7 @@ bool OfficeStyle::drawMenuItem(const QStyleOption* opt, QPainter* p, const QWidg
             /*
             if (dis && !act && styleHint(SH_EtchDisabledText, opt, widget)) 
             {
-                p->setPen(menuitem->palette.light().color());
+                p->setPen(menuitem->palette.lighter().color());
                 p->drawText(vTextRect.adjusted(1,1,1,1), text_flags, s.left(t));
                 p->setPen(discol);
             }
@@ -2275,7 +2286,7 @@ bool OfficeStyle::drawTabBarTabShape(const QStyleOption* opt, QPainter* p, const
 /*! \internal */
 bool OfficeStyle::drawTabBarTabLabel(const QStyleOption* opt, QPainter* p, const QWidget* widget) const
 {
-    if (const QStyleOptionTabV3* tab = qstyleoption_cast<const QStyleOptionTabV3*>(opt))
+    if (const QStyleOptionTab* tab = qstyleoption_cast<const QStyleOptionTab*>(opt))
     {
         QPalette palette = opt->palette;  
         QColor color =  palette.color(QPalette::WindowText);
@@ -2294,7 +2305,7 @@ bool OfficeStyle::drawTabBarTabLabel(const QStyleOption* opt, QPainter* p, const
         if (color.isValid())
             palette.setColor(QPalette::WindowText, color);
 
-        QStyleOptionTabV3 optTab = *tab;
+        QStyleOptionTab optTab = *tab;
         optTab.palette = palette;
 
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
@@ -2303,7 +2314,7 @@ bool OfficeStyle::drawTabBarTabLabel(const QStyleOption* opt, QPainter* p, const
         else
             QCommonStyle::drawControl(CE_TabBarTabLabel, &optTab, p, widget);
 #else
-            QWindowsStyle::drawControl(CE_TabBarTabLabel, &optTab, p, widget);
+            QProxyStyle::drawControl(CE_TabBarTabLabel, &optTab, p, widget);
 #endif
 
         return true;
@@ -2360,9 +2371,9 @@ bool OfficeStyle::drawToolBoxTabShape(const QStyleOption* opt, QPainter* p, cons
 /*! \internal */
 bool OfficeStyle::drawToolBoxTabLabel(const QStyleOption* opt, QPainter* p, const QWidget* widget) const
 {
-    if (const QStyleOptionToolBoxV2* tb = qstyleoption_cast<const QStyleOptionToolBoxV2*>(opt)) 
+    if (const QStyleOptionToolBox* tb = qstyleoption_cast<const QStyleOptionToolBox*>(opt)) 
     {
-        QStyleOptionToolBoxV2 optTB = *tb;
+        QStyleOptionToolBox optTB = *tb;
 
         optTB.palette.setColor(QPalette::ButtonText, helper().getColor(tr("ShortcutBar"), tr("NormalText")));
 
@@ -2372,7 +2383,7 @@ bool OfficeStyle::drawToolBoxTabLabel(const QStyleOption* opt, QPainter* p, cons
         else
             QCommonStyle::drawControl(CE_ToolBoxTabLabel, &optTB, p, widget);
 #else
-            QWindowsStyle::drawControl(CE_ToolBoxTabLabel, &optTB, p, widget);
+            QProxyStyle::drawControl(CE_ToolBoxTabLabel, &optTB, p, widget);
 #endif
         return true;
     }
@@ -2389,7 +2400,7 @@ bool OfficeStyle::drawItemViewItem(const QStyleOption* opt, QPainter* p, const Q
     else
         QCommonStyle::drawControl(CE_ItemViewItem, opt, p, widget);
 #else
-        QWindowsStyle::drawControl(CE_ItemViewItem, opt, p, widget);
+        QProxyStyle::drawControl(CE_ItemViewItem, opt, p, widget);
 #endif
     return true;
 }
@@ -2407,7 +2418,7 @@ bool OfficeStyle::drawPanelItemViewItem(const QStyleOption* opt, QPainter* p, co
         else
             QCommonStyle::drawPrimitive(PE_PanelItemViewItem, opt, p, widget);
 #else
-        QWindowsStyle::drawPrimitive(PE_PanelItemViewItem, opt, p, widget);
+        QProxyStyle::drawPrimitive(PE_PanelItemViewItem, opt, p, widget);
 #endif
         return true;
     }

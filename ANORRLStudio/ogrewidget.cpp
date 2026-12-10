@@ -63,7 +63,6 @@ QOgreWidget::QOgreWidget(const QString& name, QWidget *parent)
 	//set default states
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
 	setAttribute(Qt::WA_NativeWindow, true);
-	setAttribute(Qt::WA_DontCreateNativeAncestors, true);
 #endif
 	setAttribute(Qt::WA_PaintOnScreen, true);
 	setAttribute(Qt::WA_OpaquePaintEvent, true);

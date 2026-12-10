@@ -139,7 +139,7 @@
     </ClCompile>
     <Link>
       <AdditionalDependencies>Iphlpapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <OutputFile>$(OutDir)Roblox.exe</OutputFile>
+      <OutputFile>$(OutDir)ANORRLACCLauncher.exe</OutputFile>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
       <OptimizeReferences>true</OptimizeReferences>
@@ -228,9 +228,6 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="..\Bootstrapper\Bootstrapper.ico" />
-  </ItemGroup>
-  <ItemGroup>
     <ResourceCompile Include="..\Bootstrapper\Bootstrapper.rc" />
   </ItemGroup>
   <ItemGroup>
@@ -238,6 +235,9 @@
       <Project>{c94de431-40b7-4bbb-9759-e58a58beae17}</Project>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="anorrl.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

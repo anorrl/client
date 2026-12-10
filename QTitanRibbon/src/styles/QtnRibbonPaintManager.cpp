@@ -1,3 +1,4 @@
+#include <QPainterPath>
 /****************************************************************************
 **
 ** Qtitan Library by Developer Machines (Microsoft-Ribbon implementation for Qt.C++)
@@ -763,7 +764,7 @@ void RibbonPaintManager::drawReducedGroup(const QStyleOption* opt, QPainter* p, 
         state = !(optGroup->state & QStyle::State_Enabled) ? 3 : opt->state & QStyle::State_MouseOver ? 1 : 0;
         rcSrc = sourceRectImage(soImage.rect(), state, 4);
 
-        int width = opt->fontMetrics.width(strSecondRow) + 7;
+        int width = Qtitan::qtnTextWidth(opt->fontMetrics, strSecondRow) + 7;
         QPoint pt = QPoint(strSecondRow.isEmpty() ? rcText.center().x() - 1 : 
             rectSecondRow.left() + width - 4, strSecondRow.isEmpty() ? rectSecondRow.center().y() + 3 : rectSecondRow.center().y());
 
@@ -1286,7 +1287,7 @@ bool RibbonPaintManager::drawShapedFrame(const QStyleOption* opt, QPainter* p, c
     bool ret = false;
     if (const QMdiArea* mdiArea = qobject_cast<const QMdiArea*>(w))
     {
-        if (const QStyleOptionFrameV3* f = qstyleoption_cast<const QStyleOptionFrameV3*>(opt)) 
+        if (const QStyleOptionFrame* f = qstyleoption_cast<const QStyleOptionFrame*>(opt)) 
         {
             int frameShape  = f->frameShape;
             int frameShadow = QFrame::Plain;
@@ -1389,8 +1390,8 @@ void RibbonPaintManager::drawSystemButton(const QStyleOption* option, QPainter* 
                 if (toolbutton->colorBackground.isValid())
                 {
                     QRect rcFill = toolbutton->rect.adjusted(0,1,0,0);
-                    QColor color = !enabled ? toolbutton->colorBackground.dark(20) : popuped ? (selected ? toolbutton->colorBackground.dark(105) : toolbutton->colorBackground.dark(115)) : 
-                        false ? toolbutton->colorBackground : selected ? toolbutton->colorBackground.dark(105) : toolbutton->colorBackground;
+                    QColor color = !enabled ? toolbutton->colorBackground.darker(20) : popuped ? (selected ? toolbutton->colorBackground.darker(105) : toolbutton->colorBackground.darker(115)) : 
+                        false ? toolbutton->colorBackground : selected ? toolbutton->colorBackground.darker(105) : toolbutton->colorBackground;
 
                     QBrush brushSave = p->brush();
                     QPen penSave = p->pen();
@@ -1402,15 +1403,15 @@ void RibbonPaintManager::drawSystemButton(const QStyleOption* option, QPainter* 
                     gradient.setColorAt(1.0, color);
 
                     //    p.setBrush(gradient);
-                    p->setRenderHint(QPainter::HighQualityAntialiasing);
+                    p->setRenderHint(QPainter::Antialiasing);
                     int x1 = rcFill.left();
                     int x2 = rcFill.right();
                     int y1 = rcFill.top();
                     int y2 = rcFill.bottom();
                     p->fillRect(QRect(x1 + 1, y1 + 1, (x2 - x1) - 2, (y2 - y1) - 1), gradient);
 
-                    ::drawBorderSystemButton(p, rcFill, color.dark());
-                    ::drawBorderSystemButton(p, rcFill.adjusted(1, 1, -1, 0), color.dark(120));
+                    ::drawBorderSystemButton(p, rcFill, color.darker());
+                    ::drawBorderSystemButton(p, rcFill.adjusted(1, 1, -1, 0), color.darker(120));
 
                     p->setPen(penSave);
                     p->setBrush(brushSave);
@@ -1758,7 +1759,7 @@ bool RibbonPaintManager::drawRibbonBackstageSeparator(const QStyleOption* opt, Q
 {
     Q_UNUSED(widget);
     bool ret = false;
-    if (const QStyleOptionFrameV3* f = qstyleoption_cast<const QStyleOptionFrameV3*>(opt)) 
+    if (const QStyleOptionFrame* f = qstyleoption_cast<const QStyleOptionFrame*>(opt)) 
     {
         p->fillRect(opt->rect, QColor(255, 255, 255));
 
@@ -1988,7 +1989,7 @@ void RibbonPaintManager2013::drawReducedGroup(const QStyleOption* opt, QPainter*
 //            p->fillRect(rcEntry.adjusted(0, 0, -1, 0), opt->palette.color(QPalette::Button));
             p->fillRect(rcEntry.adjusted(0, 0, -1, 0), m_clrBarShadow);
         else if (opt->state & QStyle::State_MouseOver)
-//            p->fillRect(rcEntry, opt->palette.color(QPalette::Button).light(103));
+//            p->fillRect(rcEntry, opt->palette.color(QPalette::Button).lighter(103));
             p->fillRect(rcEntry, DrawHelpers::pixelAlpha(m_clrBarShadow.rgb(), 103));
 
         QPen savePen = p->pen();
@@ -2071,7 +2072,7 @@ void RibbonPaintManager2013::drawReducedGroup(const QStyleOption* opt, QPainter*
         OfficePaintManager2013::ImageIcons index = OfficePaintManager2013::Icon_ArowDown;
         OfficePaintManager2013::ImageState state = OfficePaintManager2013::Black2;
 
-        int width = opt->fontMetrics.width(strSecondRow);
+        int width = Qtitan::qtnTextWidth(opt->fontMetrics, strSecondRow);
         QPoint pt = QPoint(strSecondRow.isEmpty() ? rcText.width()/2 : 
             rectSecondRow.left() + width + 1, strSecondRow.isEmpty() ? rectSecondRow.center().y() : (rectSecondRow.top() + (rectSecondRow.height() - 9)/2) + 1);
 
@@ -2388,6 +2389,16 @@ bool RibbonPaintManager2013::drawSlider(const QStyleOptionComplex* opt, QPainter
     return false;
 }
 
+#if !defined(Q_OS_WIN) && !defined(Q_OS_MAC)
+bool RibbonPaintManager2013::drawFrame(const QStyleOption* opt, QPainter* p, const QWidget* w) const
+{
+    Q_UNUSED(opt);
+    Q_UNUSED(p);
+    Q_UNUSED(w);
+    return false;
+}
+#endif
+
 // for menuBar
 /*! \internal */
 bool RibbonPaintManager2013::drawFrameMenu(const QStyleOption* opt, QPainter* p, const QWidget* w) const
@@ -2505,8 +2516,8 @@ void RibbonPaintManager2013::drawSystemButton(const QStyleOption* option, QPaint
                 if (toolbutton->colorBackground.isValid())
                 {
                     QRect rcFill = toolbutton->rect.adjusted(0,1,0,0);
-                    QColor color = !enabled ? toolbutton->colorBackground.dark(20) : popuped ? (isHighlighted ? toolbutton->colorBackground.dark(105) : toolbutton->colorBackground.dark(115)) : 
-                        false ? toolbutton->colorBackground : isHighlighted ? toolbutton->colorBackground.dark(105) : toolbutton->colorBackground;
+                    QColor color = !enabled ? toolbutton->colorBackground.darker(20) : popuped ? (isHighlighted ? toolbutton->colorBackground.darker(105) : toolbutton->colorBackground.darker(115)) : 
+                        false ? toolbutton->colorBackground : isHighlighted ? toolbutton->colorBackground.darker(105) : toolbutton->colorBackground;
 
                     QBrush brushSave = p->brush();
                     QPen penSave = p->pen();
@@ -2518,15 +2529,15 @@ void RibbonPaintManager2013::drawSystemButton(const QStyleOption* option, QPaint
                     gradient.setColorAt(1.0, color);
 
                     //    p.setBrush(gradient);
-                    p->setRenderHint(QPainter::HighQualityAntialiasing);
+                    p->setRenderHint(QPainter::Antialiasing);
                     int x1 = rcFill.left();
                     int x2 = rcFill.right();
                     int y1 = rcFill.top();
                     int y2 = rcFill.bottom();
                     p->fillRect(QRect(x1 + 1, y1 + 1, (x2 - x1) - 2, (y2 - y1) - 1), gradient);
 
-                    ::drawBorderSystemButton(p, rcFill, color.dark());
-                    ::drawBorderSystemButton(p, rcFill.adjusted(1, 1, -1, 0), color.dark(120));
+                    ::drawBorderSystemButton(p, rcFill, color.darker());
+                    ::drawBorderSystemButton(p, rcFill.adjusted(1, 1, -1, 0), color.darker(120));
 
                     p->setPen(penSave);
                     p->setBrush(brushSave);
@@ -2817,7 +2828,7 @@ bool RibbonPaintManager2013::drawRibbonBackstageSeparator(const QStyleOption* op
 {
     Q_UNUSED(widget);
     bool ret = false;
-    if (const QStyleOptionFrameV3* f = qstyleoption_cast<const QStyleOptionFrameV3*>(opt)) 
+    if (const QStyleOptionFrame* f = qstyleoption_cast<const QStyleOptionFrame*>(opt)) 
     {
         p->fillRect(opt->rect, QColor(255, 255, 255));
 

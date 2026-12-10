@@ -61,8 +61,8 @@ IDI_WINDOW_ICON         ICON                    "ANORRL.ico"
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 22,5,2026,1
- PRODUCTVERSION 22,5,2026,0
+ FILEVERSION 8,12,2026,2
+ PRODUCTVERSION 8,12,2026,0
  FILEFLAGSMASK 0x17L
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -79,11 +79,11 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "kuro.remover"
             VALUE "FileDescription", "ANORRL Game Client"
-            VALUE "FileVersion", "5.8.2026.1"
+            VALUE "FileVersion", "8.12.2026.2"
             VALUE "LegalCopyright", "© 2026 kuro.remover - All rights reserved to Roblox Corporation."
             VALUE "OriginalFilename", "RobloxPlayerBeta.exe"
             VALUE "ProductName", "ANORRL"
-            VALUE "ProductVersion", "5.8.2026.0"
+            VALUE "ProductVersion", "8.12.2026.0"
         END
     END
     BLOCK "VarFileInfo"

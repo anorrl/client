@@ -51,10 +51,9 @@ using namespace Qtitan;
  */
 static QPixmap cachedPixmap(const QString& img)
 {
-    if (QPixmap* p = QPixmapCache::find(img))
-        return *p;
-
     QPixmap pm;
+    if (QPixmapCache::find(img, &pm))
+        return pm;
     pm = QPixmap::fromImage(QImage(img), Qt::OrderedDither | Qt::OrderedAlphaDither);
 
 //    if (pm.isNull())
@@ -413,7 +412,7 @@ void CommonStyle::polish(QApplication* pApp )
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
     QCommonStyle::polish(pApp);
 #else
-    QWindowsStyle::polish(pApp);
+    QProxyStyle::polish(pApp);
 #endif
 }
 
@@ -427,7 +426,7 @@ void CommonStyle::polish(QWidget* widget)
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
     QCommonStyle::polish(widget);
 #else
-    QWindowsStyle::polish(widget);
+    QProxyStyle::polish(widget);
 #endif
 
     d.unsetPalette(widget);
@@ -444,7 +443,7 @@ void CommonStyle::unpolish(QApplication* app)
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
     QCommonStyle::unpolish(app);
 #else
-    QWindowsStyle::unpolish(app);
+    QProxyStyle::unpolish(app);
 #endif
 }
 
@@ -458,7 +457,7 @@ void CommonStyle::unpolish(QWidget* widget)
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
     QCommonStyle::unpolish(widget);
 #else
-    QWindowsStyle::unpolish(widget);
+    QProxyStyle::unpolish(widget);
 #endif
 
     d.unsetPalette(widget);
@@ -565,7 +564,7 @@ void CommonStyle::drawPrimitive(PrimitiveElement pe, const QStyleOption* option,
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
             QCommonStyle::drawPrimitive(pe, option, p, widget);
 #else
-            QWindowsStyle::drawPrimitive(pe, option, p, widget);
+            QProxyStyle::drawPrimitive(pe, option, p, widget);
 #endif
     }
 }
@@ -667,7 +666,7 @@ void CommonStyle::drawControl(ControlElement element, const QStyleOption* opt, Q
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
             QCommonStyle::drawControl(element, opt, p, widget);
 #else
-            QWindowsStyle::drawControl(element, opt, p, widget);
+            QProxyStyle::drawControl(element, opt, p, widget);
 #endif
     }
 }
@@ -721,7 +720,7 @@ void CommonStyle::drawComplexControl(ComplexControl cc, const QStyleOptionComple
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
             QCommonStyle::drawComplexControl(cc, opt, p, widget);
 #else
-            QWindowsStyle::drawComplexControl(cc, opt, p, widget);
+            QProxyStyle::drawComplexControl(cc, opt, p, widget);
 #endif
     }
 }
@@ -736,7 +735,7 @@ QSize CommonStyle::sizeFromContents(ContentsType ct, const QStyleOption* opt, co
 
     return QCommonStyle::sizeFromContents(ct, opt, contentsSize, w);
 #else
-    return QWindowsStyle::sizeFromContents(ct, opt, contentsSize, w);
+    return QProxyStyle::sizeFromContents(ct, opt, contentsSize, w);
 #endif
 }
 
@@ -750,7 +749,7 @@ QRect CommonStyle::subControlRect(ComplexControl cc, const QStyleOptionComplex* 
 
     return QCommonStyle::subControlRect(cc, opt, sc, widget);
 #else
-    return QWindowsStyle::subControlRect(cc, opt, sc, widget);
+    return QProxyStyle::subControlRect(cc, opt, sc, widget);
 #endif
 }
 
@@ -767,7 +766,7 @@ int CommonStyle::pixelMetric(PixelMetric pm, const QStyleOption* option, const Q
     else
         return QCommonStyle::pixelMetric(pm, option, widget);
 #else
-    return QWindowsStyle::pixelMetric(pm, option, widget);
+    return QProxyStyle::pixelMetric(pm, option, widget);
 #endif
 }
 
@@ -789,7 +788,7 @@ int CommonStyle::styleHint(StyleHint hint, const QStyleOption* opt, const QWidge
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
     return QCommonStyle::styleHint(hint, opt, widget, returnData);
 #else
-    return QWindowsStyle::styleHint(hint, opt, widget, returnData);
+    return QProxyStyle::styleHint(hint, opt, widget, returnData);
 #endif
 }
 
@@ -803,7 +802,7 @@ QPixmap CommonStyle::standardPixmap(StandardPixmap standardPixmap, const QStyleO
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
         return QCommonStyle::standardPixmap(standardPixmap, opt, widget);
 #else
-        return QWindowsStyle::standardPixmap(standardPixmap, opt, widget);
+        return QProxyStyle::standardPixmap(standardPixmap, opt, widget);
 #endif
 }
 
@@ -1254,7 +1253,7 @@ bool CommonStyle::event(QEvent* e)
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
     return QCommonStyle::event(e);
 #else
-    return QWindowsStyle::event(e);
+    return QProxyStyle::event(e);
 #endif
 }
 
@@ -1284,7 +1283,7 @@ bool CommonStyle::eventFilter(QObject* watched, QEvent* event)
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
     return QCommonStyle::eventFilter(watched, event);
 #else
-    return QWindowsStyle::eventFilter(watched, event);
+    return QProxyStyle::eventFilter(watched, event);
 #endif
 }
 
