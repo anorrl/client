@@ -1,3 +1,8 @@
+## USE TRUNK SOURCE INSTEAD - THIS IS DEPRECATED!
+
+<img width="200" height="200" alt="image" src="https://github.com/user-attachments/assets/ea212a7d-f505-4bc8-bdb1-4e69a714ba64" />
+
+
 # ANOther Roblox Retake Lol - client
 
 ## what is this?
